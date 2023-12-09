@@ -43,14 +43,14 @@ Generate T13D Nifti files to use as reference.
 
 ```mermaid
 flowchart TD
-data("**Required Data**
+data("<h3><b>Required Data</b></h3>
 3D T1w")
-steps("**Main Steps**
-DICOM --> Nifti Conversion
+steps("<h3><b>Min Steps</b></h3>
+DICOM ⮕ Nifti Conversion
 Scalp Removal")
-results("**Results**
-**ref.nii.gz**: T13D Nifti file
-**ref_brain.nii.gz**: skull stripped T13D Nifti file")
+results("<h3><b>Results</b></h3>
+<b>ref.nii.gz</b>: T13D Nifti file
+<b>ref_brain.nii.gz</b>: skull stripped T13D Nifti file")
 
 data-->steps
 steps-->results
@@ -60,31 +60,7 @@ style steps fill:#ABEBC6,stroke:#2ECC71,stroke-width:3px
 style results fill:#E6B0AA,stroke:#CD6155,stroke-width:3px
 ```
 
-![Shape12](RackMultipart20231204-1-abwxnz_html_e1e86e1f282e2535.gif)
-
-**Required Data**
-
-3D T1w
-
-![Shape13](RackMultipart20231204-1-abwxnz_html_c8044da0e672d2dc.gif)
-
-![Shape14](RackMultipart20231204-1-abwxnz_html_f3b1ba8be9d44051.gif)
-
-**Main Steps**
-
-DICOM  Nifti Conversion
-
-Scalp Removal
-
-![Shape15](RackMultipart20231204-1-abwxnz_html_c8044da0e672d2dc.gif)
-
-![Shape16](RackMultipart20231204-1-abwxnz_html_33a1f874bf4c6990.gif)
-
-**Results**
-
-**ref.nii.gz** : T13D Nifti file
-
-**ref\_brain.nii.gz** : skull stripped T13D Nifti file
+***
 
 ### 3D Flair analysis
 
