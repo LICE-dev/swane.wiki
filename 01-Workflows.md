@@ -34,13 +34,19 @@ Due the complexity of some of the analyses, some of them could take some time, e
 In the next paragraphs a rough estimation of the computation time will be given for each analysis.
 The estimation is based on an Intel i5 8th Gen. 6-core CPU with 8 GB RAM.
 
- ![Shape11](RackMultipart20231204-1-abwxnz_html_545a1dbaebb378c7.gif)
+***
 
 ### 3D T1w analysis
-
 Generate T13D Nifti files to use as reference.
 
 **Estimated analysis time: \< 1 min.**
+
+flowchart LR
+    data(Required Data)
+    steps(Main Steps)
+    results(Results)
+    data-->steps
+    steps-->results
 
 ![Shape12](RackMultipart20231204-1-abwxnz_html_e1e86e1f282e2535.gif)
 
