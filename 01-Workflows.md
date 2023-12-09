@@ -45,7 +45,7 @@ Generate T13D Nifti files to use as reference.
 flowchart TD
 data("<h3><b>Required Data</b></h3>
 3D T1w")
-steps("<h3><b>Min Steps</b></h3>
+steps("<h3><b>Main Steps</b></h3>
 DICOM ⮕ Nifti Conversion
 Scalp Removal")
 results("<h3><b>Results</b></h3>
@@ -68,41 +68,63 @@ Generate 3D Flair Nifti files and perform linear registration to reference space
 
 **Estimated analysis time: ± 1 hour.**
 
-![Shape18](RackMultipart20231204-1-abwxnz_html_467644f80e20405e.gif) ![Shape17](RackMultipart20231204-1-abwxnz_html_5acee4f6f2a25f09.gif)
-
-**Required Analysis**
-
-3D T1w
-
-**Required Data**
-
-3D Flair
-
-![Shape19](RackMultipart20231204-1-abwxnz_html_ed6945fd7d197347.gif)
-
-![Shape20](RackMultipart20231204-1-abwxnz_html_a4360c718bd6bd21.gif)
-
-**Main Steps**
-
-DICOM  Nifti Conversion
-
+```mermaid
+flowchart TD
+data("<h3><b>Required Data</b></h3>
+3D Flair")
+analysis("<h3><b>Required Analysis</b></h3>
+3D T1w")
+steps("<h3><b>Main Steps</b></h3>
+DICOM ⮕ Nifti Conversion
 Scalp Removal
+Linear registration to reference space")
+results("<h3><b>Results</b></h3>
+<b>r-flair_brain.nii.gz</b>: skull stripped 3D Flair Nifti file")
 
-Linear registration to reference space
+data-->steps
+analysis-->steps
+steps-->results
 
-![Shape21](RackMultipart20231204-1-abwxnz_html_ed6945fd7d197347.gif)
+style data fill:#AED6F1,stroke:#5499C7,stroke-width:3px
+style analysis fill:#EDBB99,stroke:#DC7633,stroke-width:3px
+style steps fill:#ABEBC6,stroke:#2ECC71,stroke-width:3px
+style results fill:#E6B0AA,stroke:#CD6155,stroke-width:3px
+```
 
-![Shape22](RackMultipart20231204-1-abwxnz_html_dd9669bd26f99e9f.gif)
-
-**Results**
-
-**r-flair\_brain.nii.gz** : skull stripped 3D Flair Nifti file
+***
 
 ### 2D Cor/Sag/Tra Flair analysis
 
 Generate 2D Flair Nifti files and perform linear registration to reference space.
 
 **Estimated analysis time: ± 1 hour.**
+
+```mermaid
+flowchart TD
+data("<h3><b>Required Data</b></h3>
+3D Flair")
+analysis("<h3><b>Required Analysis</b></h3>
+3D T1w")
+preferences("<h3><b>2D Flair Preferences</b></h3>
+<b>Coronal</b> OR <b>Sagittal</b> OR <b>Trasverse</b>")
+steps("<h3><b>Main Steps</b></h3>
+DICOM ⮕ Nifti Conversion
+Scalp Removal
+Linear registration to reference space")
+results("<h3><b>Results</b></h3>
+<b>r-flair2d_cor/sag/tra_brain.nii.gz</b>: skull stripped 2d Flair Nifti file")
+
+data-->steps
+analysis-->steps
+preferences-->steps
+steps-->results
+
+style data fill:#AED6F1,stroke:#5499C7,stroke-width:3px
+style analysis fill:#EDBB99,stroke:#DC7633,stroke-width:3px
+style preferences fill:#D2B4DE,stroke:#8E44AD,stroke-width:3px
+style steps fill:#ABEBC6,stroke:#2ECC71,stroke-width:3px
+style results fill:#E6B0AA,stroke:#CD6155,stroke-width:3px
+```
 
 ![Shape24](RackMultipart20231204-1-abwxnz_html_3abfd5e423d568b9.gif) ![Shape23](RackMultipart20231204-1-abwxnz_html_d2ee0f64af661cac.gif)
 
