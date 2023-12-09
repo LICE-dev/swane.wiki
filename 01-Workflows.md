@@ -102,7 +102,7 @@ Generates 2D Flair Nifti files and perform linear registration to reference spac
 ```mermaid
 flowchart TD
 data("<h3><b>Required Data</b></h3>
-3D Flair")
+2D Flair")
 analysis("<h3><b>Required Analysis</b></h3>
 3D T1w")
 preferences("<h3><b>2D Flair Preferences</b></h3>
@@ -278,8 +278,7 @@ Nonlinear registration to symmetric atlas
 Asymmetry index calculation
 
 <h4><b>With FreeSurfer analysis avaiable</b></h4>
-Intensity normalization compared to BGT
-Maps projection on RH/LH pial surface")
+Intensity normalization compared to basal ganglia Maps projection on RH/LH pial surface")
 results("<h3><b>Results</b></h3>
 <b>r-pet/asl.nii.gz</b>: functional map in reference space
 
@@ -314,97 +313,77 @@ DTI preprocessing workflow and fractional anisotropy calculation.
 
 **Estimated analysis time: ± 1 hour.**
 
-![Shape57](RackMultipart20231204-1-abwxnz_html_3abfd5e423d568b9.gif) ![Shape56](RackMultipart20231204-1-abwxnz_html_d2ee0f64af661cac.gif) ![Shape58](RackMultipart20231204-1-abwxnz_html_819f6b072592f12f.gif)
-
-**Required Analysis**
-
-3D T1w
-
-**Required Data**
-
-Diffusion Tensor Imaging
-
-**DTI Tractography Preference**
-
-Enables the Bayesian estimation of diffusion parameters
-
-![Shape59](RackMultipart20231204-1-abwxnz_html_c8044da0e672d2dc.gif)
-
-![Shape60](RackMultipart20231204-1-abwxnz_html_fa3345ab129591b8.gif)
-
-**Main Steps**
-
-DICOM  Nifti conversion
-
+```mermaid
+flowchart TD
+data("<h3><b>Required Data</b></h3>
+Diffusion Tensor Imaging")
+analysis("<h3><b>Required Analysis</b></h3>
+3D T1w")
+preferences("<h3><b>DTI Tractrography Preferences</b></h3>
+Enables the Bayesian estimation of diffusion parameters")
+steps("<h3><b>Main Steps</b></h3>
+DICOM ⮕ Nifti Conversion
 B0 extraction
-
 Scalp removal
-
 Linear registration to reference space
-
 Eddy current and motion artifacts correction
-
 DTI metrics calculation
+<b>OPTIONAL</b> Bayesian estimation of diffusion parameters")
+results("<h3><b>Results</b></h3>
+<b>r-FA.nii.gz</b>: fractional anisotropy map in reference space")
 
-Bayesian estimation of diffusion parameters ( **optional** )
+data-->steps
+analysis-->steps
+preferences-->steps
+steps-->results
 
-![Shape61](RackMultipart20231204-1-abwxnz_html_ed6945fd7d197347.gif)
+style data fill:#AED6F1,stroke:#5499C7,stroke-width:3px
+style analysis fill:#EDBB99,stroke:#DC7633,stroke-width:3px
+style preferences fill:#D2B4DE,stroke:#8E44AD,stroke-width:3px
+style steps fill:#ABEBC6,stroke:#2ECC71,stroke-width:3px
+style results fill:#E6B0AA,stroke:#CD6155,stroke-width:3px
+```
 
-![Shape62](RackMultipart20231204-1-abwxnz_html_f5898b79dcf32fe2.gif)
-
-**Results**
-
-**r-FA.nii.gz:** fractional anisotropy map in reference space
+***
 
 ### Tractography
 
 Tractography execution for chosen tract using FSL xtract protocols.
 
-![Shape63](RackMultipart20231204-1-abwxnz_html_338d07104032f961.gif)
-
-**Required Analysis**
-
-3D T1w
-
-DTI Preprocessing
-
 **Estimated analysis time: ± 12 hours.**
 
-![Shape64](RackMultipart20231204-1-abwxnz_html_4e5490c43cd3592c.gif) ![Shape65](RackMultipart20231204-1-abwxnz_html_71c7351f1442106.gif)
-
-**DTI Tractography Preference**
-
-Enables the Bayesian estimation of diffusion parameters
-
-**Tractography Settings Preference**
-
-Enables specific tract reconstractions
-
-![Shape66](RackMultipart20231204-1-abwxnz_html_ed6945fd7d197347.gif)
-
-![Shape67](RackMultipart20231204-1-abwxnz_html_6e46bbf42085bf2a.gif)
-
-**Main Steps**
-
+```mermaid
+flowchart TD
+analysis("<h3><b>Required Analysis</b></h3>
+3D T1w
+DTI Preprocessing")
+dtipreferences("<h3><b>DTI Tractography Preferences</b></h3>
+Enables the Bayesian estimation of diffusion parameters")
+tractographypreferences("<h3><b>Tractography Settings Preferences</b></h3>
+Enables specific tract reconstractions")
+steps("<h3><b>Main Steps</b></h3>
 Nonlinear registration to xtract protocol atlas space
-
 Nonlinear transformation of protocol ROIs in reference space
-
 Parallelized tractography with random seeds
+<b>IF REQUIRED BY PROTOCOL</b> Inverted parallelized tractography
+Sum of tractographies results")
+results("<h3><b>Results</b></h3>
+<b>r-rh/lh_tractname.nii.gz</b>: RH/LH connectivity distribution in reference space
+<b>r-rh/lh_tractname_waytotal</b>: text file containing a single number corresponding to the total number of generated tracts not rejected by inclusion/exclusion mask criteria for RH/LH side")
 
-Inverted parallelized tractography ( **if required by protocol** )
+analysis-->steps
+dtipreferences-->steps
+tractographypreferences-->steps
+steps-->results
 
-Sum of tractographies results
+style analysis fill:#EDBB99,stroke:#DC7633,stroke-width:3px
+style dtipreferences fill:#D2B4DE,stroke:#8E44AD,stroke-width:3px
+style tractographypreferences fill:#D2B4DE,stroke:#8E44AD,stroke-width:3px
+style steps fill:#ABEBC6,stroke:#2ECC71,stroke-width:3px
+style results fill:#E6B0AA,stroke:#CD6155,stroke-width:3px
+```
 
-![Shape68](RackMultipart20231204-1-abwxnz_html_ed6945fd7d197347.gif)
-
-![Shape69](RackMultipart20231204-1-abwxnz_html_299158b016afe6e0.gif)
-
-**Results**
-
-**r-rh/lh\_tractname.nii.gz:** RH/LH connectivity distribution in reference space
-
-**r-rh/lh\_tractname\_waytotal:** text file containing a single number corresponding to the total number of generated tracts not rejected by inclusion/exclusion mask criteria for RH/LH side
+***
 
 ### Task fMRI analysis
 
@@ -414,87 +393,56 @@ Up to three different fMRI run can be loaded and analyzed with different paramet
 
 **Estimated analysis time: ± 1 hour.**
 
-![](RackMultipart20231204-1-abwxnz_html_434e82d1239af79d.png)
-
-**Fig. 11 - fMRI analysis preferences**
-
-![Shape71](RackMultipart20231204-1-abwxnz_html_7a1f7bb0aafc302.gif) ![Shape70](RackMultipart20231204-1-abwxnz_html_70038e8922a157f7.gif)
-
-**Required Analysis**
-
-3D T1w
-
-**Required Data**
-
-Task fMRI 0/1/2
-
-![Shape72](RackMultipart20231204-1-abwxnz_html_5da74dcacc611c71.gif)
-
-**fMRI 0/1/2 Preferences**
-
+```mermaid
+flowchart TD
+data("<h3><b>Required Data</b></h3>
+Task fMRI 0/1/2")
+analysis("<h3><b>Required Analysis</b></h3>
+3D T1w")
+preferences("<h3><b>fMRI 0/1/2 Preferences</b></h3>
 Set the fMRI anlysis preferences for each loaded run
-
-**Task names** : names of the tasks
-
-**Task duration** : duration in seconds of the tasks (only paradigm with constant duration of both tasks is supported)
-
-**Rest duration** : duration in seconds of the rest periods (only paradigm with constant duration of both tasks is supported)
-
-**TR** : times of repetition in seconds (if set to **auto** the preference will be auto detected)
-
-**Number of EPI runs** : EPI runs contained in current sequence (if set to **auto** the preference will be auto detected)
-
-**Block design** : one between **rArA** (rest-taskA-rest-taskA) and **rArBrArB** (rest-taskA-rest-taskB-rest-taskA-rest-taskB). If rArA is selected, Task B will be ignored
-
-**Slice timing** : one among **Unknown** (correction disabled), **Regular Up** , **Regular Down** , **Interleaved** for slice timing correction
-
-**Delete start/end volumes** : volumes to discard from start and end of the sequence
-
-![Shape73](RackMultipart20231204-1-abwxnz_html_c8044da0e672d2dc.gif)
-
-![Shape74](RackMultipart20231204-1-abwxnz_html_e149a2b8a99c95eb.gif)
-
-**Main Steps**
-
-DICOM  Nifti conversion
-
+<b>Task names</b>: names of the tasks
+<b>Task duration</b>: duration in seconds of the tasks (only paradigm with constant duration of both tasks is supported)
+<b>Rest duration</b>: duration in seconds of the rest periods (only paradigm with constant duration of both tasks is supported)
+<b>TR</b>: times of repetition in seconds (if set to auto the preference will be auto detected)
+<b>Number of EPI runs</b>: EPI runs contained in current sequence (if set to auto the preference will be auto detected)
+<b>Block design</b>: one between rArA (rest-taskA-rest-taskA) and rArBrArB (rest-taskA-rest-taskB-rest-taskA-resttaskB). If rArA is selected, Task B will be ignored
+<b>Slice timing</b>: one among <b>Unknown</b> (correction disabled), <b>Regular Up, Regular Down, Interleaved</b> for slice timing correction
+<b>Delete start/end volumes</b>: volumes to discard from start and end of the sequence")
+steps("<h3><b>Main Steps</b></h3>
+DICOM ⮕ Nifti Conversion
 Reference volume selection
-
 Scalp removal
-
 Linear registration to reference space
-
 Start/End volumes removal
-
 Smoothing
-
 Image correction (motion and slice timing correction, outlier removal, denoising)
-
 Intensity normalization
-
 Highpass temporal filtering
-
 Design specific file generation
-
 General linear model estimation
+Cluster extraction")
+results("<h3><b>Results</b></h3>
+<h4><b>For rArA design</b></h4>
+<b>r-fMRI_0_cluster_TaskA_versus_Rest.nii.gz</b>: cluster of activation (task vs rest) in reference space
 
-Cluster extraction
+<h4><b>For rArBrArB design</b></h4>
+<b>r-fMRI_0_cluster_TaskA_versus_TaskB.nii.gz</b>: cluster of activation (task A vs task B) in reference space
+<b>r-fMRI_0_cluster_TaskB_versus_TaskA.nii.gz</b>: cluster of activation (task B vs task A) in reference space")
 
-![Shape75](RackMultipart20231204-1-abwxnz_html_c8044da0e672d2dc.gif)
+data-->steps
+analysis-->steps
+preferences-->steps
+steps-->results
 
-![Shape76](RackMultipart20231204-1-abwxnz_html_7adcec66874ca1be.gif)
+style data fill:#AED6F1,stroke:#5499C7,stroke-width:3px
+style analysis fill:#EDBB99,stroke:#DC7633,stroke-width:3px
+style preferences fill:#D2B4DE,stroke:#8E44AD,stroke-width:3px
+style steps fill:#ABEBC6,stroke:#2ECC71,stroke-width:3px
+style results fill:#E6B0AA,stroke:#CD6155,stroke-width:3px
+```
 
-**Results**
-
-**For rArA design**
-
-**r-fMRI\_0\_cluster\_TaskA\_versus\_Rest.nii.gz:** cluster of activation (task vs rest) in reference space;
-
-**For rArBrArB design**
-
-**r-fMRI\_0\_cluster\_TaskA\_versus\_TaskB.nii.gz:** cluster of activation (task A vs task B) in reference space;
-
-**r-fMRI\_0\_cluster\_TaskB\_versus\_TaskA.nii.gz:** cluster of activation (task B vs task A) in reference space.
+***
 
 ### Venous MRA analysis
 
@@ -502,39 +450,32 @@ Analysis of phase contrasts images (in single or two series) to obtain in-skull 
 
 **Estimated analysis time: ± 1 hour.**
 
-![Shape78](RackMultipart20231204-1-abwxnz_html_7a1f7bb0aafc302.gif) ![Shape77](RackMultipart20231204-1-abwxnz_html_70038e8922a157f7.gif)
-
-**Required Analysis**
-
-3D T1w
-
-**Required Data**
-
-Venous MRA
-
-![Shape79](RackMultipart20231204-1-abwxnz_html_ed6945fd7d197347.gif)
-
-![Shape80](RackMultipart20231204-1-abwxnz_html_4d890a7bd9b52d59.gif)
-
-**Main Steps**
-
-DICOM  Nifti conversion
-
+```mermaid
+flowchart TD
+data("<h3><b>Required Data</b></h3>
+Venous MRA")
+analysis("<h3><b>Required Analysis</b></h3>
+3D T1w")
+steps("<h3><b>Main Steps</b></h3>
+DICOM ⮕ Nifti Conversion
 Scalp removal and skull mask application
-
 Linear registration to reference space
-
 Angiographic phase detection
+Intensity values scaling in 0-100 range")
+results("<h3><b>Results</b></h3>
+<b>r-veins-inskull.nii.gz</b>: intracranial veins in reference space")
 
-Intensity values scaling in 0-100 range
+data-->steps
+analysis-->steps
+steps-->results
 
-![Shape81](RackMultipart20231204-1-abwxnz_html_c8044da0e672d2dc.gif)
+style data fill:#AED6F1,stroke:#5499C7,stroke-width:3px
+style analysis fill:#EDBB99,stroke:#DC7633,stroke-width:3px
+style steps fill:#ABEBC6,stroke:#2ECC71,stroke-width:3px
+style results fill:#E6B0AA,stroke:#CD6155,stroke-width:3px
+```
 
-![Shape82](RackMultipart20231204-1-abwxnz_html_dd9669bd26f99e9f.gif)
-
-**Results**
-
-**r-veins-inskull.nii.gz:** intracranial veins in reference space
+***
 
 ### ![Shape88](RackMultipart20231204-1-abwxnz_html_c7ef24408d2f24aa.gif) ![Shape85](RackMultipart20231204-1-abwxnz_html_7e187ff54429a9c6.gif) ![Shape83](RackMultipart20231204-1-abwxnz_html_7e187ff54429a9c6.gif) ![Shape84](RackMultipart20231204-1-abwxnz_html_7e187ff54429a9c6.gif) ![Shape86](RackMultipart20231204-1-abwxnz_html_7e187ff54429a9c6.gif) ![Shape87](RackMultipart20231204-1-abwxnz_html_7e187ff54429a9c6.gif)
 
