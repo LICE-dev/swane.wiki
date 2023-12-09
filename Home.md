@@ -1,3 +1,4 @@
+<h1 align="center"> SWANe</h1><br>
 <p align="center">
   <a href="#">
     <img alt="SWANe" title="SWANe" src="https://github.com/LICE-dev/swane_supplement/blob/main/swane_supplement/icons/swane.png">
