@@ -44,6 +44,8 @@ A patient tab consists in three subtabs: **Data Load** , **Workflow Execution** 
 
 ![Patient Tab](https://github.com/LICE-dev/swane/assets/65612564/6f67f6dc-67fb-4c3f-bc54-729743f6cabe)
 
+***
+
 ## Data Load subtab
 
 In the **Data Load** subtab the user can select a local folder or an archive (hard-disk, CD, DVD, pen drive, etc.) to scan for looking for DICOM files.
@@ -67,74 +69,71 @@ The user can select and copy a series to the patient's chart using one of the **
 
 It is also possible to delete a series from the patient's chart using the **Clear** button.
 
+> :information_source: **Info**<br>
+Some data slots have tooltips to help the User to correctly use them.<br>
+Move your mouse cursor on **ⓘ** symbol, if any, to show the tooltip.
+
 > :warning: **Warning**<br>
 The **3D T1w** series is mandatory for the start of the workflow.
 
 ![Data Load - Series Import](https://github.com/LICE-dev/swane/assets/65612564/456dc1bc-09ed-4519-af08-cdd3b7fe4980)
 
+***
 
 ## Workflow subtab
+
+The **Workflow Execution** subtab will be accessible after the load of at least the 3D T1w Series in the **Data Load** subtab.
 
 In the **Workflow execution** subtab the user can manage the preferences and execution of workflow types.
 
 It is possible to choose between two sets of preset analyses preferences, labelled as **structural** and **morpho-functional**.
 
-The user can change the default preferences clicking the **Workflow preferences** button.
+> :information_source: **Info**<br>
+At its creation, a patient inherits its **Workflow Preferences** from the application **Default Workflow Preferences** the user can set up via the homonymous option under the **Tools** option on the application menù bar.
 
-![](RackMultipart20231204-1-abwxnz_html_302ff3ed781c1dce.png)
+The user can set up the patient specific workflow preferences by clicking the **Workflow preferences** button.
 
-**Fig. 6 - Workflow subtab - Workflow selection**
+> :warning: **Warning**<br>
+The **Patient Workflow Preference Window** will show only the tabs relative to a loaded series.<br>
+The tabs relative to missing series will be automatically hide.
 
-ⓘInfo
+![Workflow - Patient Workflow Preferences](https://github.com/LICE-dev/swane/assets/65612564/79efa228-56f5-4a7f-a154-479c3622d344)
 
+> :warning: **Warning**<br>
 If an external dependency (e.g.: FreeSurfer for recon-all) or series (e.g.: DTI for tractography) is missing, the relative analysis preference will be disabled.
 
- ![Shape6](RackMultipart20231204-1-abwxnz_html_a312b5277a843b6b.gif)
+After setting preferences and clicking the **Generate SWANe workflow** button, **SWANe** will show the list of the chosen analyses on the left section of the tab.
 
-![](RackMultipart20231204-1-abwxnz_html_22e098eae0e2192e.png)
+![Workflow - Generate Workflow](https://github.com/LICE-dev/swane/assets/65612564/484aacd2-5f2f-4c1b-95fc-9428db5621b2)
 
-**Fig. 7 - Workflow subtab - Workflow preferences**
+The user can click on one of the analyses on the left section to expand it and show the steps list and to view the workflow preview it in the right section of the tab.
 
-After setting preferences and clicking the **Generate SWANe workflow** button, SWANe will show the list of chosen analyses on the left section.
-
-The user can click on one of the analyses on the left section to preview it in the right section.
-
-![](RackMultipart20231204-1-abwxnz_html_cd686a9cd0ace0db.png)
-
-**Fig. 8 - Workflow subtab - Workflow execution**
+![Workflow - Workflow Preview](https://github.com/LICE-dev/swane/assets/65612564/667ff5bd-9681-45cc-8be0-851cad96f88f)
 
 The user can start the workflow with the **Execute SWANe Workflow** button.
 
-SWANe will display a status icon next to the steps of each analysis. The user can expand the list of phases of an analysis by clicking on the arrow next to its name.
+**SWANe** will display a status icon next to the steps of each analysis.
 
-ⓘInfo
-
+> :information_source: **Info**<br>
 In case of error during the execution of one of the scheduled steps, SWANe will continue the other analyses, if possible.
 
- ![Shape7](RackMultipart20231204-1-abwxnz_html_a312b5277a843b6b.gif)
+![Workflow - Workflow Execution](https://github.com/LICE-dev/swane/assets/65612564/4ec825c1-83b2-4a5b-a731-a27757708f2b)
 
-![](RackMultipart20231204-1-abwxnz_html_3ff883013a79df6d.png)
-
-**Fig. 9 - Workflow subtab - Workflow processing**
+***
 
 ## Results Export subtab
 
-In the **Results export** subtab, the user can view the results of tests performed on the patient during the current or previous sessions.
+The **Results export** subtab will be accessible after the first successfull workflow execution of the patient.
 
-⚠Warning
+In the **Results export** subtab the user can view the results of the tests performed on the patient during the current or previous sessions.
 
-If there is a missing results folder in the patient's folder, this subtab will be disabled until the first workflow execution is finished.
+![Results - Results Subtab](https://github.com/LICE-dev/swane/assets/65612564/9f7ed70d-3001-49ca-a019-40155bbf18d7)
 
- ![Shape8](RackMultipart20231204-1-abwxnz_html_601e26b3a76aaa0.gif)
+> :warning: **Warning**<br>
+If the **results** folder is missing inside the patient folder, this subtab will be disabled untill a new workflow execution will be completed successfully for the patient.
 
-ⓘInfo
+If the optional external dependency **3D Slicer** is installed in the system, the user can export the analyses results to a 3D Slicer scene using the **Export results into Slicer scene** button.
 
-If the optional external dependency 3D Slicer is installed in the system, the user can export the analysis results to a 3D Slicer scene using the **Export results into Slicer scene** button.
+**SWANe** will generate a 3D model of the tractography results and display functional maps on cortical surfaces, if available.
 
-SWANe will generate a 3D model of the tractography results and display functional maps on cortical surfaces, if available.
-
- ![Shape9](RackMultipart20231204-1-abwxnz_html_f563f063fc5f5411.gif)
-
-![](RackMultipart20231204-1-abwxnz_html_9fa3c54f7e4efa05.png)
-
-**Fig. 10 - Result export subtab**
+![Results - 3D Slicer Export](https://github.com/LICE-dev/swane/assets/65612564/12d86cc9-867a-44d5-af1b-b0081cef6be2)
