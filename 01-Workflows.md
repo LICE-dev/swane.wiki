@@ -37,7 +37,7 @@ The estimation is based on an Intel i5 8th Gen. 6-core CPU with 8 GB RAM.
 ***
 
 ### 3D T1w analysis
-Generate T13D Nifti files to use as reference.
+Generates T13D Nifti files to use as reference.
 
 **Estimated analysis time: \< 1 min.**
 
@@ -64,7 +64,7 @@ style results fill:#E6B0AA,stroke:#CD6155,stroke-width:3px
 
 ### 3D Flair analysis
 
-Generate 3D Flair Nifti files and perform linear registration to reference space.
+Generates 3D Flair Nifti files and perform linear registration to reference space.
 
 **Estimated analysis time: ± 1 hour.**
 
@@ -95,7 +95,7 @@ style results fill:#E6B0AA,stroke:#CD6155,stroke-width:3px
 
 ### 2D Cor/Sag/Tra Flair analysis
 
-Generate 2D Flair Nifti files and perform linear registration to reference space.
+Generates 2D Flair Nifti files and perform linear registration to reference space.
 
 **Estimated analysis time: ± 1 hour.**
 
@@ -126,189 +126,127 @@ style steps fill:#ABEBC6,stroke:#2ECC71,stroke-width:3px
 style results fill:#E6B0AA,stroke:#CD6155,stroke-width:3px
 ```
 
-![Shape24](RackMultipart20231204-1-abwxnz_html_3abfd5e423d568b9.gif) ![Shape23](RackMultipart20231204-1-abwxnz_html_d2ee0f64af661cac.gif)
-
-**Required Analysis**
-
-3D T1w
-
-**Required Data**
-
-2D Flair
-
-![Shape25](RackMultipart20231204-1-abwxnz_html_7b7e858ed21712e3.gif)
-
-**2D Flair Preference**
-
-**Coronal** OR **Sagittal** OR **Trasverse**
-
-![Shape26](RackMultipart20231204-1-abwxnz_html_ed6945fd7d197347.gif)
-
-![Shape27](RackMultipart20231204-1-abwxnz_html_a4360c718bd6bd21.gif)
-
-**Main Steps**
-
-DICOM  Nifti Conversion
-
-Scalp Removal
-
-Linear registration to reference space
-
-![Shape28](RackMultipart20231204-1-abwxnz_html_ed6945fd7d197347.gif)
-
-![Shape29](RackMultipart20231204-1-abwxnz_html_dd9669bd26f99e9f.gif)
-
-**Results**
-
-**r-flair2d\_cor/sag/tra\_brain.nii.gz** : skull stripped 2D Flair Nifti file
+***
 
 ### Post-contrast 3D T1w analysis
 
-Generate post-contrast 3D T1w NIFTI files and perform linear registration to T13D reference space.
+Generates post-contrast 3D T1w NIFTI files and perform linear registration to T13D reference space.
 
 Generate 3D Flair Nifti files and perform linear registration to reference space.
 
 **Estimated analysis time: ± 1 hour.**
 
-![Shape31](RackMultipart20231204-1-abwxnz_html_3abfd5e423d568b9.gif) ![Shape30](RackMultipart20231204-1-abwxnz_html_d2ee0f64af661cac.gif)
-
-**Required Analysis**
-
-3D T1w
-
-**Required Data**
-
-Post-Contrast 3D T1w
-
-![Shape32](RackMultipart20231204-1-abwxnz_html_c8044da0e672d2dc.gif)
-
-![Shape33](RackMultipart20231204-1-abwxnz_html_a4360c718bd6bd21.gif)
-
-**Main Steps**
-
-DICOM  Nifti Conversion
-
+```mermaid
+flowchart TD
+data("<h3><b>Required Data</b></h3>
+Post-Contrast 3D T1w")
+analysis("<h3><b>Required Analysis</b></h3>
+3D T1w")
+steps("<h3><b>Main Steps</b></h3>
+DICOM ⮕ Nifti Conversion
 Scalp Removal
+Linear registration to reference space")
+results("<h3><b>Results</b></h3>
+<b>r-mdc_brain.nii.gz</b>:  skull stripped Post-Contrast 3D T1w Nifti file
+")
 
-Linear registration to reference space
+data-->steps
+analysis-->steps
+steps-->results
 
-![Shape34](RackMultipart20231204-1-abwxnz_html_ed6945fd7d197347.gif)
+style data fill:#AED6F1,stroke:#5499C7,stroke-width:3px
+style analysis fill:#EDBB99,stroke:#DC7633,stroke-width:3px
+style steps fill:#ABEBC6,stroke:#2ECC71,stroke-width:3px
+style results fill:#E6B0AA,stroke:#CD6155,stroke-width:3px
+```
 
-![Shape35](RackMultipart20231204-1-abwxnz_html_dd9669bd26f99e9f.gif)
-
-**Results**
-
-**r-mdc\_brain.nii.gz** : skull stripped Post-Contrast 3D T1w Nifti file
+***
 
 ### FreeSurfer analysis
 
-Perform FreeSurfer[3] cortical reconstruction and, if enabled, segmentation of the hippocampal substructures and the nuclei of the amygdala.
+Performs FreeSurfer[3] cortical reconstruction and, if enabled, segmentation of the hippocampal substructures and the nuclei of the amygdala.
 
 **Estimated analysis time: ± 10 hours.**
 
-![Shape36](RackMultipart20231204-1-abwxnz_html_e4a1d8fca21720ad.gif)
-
-**Required Analysis**
-
-3D T1w
-
-![Shape38](RackMultipart20231204-1-abwxnz_html_4e5490c43cd3592c.gif) ![Shape37](RackMultipart20231204-1-abwxnz_html_71c7351f1442106.gif)
-
-**FreeSurfer Hippocampal Subfields Preference**
-
-Enables the **segmentation of the hippocampal** and the **amygdala substructures analysis**
-
-**FreeSurfer Analysis Preference**
-
-Enables this analysis
-
-![Shape39](RackMultipart20231204-1-abwxnz_html_c8044da0e672d2dc.gif)
-
-![Shape40](RackMultipart20231204-1-abwxnz_html_34e5af8e6adf70f9.gif)
-
-**Main Steps**
-
+```mermaid
+flowchart TD
+analysis("<h3><b>Required Analysis</b></h3>
+3D T1w")
+freesurferpreferences("<h3><b>FreeSurfer Analysis Preferences</b></h3>
+Enables the FreeSurfer Analysis")
+hippocampalpreferences("<h3><b>FreeSurfer Hippocampal Subfield Preferences</b></h3>
+Enables the <b>segmentation of the hippocampal</b>
+Enables the <b>amygdala substructures</b>")
+steps("<h3><b>Main Steps</b></h3>
 Recon-all cortical reconstruction process
-
-Linear transformation of cortical segmentation in reference space
-
+Linear transformation of cortical segmentation in reference 
+space
 White matter and basal ganglia/thalami (BGT) extraction
+<b>OPTIONAL</b> Hippocampal and amygdala segmentation")
+results("<h3><b>Results</b></h3>
+<b>rh.pial</b>: right hemisphere pial surface
+<b>lh.pial</b>: left hemisphere pial surface
+<b>rh.white</b>: right hemisphere white matter surface
+<b>lh.white</b>: left hemisphere white matter surface
+<b>r-aparc_aseg.mgz</b>: aparc parcellation in T13D reference space
+<b>rh.hippoAmygLabels.mgz</b>: right side labels from 
+segmentation of the hippocampal and amygdala substructures
+<b>lh.hippoAmygLabels.mgz</b>: left side labels from segmentation 
+of the hippocampal and amygdala substructures")
 
-Hippocampal and amygdala segmentation ( **optional** )
+analysis-->steps
+freesurferpreferences-->steps
+hippocampalpreferences-->steps
+steps-->results
 
-![Shape41](RackMultipart20231204-1-abwxnz_html_ed6945fd7d197347.gif)
+style analysis fill:#EDBB99,stroke:#DC7633,stroke-width:3px
+style freesurferpreferences fill:#D2B4DE,stroke:#8E44AD,stroke-width:3px
+style hippocampalpreferences fill:#D2B4DE,stroke:#8E44AD,stroke-width:3px
+style steps fill:#ABEBC6,stroke:#2ECC71,stroke-width:3px
+style results fill:#E6B0AA,stroke:#CD6155,stroke-width:3px
+```
 
-![Shape42](RackMultipart20231204-1-abwxnz_html_72d3a6890f9aea74.gif)
-
-**Results**
-
-**rh.pial** : right hemisphere pial surface
-
-**lh.pial** : left hemisphere pial surface
-
-**rh.white** : right hemisphere white matter surface
-
-**lh.white** : left hemisphere white matter surface
-
-**r-aparc\_aseg.mgz** : aparc parcellation in T13D reference space
-
-**rh.hippoAmygLabels.mgz** : right side labels from segmentation of the hippocampal and amygdala substructures
-
-**lh.hippoAmygLabels.mgz** : left side labels from segmentation of the hippocampal and amygdala substructures
+***
 
 ### FlaT1 analysis
 
-Create a junction[5,6] and extension[7] z-score map based on 3D T1w, 3D Flair and a mean template.
+Creates a junction[5,6] and extension[7] z-score map based on 3D T1w, 3D Flair and a mean template.
 
 **Estimated analysis time: ± 1 hour.**
 
-![Shape43](RackMultipart20231204-1-abwxnz_html_d2ea334887d7db41.gif)
-
-**Required Analysis**
-
+```mermaid
+flowchart TD
+analysis("<h3><b>Required Analysis</b></h3>
 3D T1w
-
-3D Flair
-
-![Shape44](RackMultipart20231204-1-abwxnz_html_819f6b072592f12f.gif)
-
-**FLAT1 Preference**
-
-**Coronal** OR **Sagittal** OR **Trasverse**
-
-![Shape45](RackMultipart20231204-1-abwxnz_html_c8044da0e672d2dc.gif)
-
-![Shape46](RackMultipart20231204-1-abwxnz_html_51a072d14db2829d.gif)
-
-**Main Steps**
-
+3D Flair")
+preferences("<h3><b>FlaT1 Preferences</b></h3>
+<b>Coronal</b> OR <b>Sagittal</b> OR <b>Trasverse</b>")
+steps("<h3><b>Main Steps</b></h3>
 Nonlinear registration to MNI atlas
-
 Segmentation of white matter, grey matter, CFS
-
 Flair/T1 normalization (binary flair)
-
 Outliers and cerebellum removal
-
-External percentiles removal for gray white matter and gray matter distribution
-
+External percentiles removal for gray white matter and gray 
+matter distribution
 Junction and z-score map calculation
-
 Brain/cerebellum grey matter normalization
+Extension and z-score map calculation")
+results("<h3><b>Results</b></h3>
+<b>r-extension_z.nii.gz</b>: extension z-score map in reference space
+<b>r-junction_z.nii.gz</b>: junction z-score map in reference space
+<b>r-binary_flair.nii.gz</b>: binary flair in reference space")
 
-Extension and z-score map calculation
+analysis-->steps
+preferences-->steps
+steps-->results
 
-![Shape47](RackMultipart20231204-1-abwxnz_html_ed6945fd7d197347.gif)
+style analysis fill:#EDBB99,stroke:#DC7633,stroke-width:3px
+style preferences fill:#D2B4DE,stroke:#8E44AD,stroke-width:3px
+style steps fill:#ABEBC6,stroke:#2ECC71,stroke-width:3px
+style results fill:#E6B0AA,stroke:#CD6155,stroke-width:3px
+```
 
-![Shape48](RackMultipart20231204-1-abwxnz_html_880585cec2594d41.gif)
-
-**Results**
-
-**r-extension\_z.nii.gz** : extension z-score map in reference space
-
-**r-junction\_z.nii.gz** : junction z-score map in reference space
-
-**r-binary\_flair.nii.gz** : binary flair in reference space
+***
 
 ### PET & Arterial Spin Labeling (ASL) analysis
 
@@ -320,71 +258,55 @@ Analysis for:
 
 **Estimated analysis time: ± 10 hours.**
 
-![Shape49](RackMultipart20231204-1-abwxnz_html_c085ade03d08c20e.gif) ![Shape50](RackMultipart20231204-1-abwxnz_html_b54796829c01309a.gif)
-
-**Required Data**
-
-PET or ASL
-
-**Required Analysis**
-
+```mermaid
+flowchart TD
+data("<h3><b>Required Data</b></h3>
+PET or ASL")
+analysis("<h3><b>Required Analysis</b></h3>
 3D T1w
-
-FreeSurfer ( **optional** )
-
-![Shape51](RackMultipart20231204-1-abwxnz_html_819f6b072592f12f.gif)
-
-**Asymmetry Index Map for ASL & PET Preference**
-
-Enables the asymmetry index calculation
-
-![Shape52](RackMultipart20231204-1-abwxnz_html_c8044da0e672d2dc.gif)
-
-![Shape53](RackMultipart20231204-1-abwxnz_html_56938364c3b51007.gif)
-
-**Main Steps**
-
-DICOM  Nifti conversion
-
+<b>OPTIONAL</b> FreeSurfer")
+preferences("<h3><b>Asymmetry Index Map for ASL & PET Preferences</b></h3>
+Enables the asymmetry index calculation")
+steps("<h3><b>Main Steps</b></h3>
+DICOM ⮕ Nifti Conversion
 Brain mask for Scalp removal
-
 Linear registration to reference space
-
 Smoothing
 
-**With Asymmetry index preference enabled**
-
+<h4><b>With Asymmetry Index preference enabled</b></h4>
 Nonlinear registration to symmetric atlas
-
 Asymmetry index calculation
 
-**With FreeSurfer analysis available**
-
+<h4><b>With FreeSurfer analysis avaiable</b></h4>
 Intensity normalization compared to BGT
+Maps projection on RH/LH pial surface")
+results("<h3><b>Results</b></h3>
+<b>r-pet/asl.nii.gz</b>: functional map in reference space
 
-Maps projection on RH/LH pial surface
+<h4><b>With Asymmetry Index</b></h4>
+<b>r-pet/asl_ai.nii.gz</b>: asymmetry index in reference space
+<b>pet/asl_ai_surf_rh/lh.mgz</b>: asymmetry index projection on RH/LH pial surface
 
-![Shape54](RackMultipart20231204-1-abwxnz_html_c8044da0e672d2dc.gif)
+<h4><b>With FreeSurfer</b></h4>
+<b>r-pet/asl_zscore.nii.gz</b>: z-score statistics compared to BGT
+<b>pet/asl_surf_rh/lh.mgz</b>: map projection on RH/LH pial 
+surface
+<b>pet/asl_zscore_surf_rh/lh.mgz</b>: z-score map projection on 
+RH/LH pial surface")
 
-![Shape55](RackMultipart20231204-1-abwxnz_html_8b21e9c67d08eaa2.gif)
+data-->steps
+analysis-->steps
+preferences-->steps
+steps-->results
 
-**Results**
+style data fill:#AED6F1,stroke:#5499C7,stroke-width:3px
+style analysis fill:#EDBB99,stroke:#DC7633,stroke-width:3px
+style preferences fill:#D2B4DE,stroke:#8E44AD,stroke-width:3px
+style steps fill:#ABEBC6,stroke:#2ECC71,stroke-width:3px
+style results fill:#E6B0AA,stroke:#CD6155,stroke-width:3px
+```
 
-**r-pet/asl.nii.gz** : functional map in reference space
-
-**With FreeSurfer**
-
-**r-pet/asl\_zscore.nii.gz** : z-score statistics compared to BGT
-
-**pet/asl\_surf\_rh/lh.mgz** : map projection on RH/LH pial surface
-
-**pet/asl\_zscore\_surf\_rh/lh.mgz** : z-score map projection on RH/LH pial surface
-
-**With Asymmetry Index**
-
-**r-pet/asl\_ai.nii.gz** : asymmetry index in reference space
-
-**pet/asl\_ai\_surf\_rh/lh.mgz** : asymmetry index projection on RH/LH pial surface
+***
 
 ### Diffusion Tensor Imaging preprocessing
 
