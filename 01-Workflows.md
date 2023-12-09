@@ -477,90 +477,88 @@ style results fill:#E6B0AA,stroke:#CD6155,stroke-width:3px
 
 ***
 
-### ![Shape88](RackMultipart20231204-1-abwxnz_html_c7ef24408d2f24aa.gif) ![Shape85](RackMultipart20231204-1-abwxnz_html_7e187ff54429a9c6.gif) ![Shape83](RackMultipart20231204-1-abwxnz_html_7e187ff54429a9c6.gif) ![Shape84](RackMultipart20231204-1-abwxnz_html_7e187ff54429a9c6.gif) ![Shape86](RackMultipart20231204-1-abwxnz_html_7e187ff54429a9c6.gif) ![Shape87](RackMultipart20231204-1-abwxnz_html_7e187ff54429a9c6.gif)
+### Morpho-Functional Workflows Summary
 
-**3D Flair**
+```mermaid
+flowchart TD
+subgraph INPUTS
+3dt1w_inputs("<h3><b>3D T1w</b></h3>")
+3dflair_inputs("<h3><b>3D Flair</b></h3>")
+2dflair_inputs("<h3><b>2D Flair</b></h3>")
+postcontrast_inputs("<h3><b>Post-Contrast 3D T1w</b></h3>")
+petasl_inputs("<h3><b>PET or ASL</b></h3>")
+end
+subgraph ANALYSES
+3dt1w_analysis("<h3><b>3D T1w</b></h3>")
+3dflair_analysis("<h3><b>3D Flair</b></h3>")
+2dflair_analysis("<h3><b>2D Cor/Sag/Tra Flair</b></h3>")
+postcontrast_analysis("<h3><b>Post-Contrast 3D T1w</b></h3>")
+freesurfer_analysis("<h3><b>FreeSurfer</b></h3>")
+flat1_analysis("<h3><b>FlaT1</b></h3>")
+petasl_analysis("<h3><b>PET & ASL</b></h3>")
+end
+subgraph RESULTS
+3dt1w_outputs("<h3><b>3D T1w Outputs</b></h3>")
+3dflair_outputs("<h3><b>3D Flair Outputs</b></h3>")
+2dflair_outputs("<h3><b>2D Cor/Sag/Tra Flair Outputs</b></h3>")
+postcontrast_outputs("<h3><b>Post-Contrast 3D T1w Outputs</b></h3>")
+freesurfer_outputs("<h3><b>FreeSurfer Outputs</b></h3>")
+flat1_outputs("<h3><b>FlaT1 Outputs</b></h3>")
+petasl_outputs("<h3><b>PET/ASL Outputs</b></h3>")
+end
 
-**2D Flair**
+3dt1w_inputs-->3dt1w_analysis-->3dt1w_outputs
+3dflair_inputs-->3dflair_analysis-->3dflair_outputs
+2dflair_inputs-->2dflair_analysis-->2dflair_outputs
+postcontrast_inputs-->postcontrast_analysis-->postcontrast_outputs
+freesurfer_analysis-->freesurfer_outputs
+flat1_analysis-->flat1_outputs
+petasl_inputs-->petasl_analysis-->petasl_outputs
+3dt1w_outputs-->3dflair_analysis & 2dflair_analysis & postcontrast_analysis & freesurfer_analysis & flat1_analysis & petasl_analysis
+3dflair_outputs-->flat1_analysis
+freesurfer_outputs-->petasl_analysis
 
-**3D T1w**
+style INPUTS fill:#AED6F1,stroke:#5499C7,stroke-width:3px
+style ANALYSES fill:#ABEBC6,stroke:#2ECC71,stroke-width:3px
+style RESULTS fill:#E6B0AA,stroke:#CD6155,stroke-width:3px
+```
 
-**Post-Contrast 3D T1w**
+***
 
-**PET or ASL**
+### Structural Workflows Summary
 
-**Morpho-Functional Inputs**
+```mermaid
+flowchart TD
+subgraph INPUTS
+dti_inputs("<h3><b>Diffusion Tensor Imaging</b></h3>")
+fmri_inputs("<h3><b>Task fMRI</b></h3>")
+venous_inputs("<h3><b>Venous MRA</b></h3>")
+end
+subgraph ANALYSES
+dti_analysis("<h3><b>Diffusion Tensor Imaging Preprocessing</b></h3>")
+tract_analysis("<h3><b>Tractography</b></h3>")
+fmri_analysis("<h3><b>Task fMRI</b></h3>")
+venous_analysis("<h3><b>Venous MRA</b></h3>")
+end
+subgraph MORPHO[MORPHO-FUNCTIONAL OUTPUTS]
+3dt1w_outputs("<h3><b>3D T1w Outputs</b></h3>")
+end
+subgraph RESULTS
+dti_outputs("<h3><b>DTI Preprocessing Outputs</b></h3>")
+tract_outputs("<h3><b>Tractography Outputs</b></h3>")
+fmri_outputs("<h3><b>Task fMRI Outputs</b></h3>")
+venous_outputs("<h3><b>Venous MRA Outputs</b></h3>")
+end
 
-**Morpho-Functional Workflows Summary**
+dti_inputs-->dti_analysis-->dti_outputs
+fmri_inputs-->fmri_analysis-->fmri_outputs
+venous_inputs-->venous_analysis-->venous_outputs
+tract_analysis-->tract_outputs
+3dt1w_outputs-->dti_analysis & tract_analysis & fmri_analysis & venous_analysis
+dti_outputs-->tract_analysis
 
-![Shape95](RackMultipart20231204-1-abwxnz_html_1f9c5e29fd7b501a.gif) ![Shape91](RackMultipart20231204-1-abwxnz_html_1f9c5e29fd7b501a.gif) ![Shape90](RackMultipart20231204-1-abwxnz_html_1f9c5e29fd7b501a.gif) ![Shape94](RackMultipart20231204-1-abwxnz_html_1f9c5e29fd7b501a.gif) ![Shape93](RackMultipart20231204-1-abwxnz_html_1f9c5e29fd7b501a.gif) ![Shape89](RackMultipart20231204-1-abwxnz_html_1f9c5e29fd7b501a.gif) ![Shape92](RackMultipart20231204-1-abwxnz_html_1f9c5e29fd7b501a.gif)
-
-**FLAT1**
-
-**Post-Contrast 3D T1w**
-
-**FreeSurfer**
-
-**PET & ASL**
-
-**3D Flair**
-
-**2D Cor/Sag/Tra Flair**
-
-**3D T1w**
-
-![Shape117](RackMultipart20231204-1-abwxnz_html_c4aa59f969508e2b.gif) ![Shape96](RackMultipart20231204-1-abwxnz_html_6847d92fe51bdc1.gif) ![Shape107](RackMultipart20231204-1-abwxnz_html_112a8d50fa469c7e.gif) ![Shape105](RackMultipart20231204-1-abwxnz_html_7c2c60579cf7394d.gif) ![Shape103](RackMultipart20231204-1-abwxnz_html_7c2c60579cf7394d.gif) ![Shape104](RackMultipart20231204-1-abwxnz_html_7c2c60579cf7394d.gif) ![Shape102](RackMultipart20231204-1-abwxnz_html_7c2c60579cf7394d.gif) ![Shape101](RackMultipart20231204-1-abwxnz_html_7c2c60579cf7394d.gif) ![Shape100](RackMultipart20231204-1-abwxnz_html_7c2c60579cf7394d.gif) ![Shape106](RackMultipart20231204-1-abwxnz_html_7d2b6a5e00d84a87.gif) ![Shape116](RackMultipart20231204-1-abwxnz_html_7eff9486fd78281b.gif) ![Shape109](RackMultipart20231204-1-abwxnz_html_fa8e5cd8fa456fbb.gif) ![Shape108](RackMultipart20231204-1-abwxnz_html_405e71916c516da7.gif) ![Shape112](RackMultipart20231204-1-abwxnz_html_783dde027bad22b0.gif) ![Shape115](RackMultipart20231204-1-abwxnz_html_3c717b0a82febb51.gif) ![Shape114](RackMultipart20231204-1-abwxnz_html_3c717b0a82febb51.gif) ![Shape99](RackMultipart20231204-1-abwxnz_html_f1a6fcb3f5ecd002.gif) ![Shape97](RackMultipart20231204-1-abwxnz_html_3c717b0a82febb51.gif) ![Shape98](RackMultipart20231204-1-abwxnz_html_3c717b0a82febb51.gif) ![Shape110](RackMultipart20231204-1-abwxnz_html_89934515dc5f9c7.gif) ![Shape111](RackMultipart20231204-1-abwxnz_html_d5aa4f575470ba21.gif) ![Shape113](RackMultipart20231204-1-abwxnz_html_c983cf1dc180c7d0.gif)
-
-**3D T1w Outputs**
-
-**FLAT1 Outputs**
-
-**PET/ASL Outputs**
-
-**FreeSurfer Outputs**
-
-**Post-Contrast 3D T1w Outputs**
-
-**2D Cor/Sag/Tra Flair Outputs**
-
-**3D Flair Outputs**
-
-**Morpho-Functional Results**
-
-### ![Shape121](RackMultipart20231204-1-abwxnz_html_c7ef24408d2f24aa.gif) ![Shape118](RackMultipart20231204-1-abwxnz_html_d657ab5d387768c4.gif) ![Shape120](RackMultipart20231204-1-abwxnz_html_ca6a7d2191bee000.gif) ![Shape119](RackMultipart20231204-1-abwxnz_html_ca6a7d2191bee000.gif)
-
-**Diffusion Tensor Imaging**
-
-**Task fMRI**
-
-**Venous MRA**
-
-**Structural Inputs**
-
-**Structural Workflows Summary**
-
-![Shape125](RackMultipart20231204-1-abwxnz_html_1f9c5e29fd7b501a.gif) ![Shape124](RackMultipart20231204-1-abwxnz_html_1f9c5e29fd7b501a.gif) ![Shape122](RackMultipart20231204-1-abwxnz_html_1f9c5e29fd7b501a.gif) ![Shape123](RackMultipart20231204-1-abwxnz_html_1f9c5e29fd7b501a.gif)
-
-**Venous MRA**
-
-**Task fMRI**
-
-**Tractography**
-
-**Diffusion Tensor Imaging Preprocessing**
-
-![Shape141](RackMultipart20231204-1-abwxnz_html_93b11585190ccf4f.gif) ![Shape137](RackMultipart20231204-1-abwxnz_html_ad1f0b3eee7e9897.gif) ![Shape130](RackMultipart20231204-1-abwxnz_html_5902bb045630adf1.gif) ![Shape135](RackMultipart20231204-1-abwxnz_html_5902bb045630adf1.gif) ![Shape136](RackMultipart20231204-1-abwxnz_html_c79ebe93d5579dfc.gif) ![Shape131](RackMultipart20231204-1-abwxnz_html_5c2d0bc6936dfafc.gif) ![Shape132](RackMultipart20231204-1-abwxnz_html_3c717b0a82febb51.gif) ![Shape134](RackMultipart20231204-1-abwxnz_html_3c717b0a82febb51.gif) ![Shape140](RackMultipart20231204-1-abwxnz_html_4d9f4adf1ec739ff.gif) ![Shape139](RackMultipart20231204-1-abwxnz_html_1519f6258d552545.gif) ![Shape138](RackMultipart20231204-1-abwxnz_html_92971dbc3404376d.gif) ![Shape133](RackMultipart20231204-1-abwxnz_html_3c717b0a82febb51.gif) ![Shape129](RackMultipart20231204-1-abwxnz_html_5902bb045630adf1.gif) ![Shape128](RackMultipart20231204-1-abwxnz_html_dfa4b9ae5121a554.gif) ![Shape127](RackMultipart20231204-1-abwxnz_html_9110caf4c8e363b7.gif) ![Shape126](RackMultipart20231204-1-abwxnz_html_f63a8441d6d7d148.gif)
-
-**DTI Preprocessing Output**
-
-**Tractography Outputs**
-
-**Task fMRI Outputs**
-
-**Venous MRA Outputs**
-
-**3D T1w Outputs**
-
-**Morpho-Functional Results**
-
-**Structural Results**
+style INPUTS fill:#AED6F1,stroke:#5499C7,stroke-width:3px
+style ANALYSES fill:#ABEBC6,stroke:#2ECC71,stroke-width:3px
+style MORPHO fill:#EDBB99,stroke:#DC7633,stroke-width:3px
+style RESULTS fill:#E6B0AA,stroke:#CD6155,stroke-width:3px
+```
