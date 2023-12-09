@@ -41,12 +41,24 @@ Generate T13D Nifti files to use as reference.
 
 **Estimated analysis time: \< 1 min.**
 
-flowchart LR
-    data(Required Data)
-    steps(Main Steps)
-    results(Results)
-    data-->steps
-    steps-->results
+```mermaid
+flowchart TD
+data("**Required Data**
+3D T1w")
+steps("**Main Steps**
+DICOM --> Nifti Conversion
+Scalp Removal")
+results("**Results**
+**ref.nii.gz**: T13D Nifti file
+**ref_brain.nii.gz**: skull stripped T13D Nifti file")
+
+data-->steps
+steps-->results
+
+style data fill:#AED6F1,stroke:#5499C7,stroke-width:3px
+style steps fill:#ABEBC6,stroke:#2ECC71,stroke-width:3px
+style results fill:#E6B0AA,stroke:#CD6155,stroke-width:3px
+```
 
 ![Shape12](RackMultipart20231204-1-abwxnz_html_e1e86e1f282e2535.gif)
 
