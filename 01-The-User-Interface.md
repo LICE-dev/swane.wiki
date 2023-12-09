@@ -1,14 +1,18 @@
-SWANe includes an easy-to-use interface for managing patient records, importing DICOM images, generating and executing workflow, and exporting results.
+**SWANe** includes an easy-to-use interface for managing patient records, importing DICOM images, generating and executing workflow, and exporting results.
 
 ## Home
 
-The **HOME** tab of SWANe user interface shows dependency presence and version check.
+The **HOME** tab of SWANe user interface shows the results of dependency presence and version check processes.
 
-If a dependency is missing, a warning message and a link to the relevant installation guide is displayed. For a complete installation guide, see the [**Getting Started**](#Getting_Started) section of this guide.
+If a dependency is missing or obsolete, an error message and a link to the dependency installation guide is displayed.
 
-![](RackMultipart20231204-1-abwxnz_html_496e3c45c3a12d9a.png)
+![home-error](https://github.com/LICE-dev/swane/assets/65612564/fad06444-4b11-4477-8d05-048d7485c706)
 
-**Fig. 1 - Home Screen**
+If a license or an optional dependency is missing, a warning message and a link to the referred instructions is displayed.
+
+![home-warning](https://github.com/LICE-dev/swane/assets/65612564/12f82f5b-b319-41b2-b88f-bf3761bcdb37)
+
+For a complete installation guide, see the [**Getting Started**](https://github.com/LICE-dev/swane/wiki/03-Getting-Started) section of this wiki.
 
 ⓘInfo
 
