@@ -1,98 +1,85 @@
 **SWANe** includes an easy-to-use interface for managing patient records, importing DICOM images, generating and executing workflow, and exporting results.
 
+***
+
 ## Home
 
-The **HOME** tab of SWANe user interface shows the results of dependency presence and version check processes.
+The **HOME** tab of **SWANe** user interface shows the results of dependency presence and version check processes.
+
+![Home - Dependency Check](https://github.com/LICE-dev/swane/assets/65612564/6951aeff-3692-49c8-9ba4-5347c5cc1527)
 
 If a dependency is missing or obsolete, an error message and a link to the dependency installation guide is displayed.
 
-![home-error](https://github.com/LICE-dev/swane/assets/65612564/fad06444-4b11-4477-8d05-048d7485c706)
+![Home - Dependency Error](https://github.com/LICE-dev/swane/assets/65612564/fad06444-4b11-4477-8d05-048d7485c706)
 
 If a license or an optional dependency is missing, a warning message and a link to the referred instructions is displayed.
 
-![home-warning](https://github.com/LICE-dev/swane/assets/65612564/12f82f5b-b319-41b2-b88f-bf3761bcdb37)
+![Home - Dependency Warning](https://github.com/LICE-dev/swane/assets/65612564/12f82f5b-b319-41b2-b88f-bf3761bcdb37)
 
 For a complete installation guide, see the [**Getting Started**](https://github.com/LICE-dev/swane/wiki/03-Getting-Started) section of this wiki.
 
-ⓘInfo
-
-When SWANe starts for the first time, the user needs to to choose a master working directory to store the patient subfolders.
-
+> :information_source: **Info**<br>
+When **SWANe** starts for the first time, the user needs to to choose a master working directory to store the patient subfolders.<br>
 The user can change the master working directory in the application preferences.
 
- ![Shape1](RackMultipart20231204-1-abwxnz_html_28bf50b814878ca5.gif)
+![Choose Patient Folder Message](https://github.com/LICE-dev/swane/assets/65612564/a27da47d-6eb6-435e-8033-3b03af33c914)
+
+![Choose Patient Folder](https://github.com/LICE-dev/swane/assets/65612564/a4986807-0514-4689-a859-16cbd7ea5603)
+
+***
 
 ## Patient Tab
 
-When creating or uploading a patient subfolder, a patient tab consisting of three subtabs is opened in the SWANe interface: **Data Load** , **Workflow Execution** , and **Result export**.
+The user can create or load a patient using the **File** option on the application menù bar.
 
-![](RackMultipart20231204-1-abwxnz_html_a92353b18f9706f0.png)
+> :information_source: **Info**<br>
+The **Create new patient** option will create a new patient subfolder inside the **SWANe** master working directory. This subfolder will contain all the results, logs and info related to this patient and the workflows launched on its series (see the [**Advanced Info**](https://github.com/LICE-dev/swane/wiki/06-Advanced-Info) section for further details).<br>
+After the creation of a patient subfolder, the user can access and modify it using the **Load existing patient** option and selecting the desired patient subfolder from inside the **SWANe** master working directory.
 
-**Fig. 2 - Patient load option**
+![Create Patient](https://github.com/LICE-dev/swane/assets/65612564/f975db91-d241-4ad5-abae-c945bdb2a25b)
 
-![](RackMultipart20231204-1-abwxnz_html_b2f21f18da4764ed.png)
+![Create Patient Confirmation](https://github.com/LICE-dev/swane/assets/65612564/64297864-2646-4363-a362-2a71675c45c0)
 
-**Fig. 3 - Patient Tab Screen**
+A patient tab consists in three subtabs: **Data Load** , **Workflow Execution** , and **Result export**.
 
-ⓘInfo
-
-The **Create new patient** option will create a new patient subfolder inside the SWANe master working directory. This subfolder will contain all the results, logs and info related to this patient and the workflows launched on its series (see the **For Nerds** chapter for further details).
-
-After the creation of a patient subfolder, the user can access and modify it using the **Load existing patient** option and selecting the desired patient subfolder from inside the SWANe master working directory.
-
- ![Shape2](RackMultipart20231204-1-abwxnz_html_8067b563f797bb4.gif)
+![Patient Tab](https://github.com/LICE-dev/swane/assets/65612564/6f67f6dc-67fb-4c3f-bc54-729743f6cabe)
 
 ## Data Load subtab
 
-In the **Data Load** subtab, the user can select a folder for scanning DICOM files.
+In the **Data Load** subtab the user can select a local folder or an archive (hard-disk, CD, DVD, pen drive, etc.) to scan for looking for DICOM files.
 
-The found series are listed in the right section.
+![Data Load - Scanning DICOM folder](https://github.com/LICE-dev/swane/assets/65612564/5e2732ba-5b3f-45f3-a41d-7fbdf9bc8111)
 
-⚠Warning
+The found series are listed in the right section of the subtab.
 
-The DICOM files must have the same Patient ID, otherwise SWANe will return an error.
-
-The Patient ID check has been implemented to avoid the erroneous loading of DICOM files referred to different patients in the same patient folder.
-
+> :warning: **Warning**<br>
+The DICOM files must have the same Patient ID, otherwise SWANe will return an error.<br>
+The Patient ID check has been implemented to avoid the erroneous loading of DICOM files referred to different patients in the same patient folder.<br>
 If DICOM files with different Patient IDs refer to the same patient, the workflows can still be executed by placing the files in different folders based on their Patient IDs.
 
- ![Shape3](RackMultipart20231204-1-abwxnz_html_286d6b08a05401d3.gif)
-
-![](RackMultipart20231204-1-abwxnz_html_9fb71ed6dbc892.png)
-
-**Fig. 4 - Data Load subtab Screen**
-
-ⓘInfo
-
-Some data slots have tooltips to help the User to correctly use them.
-
+> :information_source: **Info**<br>
+Some data slots have tooltips to help the User to correctly use them.<br>
 Move your mouse cursor on **ⓘ** symbol, if any, to show the tooltip.
 
- ![Shape4](RackMultipart20231204-1-abwxnz_html_89e87a460a15d83f.gif)
+![Data Load - Scan DICOM results](https://github.com/LICE-dev/swane/assets/65612564/e4b5c9d6-724f-4691-9dbe-b13ddc948e65)
 
 The user can select and copy a series to the patient's chart using one of the **Import** buttons in the left section.
 
 It is also possible to delete a series from the patient's chart using the **Clear** button.
 
-⚠Warning
+> :warning: **Warning**<br>
+The **3D T1w** series is mandatory for the start of the workflow.
 
-The 3D T1w series is mandatory for the start of the workflow.
+![Data Load - Series Import](https://github.com/LICE-dev/swane/assets/65612564/456dc1bc-09ed-4519-af08-cdd3b7fe4980)
 
- ![Shape5](RackMultipart20231204-1-abwxnz_html_992e20dcb6aae199.gif)
-
-![](RackMultipart20231204-1-abwxnz_html_ae25d4ac3a111e26.png)
-
-**Fig. 5 - Data Load subtab - DCOM selection**
 
 ## Workflow subtab
 
-In the **Workflow execution** subtab, the user can manage the preferences and execution of workflow types.
+In the **Workflow execution** subtab the user can manage the preferences and execution of workflow types.
 
-The user can choose between **structural** and **morpho-functional** workflows, described in details in the following sections.
+It is possible to choose between two sets of preset analyses preferences, labelled as **structural** and **morpho-functional**.
 
-Each of these workflows will set up a predefined list of analysis.
-
-The user can change them at will through the **Workflow preferences** button.
+The user can change the default preferences clicking the **Workflow preferences** button.
 
 ![](RackMultipart20231204-1-abwxnz_html_302ff3ed781c1dce.png)
 
