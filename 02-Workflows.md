@@ -480,7 +480,7 @@ style results fill:#E6B0AA,stroke:#CD6155,stroke-width:3px
 # Morpho-Functional Workflows Summary
 
 ```mermaid
-flowchart TD
+flowchart RL
 subgraph INPUTS
 3dt1w_inputs("<h3><b>3D T1w</b></h3>")
 3dflair_inputs("<h3><b>3D Flair</b></h3>")
@@ -528,7 +528,7 @@ style RESULTS fill:#E6B0AA,stroke:#CD6155,stroke-width:3px
 # Structural Workflows Summary
 
 ```mermaid
-flowchart TD
+flowchart RL
 subgraph INPUTS
 dti_inputs("<h3><b>Diffusion Tensor Imaging</b></h3>")
 fmri_inputs("<h3><b>Task fMRI</b></h3>")
