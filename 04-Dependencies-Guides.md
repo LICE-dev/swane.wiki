@@ -5,7 +5,9 @@ Each one of these dependencies are free and some of them are open-source.<br/>
 That means that there is rarely an assistance service to resolve the issues that can occur using the softwares.<br/>
 By the way it's always possible to find help and clarifications on the websites, official documentations and forums of the dependencies developing communities.
 
-## Python
+***
+
+# Python
 
 [Python](https://www.python.org/doc/essays/blurb/) is an interpreted, object-oriented, high-level programming language with dynamic semantics.
 
@@ -21,7 +23,7 @@ Python 3.9.6
 
 If Python3 is missing or its version is \< 3.7, install Python 3.10 following the instructions below:
 
-**Ubuntu –** [**External Full Guide**](https://realpython.com/installing-python/#how-to-install-python-on-linux)
+## **Ubuntu –** [**External Full Guide**](https://realpython.com/installing-python/#how-to-install-python-on-linux)
 
 ```
 sudo apt update
@@ -30,29 +32,35 @@ sudo apt install python3.10 python3-pip
 Python 3.9.6
 ```
 
-**macOS –** [**External Full Guide**](https://realpython.com/installing-python/#how-to-install-python-on-macos)
+## **macOS –** [**External Full Guide**](https://realpython.com/installing-python/#how-to-install-python-on-macos)
 
 Download the installer from this [link](https://www.python.org/downloads/macos/) and launch it.
+
+***
 
 ## PIP
 
 [PIP](https://pip.pypa.io/en/stable/) is the most common package installer for Python.
 
-A lot of Python libraries and softwares, such as SWANe, are published on PIP.
+A lot of Python libraries and softwares, such as **SWANe**, are published on PIP.
 
 After the installation of Python3, PIP can be installed following the [official guide](https://pip.pypa.io/en/stable/installation/) by launching the following command on terminal window:
+
+## **Ubuntu/macOS**
 
 ```
 python3 -m ensurepip --upgrade
 ```
 
-## Dmc2niix
+***
+
+# Dmc2niix
 
 [Dcm2niix](https://github.com/rordenlab/dcm2niix)[2] is designed to convert neuroimaging data from the DICOM format to the Nifti format.
 
 Many scientific tools expect medical images to be stored in the Nifti format, much simplier than the DICOM format. That's why dcm2niix is one of the mandatory dependencies of SWANe.
 
-**Ubuntu –** [**Official Guide**](/Users/annaelisabettavaudano/Downloads/Ubuntu)
+## **Ubuntu –** [**Official Guide**](/Users/annaelisabettavaudano/Downloads/Ubuntu)
 
 On a terminal window launch the following command:
 
@@ -60,7 +68,7 @@ On a terminal window launch the following command:
 sudo apt install dcm2niix
 ```
 
-**macOS –** [**Official Guide**](https://github.com/rordenlab/dcm2niix#:~:text=cmake%20pkg%2Dconfig-,MacOS,-%3A%20brew%20install)
+## **macOS –** [**Official Guide**](https://github.com/rordenlab/dcm2niix#:~:text=cmake%20pkg%2Dconfig-,MacOS,-%3A%20brew%20install)
 
 On a terminal window launch the following command:
 
@@ -75,7 +83,9 @@ You can use another macOS package manager, but for this dependency we suggest yo
 > [!TIP]
 If you have difficulty installing dcm2niix via MacPorts, you can download and execute the latest Mac Package Installer (.pkg file) from the official [GitHub Releases](https://github.com/rordenlab/dcm2niix/releases) webpage.
 
-## FSL
+***
+
+# FSL
 
 [FSL](https://fsl.fmrib.ox.ac.uk/fsl/fslwiki/FSL)[4] is a comprehensive library of analysis tools for FMRI, MRI and DTI brain imaging data.
 
@@ -85,7 +95,7 @@ It's one of the mandatory dependencies of SWANe.
 FSL is a heavy software, the installation could take time.<br/>
 Some of the oldest 6.0.5.X versions encounter issues with the Robust parameter. To avoid them, please install the recommended FSL version (6.0.6).
 
-**Ubuntu –** [**Official Guide**](https://fsl.fmrib.ox.ac.uk/fsl/fslwiki/FslInstallation#Installing_FSL)
+## **Ubuntu –** [**Official Guide**](https://fsl.fmrib.ox.ac.uk/fsl/fslwiki/FslInstallation#Installing_FSL)
 
 Download the installer script from this [link](http://fsl.fmrib.ox.ac.uk/fsldownloads), open a terminal window and launch the following command:
 
@@ -96,7 +106,7 @@ python3 fslinstaller.py
 
 Logout and login to start using FSL.
 
-**macOS –** [**Official Guide**](https://fsl.fmrib.ox.ac.uk/fsl/fslwiki/FslInstallation#Installing_FSL)
+## **macOS –** [**Official Guide**](https://fsl.fmrib.ox.ac.uk/fsl/fslwiki/FslInstallation#Installing_FSL)
 
 Download the installer script from this [link](http://fsl.fmrib.ox.ac.uk/fsldownloads), open a terminal-window and launch the following command:
 
@@ -107,7 +117,9 @@ python3 fslinstaller.py
 
 Logout and login to start using FSL.
 
-## FreeSurfer
+***
+
+# FreeSurfer
 
 [FreeSurfer](https://surfer.nmr.mgh.harvard.edu/fswiki/FreeSurferWiki)[3] is a software package for the analysis and visualization of structural and functional neuroimaging data from cross-sectional or longitudinal studies.
 
@@ -115,7 +127,7 @@ If FreeSurfer is available on your system, SWANe can run recon-all cortical reco
 
 Download the right version from this [link](https://surfer.nmr.mgh.harvard.edu/fswiki/rel7downloads) and follow the configuration instructions below.
 
-**Ubuntu –** [**Official Guide**](https://surfer.nmr.mgh.harvard.edu/fswiki/FS7_linux#InstallationwiththeTarArchive)
+## **Ubuntu –** [**Official Guide**](https://surfer.nmr.mgh.harvard.edu/fswiki/FS7_linux#InstallationwiththeTarArchive)
 
 We recommend you to install FreeSurfer using the Tar Archive. Download Ubuntu tar archive from [here](https://surfer.nmr.mgh.harvard.edu/fswiki/rel7downloads), copy it in your home folder and extract it with the following commands (change the file name with your actual downloaded file):
 
@@ -130,7 +142,6 @@ Remember to save the path configuration of FreeSurfer in your user terminal .pro
 By default, the Ubuntu hidden profile file is **$HOME/.profile**. If you are using another shell, just apply these configurations in the relative profile configuration file.<br/>
 Check this [guide](https://surfer.nmr.mgh.harvard.edu/fswiki/LinuxInstall) for further details.
 
-
 Open it with a text editor (by default, macOS uses **GNOME Text Editor**) and follow the example below, replacing the path with your current FreeSurfer local path. By default it should be something like **/home/freesurfer**, which should contain a **SetUpFreeSurfer.sh** file:
 
 > **$HOME/.profile**
@@ -142,7 +153,7 @@ FreeSurfer configuration lines should be placed **BEFORE** FSL configuration lin
 
 Logout and login to start using FreeSurfer.
 
-**macOS –** [**Official Guide**](https://surfer.nmr.mgh.harvard.edu/fswiki/FS7_mac#UsingtheMacPackageInstaller)
+## **macOS –** [**Official Guide**](https://surfer.nmr.mgh.harvard.edu/fswiki/FS7_mac#UsingtheMacPackageInstaller)
 
 We recommend you to install FreeSurfer using the Mac Package Installer found [here](https://surfer.nmr.mgh.harvard.edu/fswiki/rel7downloads). Just download and execute it.
 
@@ -161,7 +172,7 @@ Open it with a text editor (by default, macOS uses  **Apple's TextEdit** ) and f
 > [!WARNING]
 FreeSurfer configuration lines should be placed **BEFORE** FSL configuration lines.
 
-### Matlab Runtime for FreeSurfer
+## Matlab Runtime for FreeSurfer
 
 The MATLAB Runtime is a standalone set of shared libraries that enables the execution of compiled MATLAB applications or components.
 
@@ -181,7 +192,7 @@ Example of installation command:
 fs\_install\_mcr R2019b
 ```
 
-### FreeSurfer/FSL conflict with Python
+## FreeSurfer/FSL conflict with Python
 
 A [known issue](https://github.com/freesurfer/freesurfer/pull/1072) with FSL \>= 6.0.6 can cause the error shown in the following screenshot.
 
@@ -189,7 +200,9 @@ To fix it, you can follow the instruction displayed in the alert window.
 
 We recommend you to use the automatic error fixing option.
 
-## 3D Slicer
+***
+
+# 3D Slicer
 
 [3D Slicer](https://www.slicer.org/)[1] is a software for visualization, processing, segmentation, registration and analysis of medical, biomedical and other 3D images and meshes and for planning and navigating image-guided processes.
 
@@ -197,7 +210,7 @@ If Slicer is available, SWANe will export workflow outputs in a complete and rea
 
 Download the right version from this [link](https://download.slicer.org/), then follow the configuration instructions below.
 
-**Ubuntu –** [**Official Guide**](https://slicer.readthedocs.io/en/latest/user_guide/getting_started.html#linux)
+## **Ubuntu –** [**Official Guide**](https://slicer.readthedocs.io/en/latest/user_guide/getting_started.html#linux)
 
 [Download](https://download.slicer.org/) and extract the Linux release (.tar.gz file). Execute Slicer from the application folder.
 
@@ -218,7 +231,7 @@ Install the **SlicerFreeSurfer** Extension.
 > [!WARNING]
 In some versions of 3D Slicer the Extension Manager seems to be bugged and does not allow searching for additional extensions. If you encounter a similar problem, just download the SlicerFreeSurfer Extension from the [Slicer Extensions Manager](https://extensions.slicer.org/view/SlicerFreeSurfer/31317/linux) and import it to your local 3D Slicer Extensions Manager.
 
-**macOS –** [**Official Guide**](https://slicer.readthedocs.io/en/latest/user_guide/getting_started.html#mac)
+## **macOS –** [**Official Guide**](https://slicer.readthedocs.io/en/latest/user_guide/getting_started.html#mac)
 
 [Download](https://download.slicer.org/) and open the macOS release.
 
@@ -226,7 +239,9 @@ Drag the Slicer application (Slicer.app) to a location of your choice (usually t
 
 Install the **SlicerFreeSurfer** Extension.
 
-## Graphviz
+***
+
+# Graphviz
 
 [Graphviz](https://graphviz.org/download/) is a graph visualization software for representing structural information as diagrams of abstract graphs and networks.
 
@@ -234,7 +249,7 @@ Install the **SlicerFreeSurfer** Extension.
 
 This dependency is optional.
 
-**Ubuntu –** [**Official Guide**](https://graphviz.org/download/#linux)
+## **Ubuntu –** [**Official Guide**](https://graphviz.org/download/#linux)
 
 Open a terminal window and launch the following command:
 
@@ -242,7 +257,7 @@ Open a terminal window and launch the following command:
 sudo apt install graphviz
 ```
 
-**macOS –** [**Official Guide**](https://graphviz.org/download/#mac)
+## **macOS –** [**Official Guide**](https://graphviz.org/download/#mac)
 
 We recommend you to install Graphviz using [Port](https://www.macports.org/).
 
