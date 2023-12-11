@@ -2,7 +2,7 @@
 Some of **SWANe** analyses can be expensive in terms of resources, expecially with high resolution series.<br/>
 We suggest to use a PC with at least a 4-Core CPU and 8 GB RAM.
 
-## Suggested OS Versions {.tabset}
+## Suggested OS Versions
 
 ### Ubuntu
 
@@ -362,3 +362,43 @@ On a terminal window launch the following command:
 ```
 pip3 install --upgrade swane -–break-system-packages
 ```
+
+## Troubleshots
+
+### SWANe and Anaconda
+
+**Anaconda** is a distribution of the Python and R programming languages for scientific computing.
+
+Anaconda uses its own environment and its own python interpreter for the execution of packages and softwares, and it is often set as the default environment in the terminal window of the OS after its installation.
+
+Currently there is no **SWANe** version compatible with the Anaconda environment due a known issue with FSL and some of its functions (e.g.: the BET function).
+
+We're working on it, but in the meantime, to make sure **SWANe** can work properly, you can launch the SWANe installation command outside the Anaconda environment to execute it without using the Anaconda python interpreter.
+
+To point the right python interpreter you can specify its full path in the installation and launch command of **SWANe**.
+
+After the installation you can also create a customized alias to make it easier to start **SWANe**.
+
+### Missing liblxml2
+
+**libxml2** is a C library and a direct and mandatory dependency for a wide range of other libraries.
+
+If the installation of SWANe fails because this library is not present in your OS, you can easily solve the issue by installing the [**lxml toolkit**](https://lxml.de/installation.html).
+
+**Ubuntu**
+
+On a terminal window launch the following command:
+
+```
+sudo apt-get install python3-lxml
+```
+
+**macOS**
+
+On a terminal window launch the following command:
+
+```
+sudo port install py27-lxml
+```
+
+If you haven't already done it, your OS will ask you to install **Xcode**.
