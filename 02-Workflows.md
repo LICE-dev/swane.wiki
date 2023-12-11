@@ -24,12 +24,12 @@ To summarize, **SWANe** includes the following analysis:
   - Task fMRI
   - Venous MRA
 
-> :information_source: **Info**<br>
+> [!NOTE]
 Some of these analyses are optional or can be customized.
 In the following paragraphs this guide specifies which preferences are related to each workflow.
 The user set these preferences in the **Workflow preferences window**.
 
-> :warning: **Warning**<br>
+> [!WARNING]
 Due the complexity of some of the analyses, some of them could take some time, especially on old computers.
 In the next paragraphs a rough estimation of the computation time will be given for each analysis.
 The estimation is based on an Intel i5 8th Gen. 6-core CPU with 8 GB RAM.
