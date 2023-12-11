@@ -260,23 +260,3 @@ sudo port install graphviz
 
 > [!TIP]
 Homebrew may encounter some compatibility issues. We recommend you to use Port for Graphviz installation.
-
-## Missing liblxml2
-
-**libxml2** is a C library and a direct and mandatory dependency for a wide range of other libraries.
-
-If the installation of **SWANe** fails because this library is not present in your OS, you can easily solve the issue by installing the [**lxml toolkit**](https://lxml.de/installation.html).
-
-**Ubuntu**
-
-On a terminal window launch the following command:
-
-$ sudo apt-get install python3-lxml
-
-**macOS**
-
-On a terminal window launch the following command:
-
-$ sudo port install py27-lxml
-
-If you haven't already done it, your OS will ask you to install **Xcode**.
