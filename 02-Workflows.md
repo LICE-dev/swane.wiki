@@ -36,7 +36,7 @@ The estimation is based on an Intel i5 8th Gen. 6-core CPU with 8 GB RAM.
 
 ***
 
-### 3D T1w analysis
+# 3D T1w analysis
 Generates T13D Nifti files to use as reference.
 
 **Estimated analysis time: \< 1 min.**
@@ -62,7 +62,7 @@ style results fill:#E6B0AA,stroke:#CD6155,stroke-width:3px
 
 ***
 
-### 3D Flair analysis
+# 3D Flair analysis
 
 Generates 3D Flair Nifti files and perform linear registration to reference space.
 
@@ -93,7 +93,7 @@ style results fill:#E6B0AA,stroke:#CD6155,stroke-width:3px
 
 ***
 
-### 2D Cor/Sag/Tra Flair analysis
+# 2D Cor/Sag/Tra Flair analysis
 
 Generates 2D Flair Nifti files and perform linear registration to reference space.
 
@@ -128,7 +128,7 @@ style results fill:#E6B0AA,stroke:#CD6155,stroke-width:3px
 
 ***
 
-### Post-contrast 3D T1w analysis
+# Post-contrast 3D T1w analysis
 
 Generates post-contrast 3D T1w NIFTI files and perform linear registration to T13D reference space.
 
@@ -162,7 +162,7 @@ style results fill:#E6B0AA,stroke:#CD6155,stroke-width:3px
 
 ***
 
-### FreeSurfer analysis
+# FreeSurfer analysis
 
 Performs FreeSurfer[3] cortical reconstruction and, if enabled, segmentation of the hippocampal substructures and the nuclei of the amygdala.
 
@@ -208,7 +208,7 @@ style results fill:#E6B0AA,stroke:#CD6155,stroke-width:3px
 
 ***
 
-### FlaT1 analysis
+# FlaT1 analysis
 
 Creates a junction[5,6] and extension[7] z-score map based on 3D T1w, 3D Flair and a mean template.
 
@@ -248,7 +248,7 @@ style results fill:#E6B0AA,stroke:#CD6155,stroke-width:3px
 
 ***
 
-### PET & Arterial Spin Labeling (ASL) analysis
+# PET & Arterial Spin Labeling (ASL) analysis
 
 Analysis for:
 
@@ -307,7 +307,7 @@ style results fill:#E6B0AA,stroke:#CD6155,stroke-width:3px
 
 ***
 
-### Diffusion Tensor Imaging preprocessing
+# Diffusion Tensor Imaging preprocessing
 
 DTI preprocessing workflow and fractional anisotropy calculation.
 
@@ -346,7 +346,7 @@ style results fill:#E6B0AA,stroke:#CD6155,stroke-width:3px
 
 ***
 
-### Tractography
+# Tractography
 
 Tractography execution for chosen tract using FSL xtract protocols.
 
@@ -385,7 +385,7 @@ style results fill:#E6B0AA,stroke:#CD6155,stroke-width:3px
 
 ***
 
-### Task fMRI analysis
+# Task fMRI analysis
 
 fMRI first level analysis for a single or double task with constant task-rest paradigm.
 
@@ -444,7 +444,7 @@ style results fill:#E6B0AA,stroke:#CD6155,stroke-width:3px
 
 ***
 
-### Venous MRA analysis
+# Venous MRA analysis
 
 Analysis of phase contrasts images (in single or two series) to obtain in-skull veins in reference space.
 
@@ -477,7 +477,7 @@ style results fill:#E6B0AA,stroke:#CD6155,stroke-width:3px
 
 ***
 
-### Morpho-Functional Workflows Summary
+# Morpho-Functional Workflows Summary
 
 ```mermaid
 flowchart TD
@@ -525,7 +525,7 @@ style RESULTS fill:#E6B0AA,stroke:#CD6155,stroke-width:3px
 
 ***
 
-### Structural Workflows Summary
+# Structural Workflows Summary
 
 ```mermaid
 flowchart TD
