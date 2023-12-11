@@ -76,7 +76,7 @@ The **3D T1w** series is mandatory for the start of the workflow.
 
 ***
 
-## Workflow subtab
+# Workflow subtab
 
 The **Workflow Execution** subtab will be accessible after the load of at least the 3D T1w Series in the **Data Load** subtab.
 
@@ -117,7 +117,7 @@ In case of error during the execution of one of the scheduled steps, SWANe will 
 
 ***
 
-## Results Export subtab
+# Results Export subtab
 
 The **Results export** subtab will be accessible after the first successfull workflow execution of the patient.
 
