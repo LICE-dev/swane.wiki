@@ -1,26 +1,23 @@
-⚠Warning
-
-Some of SWANe analyses can be expensive in terms of resources, expecially with high resolution series.
+> [!WARNING]
+Some of **SWANe** analyses can be expensive in terms of resources, expecially with high resolution series.
 
 We suggest to use a PC with at least a 4-Core CPU and 8 GB RAM.
 
- ![Shape142](RackMultipart20231204-1-abwxnz_html_6bcff895084d6d6c.gif)
+## Suggested OS Versions {.tabset}
 
-**Ubuntu**
+### Ubuntu
 
-SWANe is developed and optimized for **Ubuntu \> 20.XX**.
+**SWANe** is developed and optimized for **Ubuntu \> 20.XX**.
 
 Other Linux Distros with the required dependencies can run SWANe, but this guide will only cover the Distros specified above.
 
-**macOS**
+### macOS
 
-SWANe is developed and optimized for **macOS \> 12.5.XX**.
+**SWANe** is developed and optimized for **macOS \> 12.5.XX**.
 
-⚠Warning
+> [!WARNING]
+Installing some of these dependencies can be tricky. If you are unfamiliar with Mac or Linux operating systems we recommend you to read the Dependency Installation Guides section for a complete installation guide.
 
-Installing some of these dependencies can be tricky. If you are unfamiliar with Mac or Linux operating systems, we recommend you to read the Dependency Installation Guides section for a complete installation guide.
-
- ![Shape143](RackMultipart20231204-1-abwxnz_html_89bdeeff9b524d3a.gif)
 
 ## Mandatory Dependencies
 
