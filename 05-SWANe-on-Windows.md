@@ -64,7 +64,7 @@ sudo apt-get install dc
 
 After the base configuration of the WSL Environment, SWANe can be installed and launched following the Ubuntu Installation instructions from the **Getting Started** section.
 
-## WSL 2 Error: Can't open display
+### WSL 2 Error: Can't open display
 
 This error could occurs in case the WSL version used to install the Linux Environment is pre 2021.
 
