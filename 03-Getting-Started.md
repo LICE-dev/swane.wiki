@@ -81,6 +81,22 @@ Starting from Ubuntu 23.04 **apt** is the default package manager for python lib
 **SWANe** is published only on **PyPi**, therefore it's necessary to allow the **pip** installation command with the argument **––break-system-packages**, as shown above.<br/>
 This is not necessary for previous Ubuntu versions.
 
+### Scipy error with Apple Silicon mac
+
+During SWANe installation with pip, the following error may occur on hardwares with Apple Silicon CPU:
+
+```
+$ pip3 install swane
+[…]
+error: metadata-generation-failed
+```
+
+To fix it, you can install Scipy manually with Homebrew before SWANe, using the following command:
+
+```
+brew install scipy
+```
+
 ## SWANe Executing
 
 **Ubuntu/macOS**
@@ -91,7 +107,17 @@ On a terminal window launch the following command:
 python3 -m swane
 ```
 
-After the installation you can create a dekstop icon from the command in **Tools** menù.
+### Ubuntu Freesurfer and tcsh
+
+After the installation of FreeSurfer, the following error may occour at SWANe launching:
+
+$ /usr/local/freesurfer/bin/recon-all: /bin/tcsh: badinterpreter: No such file or directory
+
+To solve it, launch the following install command.
+
+```
+sudo apt install tcsh
+```
 
 ## SWANe Updating
 
