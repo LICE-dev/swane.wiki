@@ -23,7 +23,8 @@ Python 3.9.6
 
 If Python3 is missing or its version is \< 3.7, install Python 3.10 following the instructions below:
 
-## **Ubuntu – ** [**External Full Guide**](https://realpython.com/installing-python/#how-to-install-python-on-linux)
+## Ubuntu
+[**External Full Guide**](https://realpython.com/installing-python/#how-to-install-python-on-linux)
 
 ```
 sudo apt update
@@ -32,7 +33,8 @@ sudo apt install python3.10 python3-pip
 Python 3.9.6
 ```
 
-## **macOS – ** [**External Full Guide**](https://realpython.com/installing-python/#how-to-install-python-on-macos)
+## macOS
+[**External Full Guide**](https://realpython.com/installing-python/#how-to-install-python-on-macos)
 
 Download the installer from this [link](https://www.python.org/downloads/macos/) and launch it.
 
@@ -46,7 +48,7 @@ A lot of Python libraries and softwares, such as **SWANe**, are published on PIP
 
 After the installation of Python3, PIP can be installed following the [official guide](https://pip.pypa.io/en/stable/installation/) by launching the following command on terminal window:
 
-## **Ubuntu/macOS**
+## Ubuntu/macOS
 
 ```
 python3 -m ensurepip --upgrade
@@ -60,7 +62,8 @@ python3 -m ensurepip --upgrade
 
 Many scientific tools expect medical images to be stored in the Nifti format, much simplier than the DICOM format. That's why dcm2niix is one of the mandatory dependencies of SWANe.
 
-## **Ubuntu – ** [**Official Guide**](/Users/annaelisabettavaudano/Downloads/Ubuntu)
+## Ubuntu
+[**Official Guide**](/Users/annaelisabettavaudano/Downloads/Ubuntu)
 
 On a terminal window launch the following command:
 
@@ -68,7 +71,8 @@ On a terminal window launch the following command:
 sudo apt install dcm2niix
 ```
 
-## **macOS – ** [**Official Guide**](https://github.com/rordenlab/dcm2niix#:~:text=cmake%20pkg%2Dconfig-,MacOS,-%3A%20brew%20install)
+## macOS
+**Official Guide**](https://github.com/rordenlab/dcm2niix#:~:text=cmake%20pkg%2Dconfig-,MacOS,-%3A%20brew%20install)
 
 On a terminal window launch the following command:
 
@@ -95,7 +99,8 @@ It's one of the mandatory dependencies of SWANe.
 FSL is a heavy software, the installation could take time.<br/>
 Some of the oldest 6.0.5.X versions encounter issues with the Robust parameter. To avoid them, please install the recommended FSL version (6.0.6).
 
-## **Ubuntu – ** [**Official Guide**](https://fsl.fmrib.ox.ac.uk/fsl/fslwiki/FslInstallation#Installing_FSL)
+## Ubuntu
+[**Official Guide**](https://fsl.fmrib.ox.ac.uk/fsl/fslwiki/FslInstallation#Installing_FSL)
 
 Download the installer script from this [link](http://fsl.fmrib.ox.ac.uk/fsldownloads), open a terminal window and launch the following command:
 
@@ -106,7 +111,8 @@ python3 fslinstaller.py
 
 Logout and login to start using FSL.
 
-## **macOS – ** [**Official Guide**](https://fsl.fmrib.ox.ac.uk/fsl/fslwiki/FslInstallation#Installing_FSL)
+## macOS
+[**Official Guide**](https://fsl.fmrib.ox.ac.uk/fsl/fslwiki/FslInstallation#Installing_FSL)
 
 Download the installer script from this [link](http://fsl.fmrib.ox.ac.uk/fsldownloads), open a terminal-window and launch the following command:
 
@@ -127,7 +133,8 @@ If FreeSurfer is available on your system, SWANe can run recon-all cortical reco
 
 Download the right version from this [link](https://surfer.nmr.mgh.harvard.edu/fswiki/rel7downloads) and follow the configuration instructions below.
 
-## **Ubuntu – ** [**Official Guide**](https://surfer.nmr.mgh.harvard.edu/fswiki/FS7_linux#InstallationwiththeTarArchive)
+## Ubuntu
+[**Official Guide**](https://surfer.nmr.mgh.harvard.edu/fswiki/FS7_linux#InstallationwiththeTarArchive)
 
 We recommend you to install FreeSurfer using the Tar Archive. Download Ubuntu tar archive from [here](https://surfer.nmr.mgh.harvard.edu/fswiki/rel7downloads), copy it in your home folder and extract it with the following commands (change the file name with your actual downloaded file):
 
@@ -153,7 +160,8 @@ FreeSurfer configuration lines should be placed **BEFORE** FSL configuration lin
 
 Logout and login to start using FreeSurfer.
 
-## **macOS – ** [**Official Guide**](https://surfer.nmr.mgh.harvard.edu/fswiki/FS7_mac#UsingtheMacPackageInstaller)
+## macOS
+[**Official Guide**](https://surfer.nmr.mgh.harvard.edu/fswiki/FS7_mac#UsingtheMacPackageInstaller)
 
 We recommend you to install FreeSurfer using the Mac Package Installer found [here](https://surfer.nmr.mgh.harvard.edu/fswiki/rel7downloads). Just download and execute it.
 
@@ -210,7 +218,8 @@ If Slicer is available, SWANe will export workflow outputs in a complete and rea
 
 Download the right version from this [link](https://download.slicer.org/), then follow the configuration instructions below.
 
-## **Ubuntu – ** [**Official Guide**](https://slicer.readthedocs.io/en/latest/user_guide/getting_started.html#linux)
+## Ubuntu
+[**Official Guide**](https://slicer.readthedocs.io/en/latest/user_guide/getting_started.html#linux)
 
 [Download](https://download.slicer.org/) and extract the Linux release (.tar.gz file). Execute Slicer from the application folder.
 
@@ -231,7 +240,8 @@ Install the **SlicerFreeSurfer** Extension.
 > [!WARNING]
 In some versions of 3D Slicer the Extension Manager seems to be bugged and does not allow searching for additional extensions. If you encounter a similar problem, just download the SlicerFreeSurfer Extension from the [Slicer Extensions Manager](https://extensions.slicer.org/view/SlicerFreeSurfer/31317/linux) and import it to your local 3D Slicer Extensions Manager.
 
-## **macOS – ** [**Official Guide**](https://slicer.readthedocs.io/en/latest/user_guide/getting_started.html#mac)
+## macOS
+[**Official Guide**](https://slicer.readthedocs.io/en/latest/user_guide/getting_started.html#mac)
 
 [Download](https://download.slicer.org/) and open the macOS release.
 
@@ -249,7 +259,8 @@ Install the **SlicerFreeSurfer** Extension.
 
 This dependency is optional.
 
-## **Ubuntu – ** [**Official Guide**](https://graphviz.org/download/#linux)
+## Ubuntu
+[**Official Guide**](https://graphviz.org/download/#linux)
 
 Open a terminal window and launch the following command:
 
@@ -257,7 +268,8 @@ Open a terminal window and launch the following command:
 sudo apt install graphviz
 ```
 
-## **macOS – ** [**Official Guide**](https://graphviz.org/download/#mac)
+## macOS
+[**Official Guide**](https://graphviz.org/download/#mac)
 
 We recommend you to install Graphviz using [Port](https://www.macports.org/).
 
