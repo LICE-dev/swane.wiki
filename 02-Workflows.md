@@ -10,19 +10,19 @@ The analyses of each module for both workflows are described in detail later in 
 To summarize, **SWANe** includes the following analysis:
 
 - **Morpho-Functional Workflows:**
-  - 3D T1w;
-  - 3D Flair;
-  - 2D Cor/Sag/Tra Flair;
-  - Post-contrast 3D T1w;
-  - FreeSurfer;
-  - FlaT1;
-  - PET & Arterial Spin Analysis (ASL);
+  - 3D T1w
+  - 3D Flair
+  - 2D Cor/Sag/Tra Flair
+  - Post-contrast 3D T1w
+  - FreeSurfer
+  - FlaT1
+  - PET & Arterial Spin Analysis (ASL)
 
 - **Structural Workflows:**
-  - Diffusion Tensor Imaging processing;
-  - Tractography;
-  - Task fMRI;
-  - Venous MRA.
+  - Diffusion Tensor Imaging processing
+  - Tractography
+  - Task fMRI
+  - Venous MRA
 
 > :information_source: **Info**<br>
 Some of these analyses are optional or can be customized.
