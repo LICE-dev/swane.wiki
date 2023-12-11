@@ -2,7 +2,7 @@
 
 ***
 
-## Home
+# Home
 
 The **HOME** tab of **SWANe** user interface shows the results of dependency presence and version check processes.
 
@@ -28,7 +28,7 @@ The user can change the master working directory in the application preferences.
 
 ***
 
-## Patient Tab
+# Patient Tab
 
 The user can create or load a patient using the **File** option on the application menù bar.
 
@@ -46,7 +46,7 @@ A patient tab consists in three subtabs: **Data Load** , **Workflow Execution** 
 
 ***
 
-## Data Load subtab
+# Data Load subtab
 
 In the **Data Load** subtab the user can select a local folder or an archive (hard-disk, CD, DVD, pen drive, etc.) to scan for looking for DICOM files.
 
