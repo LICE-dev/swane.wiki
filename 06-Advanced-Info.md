@@ -1,4 +1,4 @@
-## SWANe main config file
+# SWANe main config file
 
 All **SWANe** application preferences are stored in a .SWANe hidden text file contained in the $HOME directory.
 
@@ -6,7 +6,9 @@ If a conflict occurs during the SWANe execution, the User can refresh the applic
 
 Moreover, you can manually change each preference (**at your own risk**).
 
-## The patient folder tree
+***
+
+# The patient folder tree
 
 At the creation of a new patient, **SWANe** sets up its folder tree inside the software main directory.
 
@@ -16,24 +18,32 @@ Each patient folder contains a hidden .config text file. This file stores all th
 
 Deleting this file will reset all the patient options to default.
 
-## The DICOM folder
+***
+
+# The DICOM folder
 
 The **DICOM folder** is the storage of the DICOM files added to the patient in the **Data Load subtab**.
 
 This folder contains a subfolder for each type of analysis that can be done with **SWANe**.
 
-## The Graph folder
+***
+
+# The Graph folder
 
 The **Graph folder** contains the images of the analysis algorithms launched on the patient.
 
-## The Log folder
+***
+
+# The Log folder
 
 The **Log folder** contains log of the analysis done on the patient.
 
 > [!TIP]
 It is good practice to attach this log file to any bug reports to allow SWANe develoeprs to understand the issue you are encountering.
 
-## The Nipype folder
+***
+
+# The Nipype folder
 
 The **Nipype folder** is the storage of the commands and the algorithm operations of each analysis.
 
@@ -43,7 +53,9 @@ For those who want to have details of the operations of SWANe and the external l
 > **$command.txt**
 > bet ref.nii.gz ref\_brain.nii.gz –f 0.50 –m –R -t
 
-## The Scene folder
+***
+
+# The Scene folder
 
 The **Scene folder** is the storage of the outputs of all the completed **SWANe** analyses for the patient.
 
