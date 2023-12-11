@@ -11,7 +11,9 @@ Installing a Linux Distro via WSL is quite simple, but its configuration can be 
 Keep in mind that, although WSL is a powerful and well-optimized tool and it is theoretically lighter in terms of resources used compared to a virtual machine, it is still a subsystem, and therefore less performing compared to a standalone Ubuntu.<br/>
 This inevitably leads to a slowdown of SWANe and to an increment of memory and RAM usage by the analyses, which some less performing PCs could not handle.
 
-## Linux Installation via Windows WSL
+***
+
+# Linux Installation via Windows WSL
 
 To install and use a Linux Environment read the [official guide](https://learn.microsoft.com/en-us/windows/wsl/install).
 
@@ -25,7 +27,6 @@ For this reason we recommend you to install one of the suggested Ubuntu Distros 
 
 After the installation, the Linux Environment can be reached via the Windows File Manager.
 
-
 The environment terminal can be found in the Windows Start menu.
 
 To ease the Linux Environment setup, we suggest you to update both WSL and system package tool, respectively from the Windows Power Shell and the Linux terminal.
@@ -35,8 +36,16 @@ wsl --update
 sudo apt update
 ```
 
-## Troubleshots
-### libGL Installation
+***
+
+# SWANe Installation
+
+After the base configuration of the WSL Environment, SWANe can be installed and launched following the Ubuntu Installation instructions from the **Getting Started** section.
+
+***
+
+# Troubleshots
+## libGL Installation
 
 As said in a previous warning, the Linux Distro installed via WSL lacks many libraries and dependencies usually pre-installed in a standard Distro.
 
@@ -48,7 +57,7 @@ To install it on the WSL Environment execute the following command on the termin
 sudo apt-get -y install python3-pyqt5
 ```
 
-### dc Installation
+## dc Installation
 
 **libGL** is a reverse-polish desk calculator, a mandatory dependency for FSL.
 
@@ -60,17 +69,13 @@ To install it, execute the following command on the terminal:
 sudo apt-get install dc
 ```
 
-### SWANe Installation
-
-After the base configuration of the WSL Environment, SWANe can be installed and launched following the Ubuntu Installation instructions from the **Getting Started** section.
-
-### WSL 2 Error: Can't open display
+## WSL 2 Error: Can't open display
 
 This error could occurs in case the WSL version used to install the Linux Environment is pre 2021.
 
 To solve the issue, just update WSL as described at the end of the **Linux Installation via Windows WSL** paragraph.
 
-### 3D Slicer folder permissions
+## 3D Slicer folder permissions
 
 The use of 3D Slicer Extension Manager for the installation of SlicerFreeSurfer could fail due the fact the 3D Slicer folder is missing the reading/writing permissions.
 
