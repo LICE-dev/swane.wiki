@@ -55,9 +55,9 @@ results("<h3><b>Results</b></h3>
 data-->steps
 steps-->results
 
-style data fill:#AED6F1,stroke:#5499C7,stroke-width:3px
-style steps fill:#ABEBC6,stroke:#2ECC71,stroke-width:3px
-style results fill:#E6B0AA,stroke:#CD6155,stroke-width:3px
+style data fill:#AED6F1,stroke:#5499C7,stroke-width:3px,textColor:#000000
+style steps fill:#ABEBC6,stroke:#2ECC71,stroke-width:3px,textColor:#000000
+style results fill:#E6B0AA,stroke:#CD6155,stroke-width:3px,textColor:#000000
 ```
 
 ***
