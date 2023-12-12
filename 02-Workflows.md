@@ -55,9 +55,9 @@ results("<h3><b>Results</b></h3>
 data-->steps
 steps-->results
 
-style data fill:#AED6F1,stroke:#5499C7,stroke-width:3px
-style steps fill:#ABEBC6,stroke:#2ECC71,stroke-width:3px
-style results fill:#E6B0AA,stroke:#CD6155,stroke-width:3px
+style data fill:#AED6F1,stroke:#5499C7,stroke-width:3px,color:black
+style steps fill:#ABEBC6,stroke:#2ECC71,stroke-width:3px,color:black
+style results fill:#E6B0AA,stroke:#CD6155,stroke-width:3px,color:black
 ```
 
 ***
@@ -85,10 +85,10 @@ data-->steps
 analysis-->steps
 steps-->results
 
-style data fill:#AED6F1,stroke:#5499C7,stroke-width:3px
-style analysis fill:#EDBB99,stroke:#DC7633,stroke-width:3px
-style steps fill:#ABEBC6,stroke:#2ECC71,stroke-width:3px
-style results fill:#E6B0AA,stroke:#CD6155,stroke-width:3px
+style data fill:#AED6F1,stroke:#5499C7,stroke-width:3px,color:black
+style analysis fill:#EDBB99,stroke:#DC7633,stroke-width:3px,color:black
+style steps fill:#ABEBC6,stroke:#2ECC71,stroke-width:3px,color:black
+style results fill:#E6B0AA,stroke:#CD6155,stroke-width:3px,color:black
 ```
 
 ***
@@ -119,11 +119,11 @@ analysis-->steps
 preferences-->steps
 steps-->results
 
-style data fill:#AED6F1,stroke:#5499C7,stroke-width:3px
-style analysis fill:#EDBB99,stroke:#DC7633,stroke-width:3px
-style preferences fill:#D2B4DE,stroke:#8E44AD,stroke-width:3px
-style steps fill:#ABEBC6,stroke:#2ECC71,stroke-width:3px
-style results fill:#E6B0AA,stroke:#CD6155,stroke-width:3px
+style data fill:#AED6F1,stroke:#5499C7,stroke-width:3px,color:black
+style analysis fill:#EDBB99,stroke:#DC7633,stroke-width:3px,color:black
+style preferences fill:#D2B4DE,stroke:#8E44AD,stroke-width:3px,color:black
+style steps fill:#ABEBC6,stroke:#2ECC71,stroke-width:3px,color:black
+style results fill:#E6B0AA,stroke:#CD6155,stroke-width:3px,color:black
 ```
 
 ***
@@ -154,10 +154,10 @@ data-->steps
 analysis-->steps
 steps-->results
 
-style data fill:#AED6F1,stroke:#5499C7,stroke-width:3px
-style analysis fill:#EDBB99,stroke:#DC7633,stroke-width:3px
-style steps fill:#ABEBC6,stroke:#2ECC71,stroke-width:3px
-style results fill:#E6B0AA,stroke:#CD6155,stroke-width:3px
+style data fill:#AED6F1,stroke:#5499C7,stroke-width:3px,color:black
+style analysis fill:#EDBB99,stroke:#DC7633,stroke-width:3px,color:black
+style steps fill:#ABEBC6,stroke:#2ECC71,stroke-width:3px,color:black
+style results fill:#E6B0AA,stroke:#CD6155,stroke-width:3px,color:black
 ```
 
 ***
@@ -199,11 +199,11 @@ freesurferpreferences-->steps
 hippocampalpreferences-->steps
 steps-->results
 
-style analysis fill:#EDBB99,stroke:#DC7633,stroke-width:3px
-style freesurferpreferences fill:#D2B4DE,stroke:#8E44AD,stroke-width:3px
-style hippocampalpreferences fill:#D2B4DE,stroke:#8E44AD,stroke-width:3px
-style steps fill:#ABEBC6,stroke:#2ECC71,stroke-width:3px
-style results fill:#E6B0AA,stroke:#CD6155,stroke-width:3px
+style analysis fill:#EDBB99,stroke:#DC7633,stroke-width:3px,color:black
+style freesurferpreferences fill:#D2B4DE,stroke:#8E44AD,stroke-width:3px,color:black
+style hippocampalpreferences fill:#D2B4DE,stroke:#8E44AD,stroke-width:3px,color:black
+style steps fill:#ABEBC6,stroke:#2ECC71,stroke-width:3px,color:black
+style results fill:#E6B0AA,stroke:#CD6155,stroke-width:3px,color:black
 ```
 
 ***
@@ -240,10 +240,10 @@ analysis-->steps
 preferences-->steps
 steps-->results
 
-style analysis fill:#EDBB99,stroke:#DC7633,stroke-width:3px
-style preferences fill:#D2B4DE,stroke:#8E44AD,stroke-width:3px
-style steps fill:#ABEBC6,stroke:#2ECC71,stroke-width:3px
-style results fill:#E6B0AA,stroke:#CD6155,stroke-width:3px
+style analysis fill:#EDBB99,stroke:#DC7633,stroke-width:3px,color:black
+style preferences fill:#D2B4DE,stroke:#8E44AD,stroke-width:3px,color:black
+style steps fill:#ABEBC6,stroke:#2ECC71,stroke-width:3px,color:black
+style results fill:#E6B0AA,stroke:#CD6155,stroke-width:3px,color:black
 ```
 
 ***
@@ -298,11 +298,11 @@ analysis-->steps
 preferences-->steps
 steps-->results
 
-style data fill:#AED6F1,stroke:#5499C7,stroke-width:3px
-style analysis fill:#EDBB99,stroke:#DC7633,stroke-width:3px
-style preferences fill:#D2B4DE,stroke:#8E44AD,stroke-width:3px
-style steps fill:#ABEBC6,stroke:#2ECC71,stroke-width:3px
-style results fill:#E6B0AA,stroke:#CD6155,stroke-width:3px
+style data fill:#AED6F1,stroke:#5499C7,stroke-width:3px,color:black
+style analysis fill:#EDBB99,stroke:#DC7633,stroke-width:3px,color:black
+style preferences fill:#D2B4DE,stroke:#8E44AD,stroke-width:3px,color:black
+style steps fill:#ABEBC6,stroke:#2ECC71,stroke-width:3px,color:black
+style results fill:#E6B0AA,stroke:#CD6155,stroke-width:3px,color:black
 ```
 
 ***
@@ -337,11 +337,11 @@ analysis-->steps
 preferences-->steps
 steps-->results
 
-style data fill:#AED6F1,stroke:#5499C7,stroke-width:3px
-style analysis fill:#EDBB99,stroke:#DC7633,stroke-width:3px
-style preferences fill:#D2B4DE,stroke:#8E44AD,stroke-width:3px
-style steps fill:#ABEBC6,stroke:#2ECC71,stroke-width:3px
-style results fill:#E6B0AA,stroke:#CD6155,stroke-width:3px
+style data fill:#AED6F1,stroke:#5499C7,stroke-width:3px,color:black
+style analysis fill:#EDBB99,stroke:#DC7633,stroke-width:3px,color:black
+style preferences fill:#D2B4DE,stroke:#8E44AD,stroke-width:3px,color:black
+style steps fill:#ABEBC6,stroke:#2ECC71,stroke-width:3px,color:black
+style results fill:#E6B0AA,stroke:#CD6155,stroke-width:3px,color:black
 ```
 
 ***
@@ -376,11 +376,11 @@ dtipreferences-->steps
 tractographypreferences-->steps
 steps-->results
 
-style analysis fill:#EDBB99,stroke:#DC7633,stroke-width:3px
-style dtipreferences fill:#D2B4DE,stroke:#8E44AD,stroke-width:3px
-style tractographypreferences fill:#D2B4DE,stroke:#8E44AD,stroke-width:3px
-style steps fill:#ABEBC6,stroke:#2ECC71,stroke-width:3px
-style results fill:#E6B0AA,stroke:#CD6155,stroke-width:3px
+style analysis fill:#EDBB99,stroke:#DC7633,stroke-width:3px,color:black
+style dtipreferences fill:#D2B4DE,stroke:#8E44AD,stroke-width:3px,color:black
+style tractographypreferences fill:#D2B4DE,stroke:#8E44AD,stroke-width:3px,color:black
+style steps fill:#ABEBC6,stroke:#2ECC71,stroke-width:3px,color:black
+style results fill:#E6B0AA,stroke:#CD6155,stroke-width:3px,color:black
 ```
 
 ***
@@ -435,11 +435,11 @@ analysis-->steps
 preferences-->steps
 steps-->results
 
-style data fill:#AED6F1,stroke:#5499C7,stroke-width:3px
-style analysis fill:#EDBB99,stroke:#DC7633,stroke-width:3px
-style preferences fill:#D2B4DE,stroke:#8E44AD,stroke-width:3px
-style steps fill:#ABEBC6,stroke:#2ECC71,stroke-width:3px
-style results fill:#E6B0AA,stroke:#CD6155,stroke-width:3px
+style data fill:#AED6F1,stroke:#5499C7,stroke-width:3px,color:black
+style analysis fill:#EDBB99,stroke:#DC7633,stroke-width:3px,color:black
+style preferences fill:#D2B4DE,stroke:#8E44AD,stroke-width:3px,color:black
+style steps fill:#ABEBC6,stroke:#2ECC71,stroke-width:3px,color:black
+style results fill:#E6B0AA,stroke:#CD6155,stroke-width:3px,color:black
 ```
 
 ***
@@ -469,10 +469,10 @@ data-->steps
 analysis-->steps
 steps-->results
 
-style data fill:#AED6F1,stroke:#5499C7,stroke-width:3px
-style analysis fill:#EDBB99,stroke:#DC7633,stroke-width:3px
-style steps fill:#ABEBC6,stroke:#2ECC71,stroke-width:3px
-style results fill:#E6B0AA,stroke:#CD6155,stroke-width:3px
+style data fill:#AED6F1,stroke:#5499C7,stroke-width:3px,color:black
+style analysis fill:#EDBB99,stroke:#DC7633,stroke-width:3px,color:black
+style steps fill:#ABEBC6,stroke:#2ECC71,stroke-width:3px,color:black
+style results fill:#E6B0AA,stroke:#CD6155,stroke-width:3px,color:black
 ```
 
 ***
@@ -518,9 +518,10 @@ petasl_inputs-->petasl_analysis-->petasl_outputs
 3dflair_outputs-->flat1_analysis
 freesurfer_outputs-->petasl_analysis
 
-style INPUTS fill:#AED6F1,stroke:#5499C7,stroke-width:3px
-style ANALYSES fill:#ABEBC6,stroke:#2ECC71,stroke-width:3px
-style RESULTS fill:#E6B0AA,stroke:#CD6155,stroke-width:3px
+style INPUTS fill:#AED6F1,stroke:#5499C7,stroke-width:3px,color:black
+style ANALYSES fill:#ABEBC6,stroke:#2ECC71,stroke-width:3px,color:black
+style RESULTS fill:#E6B0AA,stroke:#CD6155,stroke-width:3px,color:black
+linkStyle default stroke: red
 ```
 
 ***
@@ -557,8 +558,9 @@ tract_analysis-->tract_outputs
 3dt1w_outputs-->dti_analysis & tract_analysis & fmri_analysis & venous_analysis
 dti_outputs-->tract_analysis
 
-style INPUTS fill:#AED6F1,stroke:#5499C7,stroke-width:3px
-style ANALYSES fill:#ABEBC6,stroke:#2ECC71,stroke-width:3px
-style MORPHO fill:#EDBB99,stroke:#DC7633,stroke-width:3px
-style RESULTS fill:#E6B0AA,stroke:#CD6155,stroke-width:3px
+style INPUTS fill:#AED6F1,stroke:#5499C7,stroke-width:3px,color:black
+style ANALYSES fill:#ABEBC6,stroke:#2ECC71,stroke-width:3px,color:black
+style MORPHO fill:#EDBB99,stroke:#DC7633,stroke-width:3px,color:black
+style RESULTS fill:#E6B0AA,stroke:#CD6155,stroke-width:3px,color:black
+linkStyle default stroke: red
 ```
