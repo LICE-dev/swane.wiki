@@ -105,7 +105,7 @@ The user can start the workflow clicking on the **Execute SWANe Workflow** butto
 **SWANe** will display a status icon next to the steps of each analysis.
 
 > [!IMPORTANT]
-In case of error during the execution of one of the scheduled steps, SWANe will continue the other analyses, if possible.
+In case of error during the execution of one of the scheduled steps, **SWANe** will continue with the other analyses, if possible.
 
 ![Workflow - Workflow Execution](https://github.com/LICE-dev/swane/assets/65612564/4ec825c1-83b2-4a5b-a731-a27757708f2b)
 
