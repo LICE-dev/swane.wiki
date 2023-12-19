@@ -205,6 +205,8 @@ For example: fs\_install\_mcr R2019b
 
 A [known issue](https://github.com/freesurfer/freesurfer/pull/1072) with FSL \>= 6.0.6 can cause the error shown in the following screenshot.
 
+![FSL/FreeSurfer Conflict](https://github.com/LICE-dev/swane/assets/65612564/cb6abcc9-d4c6-479b-bfa6-6d7c6db1ce66)
+
 To fix it, you can follow the instruction displayed in the alert window.
 
 We recommend you to use the automatic error fixing option.
@@ -213,7 +215,7 @@ We recommend you to use the automatic error fixing option.
 
 # 3D Slicer
 
-[3D Slicer](https://www.slicer.org/)[1] is a software for visualization, processing, segmentation, registration and analysis of medical, biomedical and other 3D images and meshes and for planning and navigating image-guided processes.
+[3D Slicer](https://www.slicer.org/) is a software for visualization, processing, segmentation, registration and analysis of medical, biomedical and other 3D images and meshes and for planning and navigating image-guided processes.
 
 If Slicer is available, SWANe will export workflow outputs in a complete and ready-to-use multimodal scene and will generate 3D models to better visualization of analysis results.
 
