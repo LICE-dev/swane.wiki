@@ -19,8 +19,8 @@ If a license or an optional dependency is missing, a warning message and a link 
 For a complete installation guide, see the **[[Getting Started|03-Getting-Started]]** section of this wiki.
 
 > [!NOTE]
-When **SWANe** starts for the first time, the user needs to to choose a master working directory to store the patient subfolders.<br>
-The user can change the master working directory in the application preferences.
+When **SWANe** starts for the first time, the user needs to to choose a main working directory to store the patient subfolders.<br>
+The user can change the main working directory in the application preferences.
 
 ![Choose Patient Folder Message](https://github.com/LICE-dev/swane/assets/65612564/a27da47d-6eb6-435e-8033-3b03af33c914)<br />
 
@@ -31,8 +31,8 @@ The user can change the master working directory in the application preferences.
 The user can create or load a patient using the **File** option on the application menu bar.
 
 > [!NOTE]
-The **Create new patient** option will create a new patient subfolder inside the **SWANe** master working directory. This subfolder will contain all the results, logs and info related to this patient and the workflows launched on its series (see the [**Advanced Info**](https://github.com/LICE-dev/swane/wiki/06-Advanced-Info) section for further details).<br>
-After the creation of a patient subfolder, the user can access and modify it using the **Load existing patient** option and selecting the desired patient subfolder from inside the **SWANe** master working directory.
+The **Create new patient** option will create a new patient subfolder inside the **SWANe** main working directory. This subfolder will contain all the results, logs and info related to this patient and the workflows launched on its series (see the [**Advanced Info**](https://github.com/LICE-dev/swane/wiki/06-Advanced-Info) section for further details).<br>
+After the creation of a patient subfolder, the user can access and modify it using the **Load existing patient** option and selecting the desired patient subfolder from inside the **SWANe** main working directory.
 
 A patient tab consists in three subtabs: **Data Load** , **Workflow Execution** , and **Result export**.
 
