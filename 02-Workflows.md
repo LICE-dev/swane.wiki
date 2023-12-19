@@ -5,9 +5,19 @@ In the following paragraphs this guide specifies which preferences are related t
 The user sets these preferences in the **Workflow preferences window**.
 
 > [!WARNING]
-Due the complexity of some of the analyses, some of them could take some time, especially on old computers.
-In the next paragraphs a rough estimation of the computation time will be given for each analysis.
+Some analyses could take some time, especially on old computers.<br />
+In the next paragraphs a rough estimation of the computation time will be given for each analysis.<br />
 The estimation is based on an Intel i5 8th Gen. 6-core CPU with 8 GB RAM.
+
+Due to the complexity of configuring analyses preferences and the potential long computation time, **SWANe** provides two convenient workflow preference presets:
+
+- The **Morpho-Functional** preset is intended as instrument to better characterize the Epileptogenic Zone (EZ) and enables, if possible:
+  - hippocampal and amygdala segmentation based on FreeSurfer analysis;
+  - FlaT1 analysis;
+  - Asymmetry index map for PET and ASL.
+- The **Structural** preset aims to build up the multimodal 3D scene of all imaging modalities merged together in patient individual space. The above time consuming analyses are disabled, while probabilistic tractography is enabled.
+
+The two presets are not rigidly independent but each of them might be personalized with additional analyses.
 
 Below a summary chart for each of **SWANe** analyses.
 
@@ -16,7 +26,7 @@ Below a summary chart for each of **SWANe** analyses.
 # 3D T1w analysis
 Generates T13D Nifti files to use as reference.
 
-**Estimated analysis time: \< 1 min.**
+**Estimated analysis time: approx. 5 minutes.**
 
 ```mermaid
 flowchart TD
@@ -43,7 +53,7 @@ style results fill:#E6B0AA,stroke:#CD6155,stroke-width:3px,color:black
 
 Generates 3D Flair Nifti files and perform linear registration to reference space.
 
-**Estimated analysis time: ± 1 hour.**
+**Estimated analysis time: approx. 15 minutes.**
 
 ```mermaid
 flowchart TD
@@ -74,7 +84,7 @@ style results fill:#E6B0AA,stroke:#CD6155,stroke-width:3px,color:black
 
 Generates 2D Flair Nifti files and perform linear registration to reference space.
 
-**Estimated analysis time: ± 1 hour.**
+**Estimated analysis time: approx. 15 minutes.**
 
 ```mermaid
 flowchart TD
@@ -111,7 +121,7 @@ Generates post-contrast 3D T1w NIFTI files and perform linear registration to T1
 
 Generate 3D Flair Nifti files and perform linear registration to reference space.
 
-**Estimated analysis time: ± 1 hour.**
+**Estimated analysis time: approx. 15 minutes.**
 
 ```mermaid
 flowchart TD
@@ -143,7 +153,7 @@ style results fill:#E6B0AA,stroke:#CD6155,stroke-width:3px,color:black
 
 Performs FreeSurfer[3] cortical reconstruction and, if enabled, segmentation of the hippocampal substructures and the nuclei of the amygdala.
 
-**Estimated analysis time: ± 10 hours.**
+**Estimated analysis time: approx. 10 hours.**
 
 ```mermaid
 flowchart TD
@@ -189,7 +199,7 @@ style results fill:#E6B0AA,stroke:#CD6155,stroke-width:3px,color:black
 
 Creates a junction[5,6] and extension[7] z-score map based on 3D T1w, 3D Flair and a mean template.
 
-**Estimated analysis time: ± 1 hour.**
+**Estimated analysis time: approx. 1 hour.**
 
 ```mermaid
 flowchart TD
@@ -233,7 +243,7 @@ Analysis for:
 - Z-score and asymmetry index maps;
 - Projection on FreeSurfer pial surface.
 
-**Estimated analysis time: ± 10 hours.**
+**Estimated analysis time: approx. 10 hours.**
 
 ```mermaid
 flowchart TD
@@ -288,7 +298,7 @@ style results fill:#E6B0AA,stroke:#CD6155,stroke-width:3px,color:black
 
 DTI preprocessing workflow and fractional anisotropy calculation.
 
-**Estimated analysis time: ± 1 hour.**
+**Estimated analysis time: approx. 5 hour.**
 
 ```mermaid
 flowchart TD
@@ -327,7 +337,7 @@ style results fill:#E6B0AA,stroke:#CD6155,stroke-width:3px,color:black
 
 Tractography execution for chosen tract using FSL xtract protocols.
 
-**Estimated analysis time: ± 12 hours.**
+**Estimated analysis time: approx. 1 hour.**
 
 ```mermaid
 flowchart TD
@@ -368,7 +378,7 @@ fMRI first level analysis for a single or double task with constant task-rest pa
 
 Up to three different fMRI run can be loaded and analyzed with different parameters.
 
-**Estimated analysis time: ± 1 hour.**
+**Estimated analysis time: approx. 30 minutes.**
 
 ```mermaid
 flowchart TD
@@ -425,7 +435,7 @@ style results fill:#E6B0AA,stroke:#CD6155,stroke-width:3px,color:black
 
 Analysis of phase contrasts images (in single or two series) to obtain in-skull veins in reference space.
 
-**Estimated analysis time: ± 1 hour.**
+**Estimated analysis time: approx. 15 minutes.**
 
 ```mermaid
 flowchart TD
@@ -451,120 +461,3 @@ style analysis fill:#EDBB99,stroke:#DC7633,stroke-width:3px,color:black
 style steps fill:#ABEBC6,stroke:#2ECC71,stroke-width:3px,color:black
 style results fill:#E6B0AA,stroke:#CD6155,stroke-width:3px,color:black
 ```
-
-***
-
-# Morpho-Functional Workflows Summary
-
-```mermaid
-flowchart RL
-subgraph INPUTS
-3dt1w_inputs("<h3><b>3D T1w</b></h3>")
-3dflair_inputs("<h3><b>3D Flair</b></h3>")
-2dflair_inputs("<h3><b>2D Flair</b></h3>")
-postcontrast_inputs("<h3><b>Post-Contrast 3D T1w</b></h3>")
-petasl_inputs("<h3><b>PET or ASL</b></h3>")
-end
-subgraph ANALYSES
-3dt1w_analysis("<h3><b>3D T1w</b></h3>")
-3dflair_analysis("<h3><b>3D Flair</b></h3>")
-2dflair_analysis("<h3><b>2D Cor/Sag/Tra Flair</b></h3>")
-postcontrast_analysis("<h3><b>Post-Contrast 3D T1w</b></h3>")
-freesurfer_analysis("<h3><b>FreeSurfer</b></h3>")
-flat1_analysis("<h3><b>FlaT1</b></h3>")
-petasl_analysis("<h3><b>PET & ASL</b></h3>")
-end
-subgraph RESULTS
-3dt1w_outputs("<h3><b>3D T1w Outputs</b></h3>")
-3dflair_outputs("<h3><b>3D Flair Outputs</b></h3>")
-2dflair_outputs("<h3><b>2D Cor/Sag/Tra Flair Outputs</b></h3>")
-postcontrast_outputs("<h3><b>Post-Contrast 3D T1w Outputs</b></h3>")
-freesurfer_outputs("<h3><b>FreeSurfer Outputs</b></h3>")
-flat1_outputs("<h3><b>FlaT1 Outputs</b></h3>")
-petasl_outputs("<h3><b>PET/ASL Outputs</b></h3>")
-end
-
-3dt1w_inputs-->3dt1w_analysis-->3dt1w_outputs
-3dflair_inputs-->3dflair_analysis-->3dflair_outputs
-2dflair_inputs-->2dflair_analysis-->2dflair_outputs
-postcontrast_inputs-->postcontrast_analysis-->postcontrast_outputs
-freesurfer_analysis-->freesurfer_outputs
-flat1_analysis-->flat1_outputs
-petasl_inputs-->petasl_analysis-->petasl_outputs
-3dt1w_outputs-->3dflair_analysis & 2dflair_analysis & postcontrast_analysis & freesurfer_analysis & flat1_analysis & petasl_analysis
-3dflair_outputs-->flat1_analysis
-freesurfer_outputs-->petasl_analysis
-
-style INPUTS fill:#AED6F1,stroke:#5499C7,stroke-width:3px,color:black
-style ANALYSES fill:#ABEBC6,stroke:#2ECC71,stroke-width:3px,color:black
-style RESULTS fill:#E6B0AA,stroke:#CD6155,stroke-width:3px,color:black
-linkStyle default stroke: red
-```
-
-***
-
-# Structural Workflows Summary
-
-```mermaid
-flowchart RL
-subgraph INPUTS
-dti_inputs("<h3><b>Diffusion Tensor Imaging</b></h3>")
-fmri_inputs("<h3><b>Task fMRI</b></h3>")
-venous_inputs("<h3><b>Venous MRA</b></h3>")
-end
-subgraph ANALYSES
-dti_analysis("<h3><b>Diffusion Tensor Imaging Preprocessing</b></h3>")
-tract_analysis("<h3><b>Tractography</b></h3>")
-fmri_analysis("<h3><b>Task fMRI</b></h3>")
-venous_analysis("<h3><b>Venous MRA</b></h3>")
-end
-subgraph MORPHO[MORPHO-FUNCTIONAL OUTPUTS]
-3dt1w_outputs("<h3><b>3D T1w Outputs</b></h3>")
-end
-subgraph RESULTS
-dti_outputs("<h3><b>DTI Preprocessing Outputs</b></h3>")
-tract_outputs("<h3><b>Tractography Outputs</b></h3>")
-fmri_outputs("<h3><b>Task fMRI Outputs</b></h3>")
-venous_outputs("<h3><b>Venous MRA Outputs</b></h3>")
-end
-
-dti_inputs-->dti_analysis-->dti_outputs
-fmri_inputs-->fmri_analysis-->fmri_outputs
-venous_inputs-->venous_analysis-->venous_outputs
-tract_analysis-->tract_outputs
-3dt1w_outputs-->dti_analysis & tract_analysis & fmri_analysis & venous_analysis
-dti_outputs-->tract_analysis
-
-style INPUTS fill:#AED6F1,stroke:#5499C7,stroke-width:3px,color:black
-style ANALYSES fill:#ABEBC6,stroke:#2ECC71,stroke-width:3px,color:black
-style MORPHO fill:#EDBB99,stroke:#DC7633,stroke-width:3px,color:black
-style RESULTS fill:#E6B0AA,stroke:#CD6155,stroke-width:3px,color:black
-linkStyle default stroke: red
-```
-
-
-**SWANe** is structured in two parallel workflows:
-
-- The **Morpho-Functional** workflow is intended as instrument to better characterize the Epileptogenic Zone (EZ), by inspecting the results of different imaging modalities such as high-resolution anatomical images (cortical thickness from T13D, voxel based morphometry on T13D and FLAIR3D), PET and ASL. This workflow is not intended to substitute the electroclinical and routinary imaging investigations but instead is conceived for research purposes in order to better investigate the EZ at single patient level;
-- The **Structural** workflow aims to build up the multimodal 3D scene of all imaging modalities merged together in patient individual space and allow a better visualization of relationships between EZ/lesion and white matter tracts, PET and ASL alterations. Task-based fMRI analyses and pial/white brain surfaces.
-
-The two workflows are not rigidly independent but each of them might be personalized with additional analyses (pertaining to the other workflow).
-
-The analyses of each module for both workflows are described in detail later in the manual.
-
-To summarize, **SWANe** includes the following analysis:
-
-- **Morpho-Functional Workflows:**
-  - 3D T1w
-  - 3D Flair
-  - 2D Cor/Sag/Tra Flair
-  - Post-contrast 3D T1w
-  - FreeSurfer
-  - FlaT1
-  - PET & Arterial Spin Analysis (ASL)
-
-- **Structural Workflows:**
-  - Diffusion Tensor Imaging processing
-  - Tractography
-  - Task fMRI
-  - Venous MRA
