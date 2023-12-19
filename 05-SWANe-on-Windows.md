@@ -27,7 +27,11 @@ For this reason we recommend you to install one of the suggested Ubuntu Distros 
 
 After the installation, the Linux Environment can be reached via the Windows File Manager.
 
+<img title="Windows File Manager - Ubuntu" alt="Alt text" src="https://github.com/LICE-dev/swane/assets/65612564/77a30200-0c2f-4421-b242-f0b5ed44b9d2" height=500>
+
 The environment terminal can be found in the Windows Start menu.
+
+<img title="Windows Start Menu - Ubuntu" alt="Alt text" src="https://github.com/LICE-dev/swane/assets/65612564/4df9c668-da45-44db-a6d3-efc38cc96841" height=500>
 
 To ease the Linux Environment setup, we suggest you to update both WSL and system package tool, respectively from the Windows Power Shell and the Linux terminal.
 
@@ -40,7 +44,7 @@ sudo apt update
 
 # SWANe Installation
 
-After the base configuration of the WSL Environment, SWANe can be installed and launched following the Ubuntu Installation instructions from the [**Getting Started**](https://github.com/LICE-dev/swane/wiki/03-Getting-Started) section.
+After the base configuration of the WSL Environment, SWANe can be installed and launched following the Ubuntu Installation instructions from the **[[Getting Started|03 Getting Started]]** section.
 
 ***
 
