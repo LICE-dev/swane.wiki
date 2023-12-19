@@ -21,21 +21,21 @@ Installing some of these dependencies can be tricky. If you are unfamiliar with 
 
 # Mandatory Dependencies
 
-| **Software** | **Minimum Version** | **Recommended Version** | **Official Installation Guide** |
-| --- | --- | --- | --- |
-| [python](https://www.python.org/) | [3.7](https://www.python.org/downloads/) | [3.10](https://www.python.org/downloads/) |   |
-| [dcm2niix](https://github.com/rordenlab/dcm2niix) | [1.0.202111006](https://github.com/rordenlab/dcm2niix/tree/v1.0.20211006) | [1.0.20220720](https://github.com/rordenlab/dcm2niix/tree/v1.0.20220720) | [Link](https://github.com/rordenlab/dcm2niix#install) |
-| [fsl](https://fsl.fmrib.ox.ac.uk/fsl/fslwiki/) | [6.0.0](https://fsl.fmrib.ox.ac.uk/fsl/fslwiki/FslInstallation) | [6.0.6](https://fsl.fmrib.ox.ac.uk/fsl/fslwiki/FslInstallation) | [Link](https://fsl.fmrib.ox.ac.uk/fsl/fslwiki/FslInstallation#Installing_FSL) |
+| **Software** | **Minimum Version** | **Official Installation Guide** |
+| --- | --- | --- |
+| [python](https://www.python.org/) | [3.10](https://www.python.org/downloads/) |   |
+| [dcm2niix](https://github.com/rordenlab/dcm2niix) | [1.0.20220720](https://github.com/rordenlab/dcm2niix/tree/v1.0.20220720) | [Link](https://github.com/rordenlab/dcm2niix#install) |
+| [fsl](https://fsl.fmrib.ox.ac.uk/fsl/fslwiki/) | [6.0.6](https://fsl.fmrib.ox.ac.uk/fsl/fslwiki/FslInstallation) | [Link](https://fsl.fmrib.ox.ac.uk/fsl/fslwiki/FslInstallation#Installing_FSL) |
 
 ***
 
 # Optional Dependencies
 
-| **Software** | **Minimum Version** | **Recommended Version** | **Official Installation Guide** |
-| --- | --- | --- | --- |
-| [FreeSurfer](https://surfer.nmr.mgh.harvard.edu/) | [7.0.0](https://github.com/freesurfer/freesurfer/tree/v7.0.0) | [7.3.2](https://github.com/freesurfer/freesurfer/tree/v7.3.2) | [Linux](https://surfer.nmr.mgh.harvard.edu/fswiki/FS7_linux) - [macOS](https://surfer.nmr.mgh.harvard.edu/fswiki/FS7_mac) |
-| [3D Slicer](https://www.slicer.org/) | [5.0.0](https://www.slicer.org/wiki/Documentation/Nightly/FAQ/General#Where_can_I_download_Slicer.3F) | [5.2.1](https://www.slicer.org/wiki/Documentation/Nightly/FAQ/General#Where_can_I_download_Slicer.3F) | [Linux](https://slicer.readthedocs.io/en/latest/user_guide/getting_started.html#linux) - [macOS](https://slicer.readthedocs.io/en/latest/user_guide/getting_started.html#mac) |
-| [graphviz](https://graphviz.org/) | [0.2.0](https://github.com/graphp/graphviz/tree/v0.2.0) | [0.2.2](https://github.com/graphp/graphviz/tree/v0.2.2) | [Linux](https://graphviz.org/download/#linux) - [macOS](https://graphviz.org/download/#mac) |
+| **Software** | **Minimum Version** | **Official Installation Guide** |
+| --- | --- | --- |
+| [FreeSurfer](https://surfer.nmr.mgh.harvard.edu/) | [7.3.2](https://github.com/freesurfer/freesurfer/tree/v7.3.2) | [Linux](https://surfer.nmr.mgh.harvard.edu/fswiki/FS7_linux) - [macOS](https://surfer.nmr.mgh.harvard.edu/fswiki/FS7_mac) |
+| [3D Slicer](https://www.slicer.org/) | [5.2.1](https://www.slicer.org/wiki/Documentation/Nightly/FAQ/General#Where_can_I_download_Slicer.3F) | [Linux](https://slicer.readthedocs.io/en/latest/user_guide/getting_started.html#linux) - [macOS](https://slicer.readthedocs.io/en/latest/user_guide/getting_started.html#mac) |
+| [graphviz](https://graphviz.org/) | [0.2.2](https://github.com/graphp/graphviz/tree/v0.2.2) | [Linux](https://graphviz.org/download/#linux) - [macOS](https://graphviz.org/download/#mac) |
 
 ***
 
@@ -43,18 +43,25 @@ Installing some of these dependencies can be tricky. If you are unfamiliar with 
 
 **SWANe** uses the following Python Packages:
 
-- Networkx \< 3.0
-- Nipype
-- Pyside6
-- Pydicom
-- Configparser
-- Psutil
-- Pyshortcuts
-- Matplotlib
-- Nibabel
+- networkx (\<3.0)
+- nipype (1.8.6)
+- PySide6 (6.4.3)
+- PySide6_VerticalQTabWidget (0.0.3)
+- pydicom (2.3.1)
+- configparser (5.3.0)
+- psutil (5.9.4)
+- swane_supplement (>=0.1.2)
+- matplotlib (3.5.2)
+- nibabel (5.0.0)
+- packaging
+- GPUtil (1.4.0)
+- numpy
 
 > [!NOTE]
-In case your environment lacks some of the above packages in the required version, SWANe will install them for you during its installation run.
+In case your environment lacks some of the above packages in the required version, **SWANe** installation process will retrieve them.
+
+> [!NOTE]
+**swane_supplement** is a **SWANe** companion package for the assets management (ie: templates, images, protocols files).
 
 ## Package/Software Installation Order
 
@@ -65,7 +72,7 @@ Below the recommend software/package installation order to make sure SWANe works
 - Dcm2niix
 - FSL
 - FreeSurfer
-- Matlab Runtime
+- Matlab Runtime for FreeSurfer
 - 3D Slicer
 - Graphviz
 - SWANe
@@ -74,12 +81,12 @@ Below the recommend software/package installation order to make sure SWANe works
 
 # SWANe Installation
 
-**Ubuntu/macOS**
+### Ubuntu/macOS
 
 On a terminal launch the following command:
 
 ```
-pip3 install swane -–break-system-packages
+pip3 install swane --break-system-packages
 ```
 
 > [!IMPORTANT]
@@ -89,7 +96,7 @@ This is not necessary for previous Ubuntu versions.
 
 ## Scipy error with Apple Silicon mac
 
-During SWANe installation with pip, the following error may occur on hardwares with Apple Silicon CPU:
+During **SWANe** installation with pip, the following error may occur on hardwares with Apple Silicon CPU:
 
 ```
 pip3 install swane
@@ -107,7 +114,7 @@ brew install scipy
 
 # SWANe Executing
 
-**Ubuntu/macOS**
+### Ubuntu/macOS
 
 On a terminal window launch the following command:
 
@@ -131,12 +138,12 @@ sudo apt install tcsh
 
 # SWANe Updating
 
-**Ubuntu/macOS**
+### Ubuntu/macOS
 
 On a terminal window launch the following command:
 
 ```
-pip3 install --upgrade swane -–break-system-packages
+pip3 install --upgrade swane --break-system-packages
 ```
 
 ***
@@ -163,15 +170,15 @@ After the installation you can also create a customized alias to make it easier 
 
 If the installation of SWANe fails because this library is not present in your OS, you can easily solve the issue by installing the [**lxml toolkit**](https://lxml.de/installation.html).
 
-### **Ubuntu**
+### Ubuntu
 
 On a terminal window launch the following command:
 
 ```
-sudo apt-get install python3-lxml
+sudo apt install python3-lxml
 ```
 
-### **macOS**
+### macOS
 
 On a terminal window launch the following command:
 
