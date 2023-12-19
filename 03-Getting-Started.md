@@ -4,13 +4,13 @@ We suggest to use a PC with at least a 4-Core CPU and 8 GB RAM.
 
 # Suggested OS Versions
 
-## Ubuntu
+### Ubuntu
 
 **SWANe** is developed and optimized for **Ubuntu \> 20.XX**.
 
 Other Linux Distros with the required dependencies can run SWANe, but this guide will only cover the Distros specified above.
 
-## macOS
+### macOS
 
 **SWANe** is developed and optimized for **macOS \> 12.5.XX**.
 
