@@ -40,7 +40,7 @@ sudo apt update
 
 # SWANe Installation
 
-After the base configuration of the WSL Environment, SWANe can be installed and launched following the Ubuntu Installation instructions from the **Getting Started** section.
+After the base configuration of the WSL Environment, SWANe can be installed and launched following the Ubuntu Installation instructions from the [**Getting Started**](https://github.com/LICE-dev/swane/wiki/03-Getting-Started) section.
 
 ***
 
@@ -54,7 +54,7 @@ As said in a previous warning, the Linux Distro installed via WSL lacks many lib
 To install it on the WSL Environment execute the following command on the terminal:
 
 ```
-sudo apt-get -y install python3-pyqt5
+sudo apt -y install python3-pyqt5
 ```
 
 ## dc Installation
@@ -66,7 +66,7 @@ Such as libGL, it must probably be installed manually on a WSL Environment.
 To install it, execute the following command on the terminal:
 
 ```
-sudo apt-get install dc
+sudo apt install dc
 ```
 
 ## WSL 2 Error: Can't open display
@@ -82,5 +82,5 @@ The use of 3D Slicer Extension Manager for the installation of SlicerFreeSurfer 
 To solve this issue, execute the following command on the terminal:
 
 ```
-sudo chmod 755 {Slicer-Folder-Name}
+sudo chmod 755 PATH/TO/SLICER_FOLDER
 ```
