@@ -1,1 +1,1 @@
-**SWANe** is designed and developed by [**LICE**](https://www.lice.it/) **Neuroimaging Commission** , term 2021-2024, with the main contribution by [**Power ICT Srls**](https://powerictsoft.com/).
+**SWANe** is designed and developed by [**LICE**](https://www.lice.it/) **Commissione Neuroimmagini** , term 2021-2024, with the main contribution by [**Power ICT Srls**](https://powerictsoft.com/).
