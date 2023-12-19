@@ -1,0 +1,1 @@
+**Copyright ©2024 LICE - [Commissione Neuroimmagini](https://www.lice.it/LICE_ita/commissioni/neuroimmagini/componenti.php)**
