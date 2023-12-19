@@ -1,38 +1,15 @@
-**SWANe** is structured in two parallel workflows:
-
-- The **Morpho-Functional** workflow is intended as instrument to better characterize the Epileptogenic Zone (EZ), by inspecting the results of different imaging modalities such as high-resolution anatomical images (cortical thickness from T13D, voxel based morphometry on T13D and FLAIR3D), PET and ASL. This workflow is not intended to substitute the electroclinical and routinary imaging investigations but instead is conceived for research purposes in order to better investigate the EZ at single patient level;
-- The **Structural** workflow aims to build up the multimodal 3D scene of all imaging modalities merged together in patient individual space and allow a better visualization of relationships between EZ/lesion and white matter tracts, PET and ASL alterations. Task-based fMRI analyses and pial/white brain surfaces.
-
-The two workflows are not rigidly independent but each of them might be personalized with additional analyses (pertaining to the other workflow).
-
-The analyses of each module for both workflows are described in detail later in the manual.
-
-To summarize, **SWANe** includes the following analysis:
-
-- **Morpho-Functional Workflows:**
-  - 3D T1w
-  - 3D Flair
-  - 2D Cor/Sag/Tra Flair
-  - Post-contrast 3D T1w
-  - FreeSurfer
-  - FlaT1
-  - PET & Arterial Spin Analysis (ASL)
-
-- **Structural Workflows:**
-  - Diffusion Tensor Imaging processing
-  - Tractography
-  - Task fMRI
-  - Venous MRA
-
-> [!NOTE]
+**SWANe** consists in a number of parallel workflows.<br />
+Each one of these workflows is enabled if the user loads the relative Series in the **[[Data Load subtab|01-The-User-Interface#data-load-subtab]]**.<br />
 Some of these analyses are optional or can be customized.
 In the following paragraphs this guide specifies which preferences are related to each workflow.
-The user set these preferences in the **Workflow preferences window**.
+The user sets these preferences in the **Workflow preferences window**.
 
 > [!WARNING]
 Due the complexity of some of the analyses, some of them could take some time, especially on old computers.
 In the next paragraphs a rough estimation of the computation time will be given for each analysis.
 The estimation is based on an Intel i5 8th Gen. 6-core CPU with 8 GB RAM.
+
+Below a summary chart for each of **SWANe** analyses.
 
 ***
 
@@ -564,3 +541,30 @@ style MORPHO fill:#EDBB99,stroke:#DC7633,stroke-width:3px,color:black
 style RESULTS fill:#E6B0AA,stroke:#CD6155,stroke-width:3px,color:black
 linkStyle default stroke: red
 ```
+
+
+**SWANe** is structured in two parallel workflows:
+
+- The **Morpho-Functional** workflow is intended as instrument to better characterize the Epileptogenic Zone (EZ), by inspecting the results of different imaging modalities such as high-resolution anatomical images (cortical thickness from T13D, voxel based morphometry on T13D and FLAIR3D), PET and ASL. This workflow is not intended to substitute the electroclinical and routinary imaging investigations but instead is conceived for research purposes in order to better investigate the EZ at single patient level;
+- The **Structural** workflow aims to build up the multimodal 3D scene of all imaging modalities merged together in patient individual space and allow a better visualization of relationships between EZ/lesion and white matter tracts, PET and ASL alterations. Task-based fMRI analyses and pial/white brain surfaces.
+
+The two workflows are not rigidly independent but each of them might be personalized with additional analyses (pertaining to the other workflow).
+
+The analyses of each module for both workflows are described in detail later in the manual.
+
+To summarize, **SWANe** includes the following analysis:
+
+- **Morpho-Functional Workflows:**
+  - 3D T1w
+  - 3D Flair
+  - 2D Cor/Sag/Tra Flair
+  - Post-contrast 3D T1w
+  - FreeSurfer
+  - FlaT1
+  - PET & Arterial Spin Analysis (ASL)
+
+- **Structural Workflows:**
+  - Diffusion Tensor Imaging processing
+  - Tractography
+  - Task fMRI
+  - Venous MRA
