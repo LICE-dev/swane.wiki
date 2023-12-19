@@ -23,7 +23,7 @@ Python 3.9.6
 
 If Python3 is missing or its version is \< 3.7, install Python 3.10 following the instructions below:
 
-## Ubuntu
+### Ubuntu
 [**External Full Guide**](https://realpython.com/installing-python/#how-to-install-python-on-linux)
 
 ```
@@ -33,7 +33,7 @@ sudo apt install python3.10 python3-pip
 Python 3.9.6
 ```
 
-## macOS
+### macOS
 [**External Full Guide**](https://realpython.com/installing-python/#how-to-install-python-on-macos)
 
 Download the installer from this [link](https://www.python.org/downloads/macos/) and launch it.
@@ -46,9 +46,12 @@ Download the installer from this [link](https://www.python.org/downloads/macos/)
 
 A lot of Python libraries and softwares, such as **SWANe**, are published on PIP.
 
+> [!NOTE]
+Usually, pip is automatically installed with python, thus you won't need to install it manually.
+
 After the installation of Python3, PIP can be installed following the [official guide](https://pip.pypa.io/en/stable/installation/) by launching the following command on terminal window:
 
-## Ubuntu/macOS
+### Ubuntu/macOS
 
 ```
 python3 -m ensurepip --upgrade
@@ -58,11 +61,11 @@ python3 -m ensurepip --upgrade
 
 # Dmc2niix
 
-[Dcm2niix](https://github.com/rordenlab/dcm2niix)[2] is designed to convert neuroimaging data from the DICOM format to the Nifti format.
+[Dcm2niix](https://github.com/rordenlab/dcm2niix) is designed to convert neuroimaging data from the DICOM format to the Nifti format.
 
 Many scientific tools expect medical images to be stored in the Nifti format, much simplier than the DICOM format. That's why dcm2niix is one of the mandatory dependencies of SWANe.
 
-## Ubuntu
+### Ubuntu
 [**Official Guide**](/Users/annaelisabettavaudano/Downloads/Ubuntu)
 
 On a terminal window launch the following command:
@@ -71,8 +74,8 @@ On a terminal window launch the following command:
 sudo apt install dcm2niix
 ```
 
-## macOS
-**Official Guide**](https://github.com/rordenlab/dcm2niix#:~:text=cmake%20pkg%2Dconfig-,MacOS,-%3A%20brew%20install)
+### macOS
+[**Official Guide**](https://github.com/rordenlab/dcm2niix#:~:text=cmake%20pkg%2Dconfig-,MacOS,-%3A%20brew%20install)
 
 On a terminal window launch the following command:
 
@@ -91,15 +94,15 @@ If you have difficulty installing dcm2niix via MacPorts, you can download and ex
 
 # FSL
 
-[FSL](https://fsl.fmrib.ox.ac.uk/fsl/fslwiki/FSL)[4] is a comprehensive library of analysis tools for FMRI, MRI and DTI brain imaging data.
+[FSL](https://fsl.fmrib.ox.ac.uk/fsl/fslwiki/FSL) is a comprehensive library of analysis tools for FMRI, MRI and DTI brain imaging data.
 
 It's one of the mandatory dependencies of SWANe.
 
 > [!WARNING]
 FSL is a heavy software, the installation could take time.<br/>
-Some of the oldest 6.0.5.X versions encounter issues with the Robust parameter. To avoid them, please install the recommended FSL version (6.0.6).
+Some of the oldest 6.0.5.X versions encounter issues with the Robust parameter of BET. To avoid them, please install the recommended FSL version (6.0.6).
 
-## Ubuntu
+### Ubuntu
 [**Official Guide**](https://fsl.fmrib.ox.ac.uk/fsl/fslwiki/FslInstallation#Installing_FSL)
 
 Download the installer script from this [link](http://fsl.fmrib.ox.ac.uk/fsldownloads), open a terminal window and launch the following command:
@@ -127,13 +130,13 @@ Logout and login to start using FSL.
 
 # FreeSurfer
 
-[FreeSurfer](https://surfer.nmr.mgh.harvard.edu/fswiki/FreeSurferWiki)[3] is a software package for the analysis and visualization of structural and functional neuroimaging data from cross-sectional or longitudinal studies.
+[FreeSurfer](https://surfer.nmr.mgh.harvard.edu/fswiki/FreeSurferWiki) is a software package for the analysis and visualization of structural and functional neuroimaging data from cross-sectional or longitudinal studies.
 
 If FreeSurfer is available on your system, SWANe can run recon-all cortical reconstruction process.
 
 Download the right version from this [link](https://surfer.nmr.mgh.harvard.edu/fswiki/rel7downloads) and follow the configuration instructions below.
 
-## Ubuntu
+### Ubuntu
 [**Official Guide**](https://surfer.nmr.mgh.harvard.edu/fswiki/FS7_linux#InstallationwiththeTarArchive)
 
 We recommend you to install FreeSurfer using the Tar Archive. Download Ubuntu tar archive from [here](https://surfer.nmr.mgh.harvard.edu/fswiki/rel7downloads), copy it in your home folder and extract it with the following commands (change the file name with your actual downloaded file):
@@ -149,18 +152,19 @@ Remember to save the path configuration of FreeSurfer in your user terminal .pro
 By default, the Ubuntu hidden profile file is **$HOME/.profile**. If you are using another shell, just apply these configurations in the relative profile configuration file.<br/>
 Check this [guide](https://surfer.nmr.mgh.harvard.edu/fswiki/LinuxInstall) for further details.
 
-Open it with a text editor (by default, macOS uses **GNOME Text Editor**) and follow the example below, replacing the path with your current FreeSurfer local path. By default it should be something like **/home/freesurfer**, which should contain a **SetUpFreeSurfer.sh** file:
+Open it with a text editor (by default, macOS uses **GNOME Text Editor**) and follow the example below, replacing the path with your current FreeSurfer installation path. By default it should be something like **/home/freesurfer**:
 
-> **$HOME/.profile**
-> export FREESURFER\_HOME=$HOME/freesurfer
-> source $FREESURFER\_HOME/SetUpFreeSurfer.sh
+```
+export FREESURFER\_HOME=$HOME/freesurfer
+source $FREESURFER\_HOME/SetUpFreeSurfer.sh
+```
 
 > [!WARNING]
 FreeSurfer configuration lines should be placed **BEFORE** FSL configuration lines.
 
 Logout and login to start using FreeSurfer.
 
-## macOS
+### macOS
 [**Official Guide**](https://surfer.nmr.mgh.harvard.edu/fswiki/FS7_mac#UsingtheMacPackageInstaller)
 
 We recommend you to install FreeSurfer using the Mac Package Installer found [here](https://surfer.nmr.mgh.harvard.edu/fswiki/rel7downloads). Just download and execute it.
@@ -171,11 +175,12 @@ Remember to save the path configuration of FreeSurfer in your user terminal prof
 By default, the macOS hidden profile file is **$HOME/.zprofile**. If you are using another terminal, apply these configurations in the relative profile configuration file.<br/>
 Check this [guide](https://surfer.nmr.mgh.harvard.edu/fswiki/MacOsInstall#SetupandConfiguration) for further details.
 
-Open it with a text editor (by default, macOS uses  **Apple's TextEdit** ) and follow the example below, replacing the path with your current FreeSurfer local path (**/Applications/freesurfer/{version-num}** , where {version-num} is the installed version from the official guide, containing the **SetUpFreeSurfer.sh** file):
+Open it with a text editor (by default, macOS uses  **Apple's TextEdit** ) and follow the example below, replacing the path with your current FreeSurfer installation path (**/Applications/freesurfer/{version-num}** , where {version-num} is the installed version from the official guide):
 
-> **$HOME/.<profile**
-> export FREESURFER\_HOME=/Applications/freesurfer/{version-num}
-> source $FREESURFER\_HOME/SetUpFreeSurfer.sh
+```
+export FREESURFER\_HOME=/Applications/freesurfer/{version-num}
+source $FREESURFER\_HOME/SetUpFreeSurfer.sh
+```
 
 > [!WARNING]
 FreeSurfer configuration lines should be placed **BEFORE** FSL configuration lines.
@@ -188,17 +193,13 @@ If Matlab Runtime is installed in your system, SWANe can execute [FreeSurfer](ht
 
 To check if MatlabRuntime is installed or get installation instructions, use this command on both Ubuntu and macOS:
 
-$ checkMCR.sh
-
-The Matlab Runtime installer can be downloaded on the [official website](https://it.mathworks.com/products/compiler/matlab-runtime.html) of Mathworks.
-
-We recommend you to download the R2019b version and install it.
-
-Example of installation command:
-
 ```
-fs\_install\_mcr R2019b
+checkMCR.sh
 ```
+
+> [!IMPORTANT]
+If the command returns no output, MATLAB Runtime for FreeSurfer is installed, otherwise the output will suggest the command to install the dependency.<br />
+For example: fs\_install\_mcr R2019b
 
 ## FreeSurfer/FSL conflict with Python
 
@@ -218,7 +219,7 @@ If Slicer is available, SWANe will export workflow outputs in a complete and rea
 
 Download the right version from this [link](https://download.slicer.org/), then follow the configuration instructions below.
 
-## Ubuntu
+### Ubuntu
 [**Official Guide**](https://slicer.readthedocs.io/en/latest/user_guide/getting_started.html#linux)
 
 [Download](https://download.slicer.org/) and extract the Linux release (.tar.gz file). Execute Slicer from the application folder.
@@ -240,7 +241,7 @@ Install the **SlicerFreeSurfer** Extension.
 > [!WARNING]
 In some versions of 3D Slicer the Extension Manager seems to be bugged and does not allow searching for additional extensions. If you encounter a similar problem, just download the SlicerFreeSurfer Extension from the [Slicer Extensions Manager](https://extensions.slicer.org/view/SlicerFreeSurfer/31317/linux) and import it to your local 3D Slicer Extensions Manager.
 
-## macOS
+### macOS
 [**Official Guide**](https://slicer.readthedocs.io/en/latest/user_guide/getting_started.html#mac)
 
 [Download](https://download.slicer.org/) and open the macOS release.
@@ -259,7 +260,7 @@ Install the **SlicerFreeSurfer** Extension.
 
 This dependency is optional.
 
-## Ubuntu
+### Ubuntu
 [**Official Guide**](https://graphviz.org/download/#linux)
 
 Open a terminal window and launch the following command:
@@ -268,7 +269,7 @@ Open a terminal window and launch the following command:
 sudo apt install graphviz
 ```
 
-## macOS
+### macOS
 [**Official Guide**](https://graphviz.org/download/#mac)
 
 We recommend you to install Graphviz using [Port](https://www.macports.org/).
