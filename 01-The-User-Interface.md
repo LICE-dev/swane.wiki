@@ -16,29 +16,23 @@ If a license or an optional dependency is missing, a warning message and a link 
 
 ![Home - Dependency Warning](https://github.com/LICE-dev/swane/assets/65612564/12f82f5b-b319-41b2-b88f-bf3761bcdb37)
 
-For a complete installation guide, see the [**Getting Started**](https://github.com/LICE-dev/swane/wiki/03-Getting-Started) section of this wiki.
+For a complete installation guide, see the **[[Getting Started|03-Getting-Started]]** section of this wiki.
 
 > [!NOTE]
 When **SWANe** starts for the first time, the user needs to to choose a master working directory to store the patient subfolders.<br>
 The user can change the master working directory in the application preferences.
 
-![Choose Patient Folder Message](https://github.com/LICE-dev/swane/assets/65612564/a27da47d-6eb6-435e-8033-3b03af33c914)
-
-![Choose Patient Folder](https://github.com/LICE-dev/swane/assets/65612564/a4986807-0514-4689-a859-16cbd7ea5603)
+![Choose Patient Folder Message](https://github.com/LICE-dev/swane/assets/65612564/a27da47d-6eb6-435e-8033-3b03af33c914)<br />
 
 ***
 
 # Patient Tab
 
-The user can create or load a patient using the **File** option on the application menù bar.
+The user can create or load a patient using the **File** option on the application menu bar.
 
 > [!NOTE]
 The **Create new patient** option will create a new patient subfolder inside the **SWANe** master working directory. This subfolder will contain all the results, logs and info related to this patient and the workflows launched on its series (see the [**Advanced Info**](https://github.com/LICE-dev/swane/wiki/06-Advanced-Info) section for further details).<br>
 After the creation of a patient subfolder, the user can access and modify it using the **Load existing patient** option and selecting the desired patient subfolder from inside the **SWANe** master working directory.
-
-![Create Patient](https://github.com/LICE-dev/swane/assets/65612564/f975db91-d241-4ad5-abae-c945bdb2a25b)
-
-![Create Patient Confirmation](https://github.com/LICE-dev/swane/assets/65612564/64297864-2646-4363-a362-2a71675c45c0)
 
 A patient tab consists in three subtabs: **Data Load** , **Workflow Execution** , and **Result export**.
 
@@ -55,13 +49,13 @@ In the **Data Load** subtab the user can select a local folder or an archive (ha
 The found series are listed in the right section of the subtab.
 
 > [!IMPORTANT]
-The DICOM files must have the same Patient ID, otherwise SWANe will return an error.<br>
+The DICOM files must have the same Patient ID, otherwise **SWANe** will return an error.<br>
 The Patient ID check has been implemented to avoid the erroneous loading of DICOM files referred to different patients in the same patient folder.<br>
 If DICOM files with different Patient IDs refer to the same patient, the workflows can still be executed by placing the files in different folders based on their Patient IDs.
 
 > [!TIP]
 Some data slots have tooltips to help the User to correctly use them.<br>
-Move your mouse cursor on **ⓘ** symbol, if any, to show the tooltip.
+Move your mouse cursor on **<span style="font-size:36px">&#x1F6C8;</span>** symbol, if any, to show the tooltip.
 
 ![Data Load - Scan DICOM results](https://github.com/LICE-dev/swane/assets/65612564/e4b5c9d6-724f-4691-9dbe-b13ddc948e65)
 
@@ -85,7 +79,7 @@ In the **Workflow execution** subtab the user can manage the preferences and exe
 It is possible to choose between two sets of preset analyses preferences, labelled as **structural** and **morpho-functional**.
 
 > [!NOTE]
-At its creation, a patient inherits its **Workflow Preferences** from the application **Default Workflow Preferences** the user can set up via the homonymous option under the **Tools** option on the application menù bar.
+At its creation, a patient inherits its **Workflow Preferences** from the application **Default Workflow Preferences** the user can set up via the homonymous option under the **Tools** option on the application menu bar.
 
 The user can set up the patient specific workflow preferences by clicking the **Workflow preferences** button.
 
@@ -96,17 +90,17 @@ The tabs relative to missing series will be automatically hide.
 ![Workflow - Patient Workflow Preferences](https://github.com/LICE-dev/swane/assets/65612564/79efa228-56f5-4a7f-a154-479c3622d344)
 
 > [!IMPORTANT]
-If an external dependency (e.g.: FreeSurfer for recon-all) or series (e.g.: DTI for tractography) is missing, the relative analysis preference will be disabled.
+If an external dependency (e.g.: FreeSurfer for recon-all) or series (e.g.: DTI for tractography) is missing, relative analysis preferences will be disabled.
 
 After setting preferences and clicking the **Generate SWANe workflow** button, **SWANe** will show the list of the chosen analyses on the left section of the tab.
 
 ![Workflow - Generate Workflow](https://github.com/LICE-dev/swane/assets/65612564/484aacd2-5f2f-4c1b-95fc-9428db5621b2)
 
-The user can click on one of the analyses on the left section to expand it and show the steps list and to view the workflow preview it in the right section of the tab.
+The user can select one of the analyses on the left section to expand it, show its steps list and display the workflow chart in the right section of the tab.
 
-![Workflow - Workflow Preview](https://github.com/LICE-dev/swane/assets/65612564/667ff5bd-9681-45cc-8be0-851cad96f88f)
+![Workflow - Workflow Chart](https://github.com/LICE-dev/swane/assets/65612564/667ff5bd-9681-45cc-8be0-851cad96f88f)
 
-The user can start the workflow with the **Execute SWANe Workflow** button.
+The user can start the workflow clicking on the **Execute SWANe Workflow** button.
 
 **SWANe** will display a status icon next to the steps of each analysis.
 
