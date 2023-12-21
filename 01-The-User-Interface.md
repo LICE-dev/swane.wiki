@@ -127,3 +127,41 @@ If the optional external dependency **3D Slicer** is installed in the system, th
 **SWANe** will generate a 3D model of the tractography results and display functional maps on cortical surfaces, if available.
 
 ![Results - 3D Slicer Export](https://github.com/LICE-dev/swane/assets/65612564/12d86cc9-867a-44d5-af1b-b0081cef6be2)
+
+***
+
+# Application Settings
+
+The user can customize the application settings using the **Tools --> Application Settings** window on the application menu bar.
+
+The application settings consist in three subsections:
+### **Global settings**
+The base settings of the application.
+
+![Application Settings - Global Settings](https://github.com/LICE-dev/swane/assets/65612564/f70ec622-0f7c-4db5-951b-d243d07110cb)
+
+### Performance
+The options that affect the performance of the analyses.
+- **Patient tab limit** is the maximum number of patients the user can open at the same time.
+- **CPU core limit per patient** is the maximum analysis steps each patient workflow can execute at the same time.
+- **CPU management for multi-core steps** is the performance policy for the parallel capable tools (e.g.: FSL bedpostx).
+- **Enable CUDA for GPUable commands** enables the use of the GPU computing if a NVIDIA GPU is available on the machine.
+- **GPU process limit per patient**  is the maximum analysis steps each patient workflow can execute at the same time using the GPU (it should not exceed the number of phisical GPU on the machine).
+
+![Performance Settings](https://github.com/LICE-dev/swane/assets/65612564/946c6f1f-bad3-46e6-9697-82b0a457d1eb)
+
+### Optional series
+Activates the workflow optional series (currently only for 2D Flair).
+
+![Optional Series](https://github.com/LICE-dev/swane/assets/65612564/f8389b1c-81ed-4c49-9392-645962f50a29)
+
+***
+
+# Default Workflow Preferences
+
+The user can customize the default workflow preferences using the **Tools --> Default Workflow Preferences** window on the application menu bar.
+
+The default workflow preferences contains a subsection for each of the analyses that can be managed with SWANe.
+
+At the creation of a patient, the default workflow preferences will be inherited by the specific patient workflow preferences.<br />
+The user can customize the patient workflow prefences as explained in the **[[Workflow subtab|01-The-User-Interface#workflow-subtab]]** section.
