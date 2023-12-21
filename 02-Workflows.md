@@ -505,3 +505,9 @@ style analysis fill:#EDBB99,stroke:#DC7633,stroke-width:3px,color:black
 style steps fill:#ABEBC6,stroke:#2ECC71,stroke-width:3px,color:black
 style results fill:#E6B0AA,stroke:#CD6155,stroke-width:3px,color:black
 ```
+
+### Venous Preferences
+- **Threshold value for skull removal** sets the threshold value of [-f argument](https://fsl.fmrib.ox.ac.uk/fsl/fslwiki/BET/FAQ#What_do_the_-f_and_-g_options_in_BET_do.3F) for BET.
+- **Venous volume detection mode** specifies how **SWANe** tries to identify the venous volume (i.e.: magnitudo images) of the phase contrast sequence.
+
+![Workflow - Venous](https://github.com/LICE-dev/swane/assets/65612564/a19be144-b85a-4fd0-ac2d-e96845fe539d)
