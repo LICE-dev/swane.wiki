@@ -56,7 +56,6 @@ style results fill:#E6B0AA,stroke:#CD6155,stroke-width:3px,color:black
 
 ![3D T1w](https://github.com/LICE-dev/swane/assets/65612564/1408bd88-b472-416e-abf0-7f0e86691e37)
 
-
 ***
 
 # 3D Flair analysis
@@ -87,6 +86,10 @@ style analysis fill:#EDBB99,stroke:#DC7633,stroke-width:3px,color:black
 style steps fill:#ABEBC6,stroke:#2ECC71,stroke-width:3px,color:black
 style results fill:#E6B0AA,stroke:#CD6155,stroke-width:3px,color:black
 ```
+
+### 3D Flair Preferences
+- **Bias reduction for skull removal** enables the [-B argument](https://fsl.fmrib.ox.ac.uk/fsl/fslwiki/BET/UserGuide#Variations_on_default_bet2_functionality_.28mutually_exclusive_options.29) for BET.
+- **Threshold value for skull removal** sets the threshold value of [-f argument](https://fsl.fmrib.ox.ac.uk/fsl/fslwiki/BET/FAQ#What_do_the_-f_and_-g_options_in_BET_do.3F) for BET.
 
 ***
 
@@ -302,6 +305,12 @@ style steps fill:#ABEBC6,stroke:#2ECC71,stroke-width:3px,color:black
 style results fill:#E6B0AA,stroke:#CD6155,stroke-width:3px,color:black
 ```
 
+### PET and ASL Preferences
+- **Asymmetry Index map for ASL/PET** enables the asymmetry index calculation for the analyses (requires time consuming non-linear registration with a symmetric atlas).
+- **Threshold for Asymmetry Index map outliers removal** sets the threshold value to detect and discard the outliers.
+
+![Workflow - ASL](https://github.com/LICE-dev/swane/assets/65612564/73b7e0b9-e80e-4726-8663-8f6fabe5566b)
+
 ***
 
 # Diffusion Tensor Imaging preprocessing
@@ -340,6 +349,13 @@ style preferences fill:#D2B4DE,stroke:#8E44AD,stroke-width:3px,color:black
 style steps fill:#ABEBC6,stroke:#2ECC71,stroke-width:3px,color:black
 style results fill:#E6B0AA,stroke:#CD6155,stroke-width:3px,color:black
 ```
+
+### DTI and Tractography Preferences
+- **Use older but faster fsl eddy_correct** enables the use of the deprecated tool eddy_correct instead of the newer [eddy](https://fsl.fmrib.ox.ac.uk/fsl/fslwiki/eddy) tool, which is slower but more accurate and supports parallelization and GPU computation.
+- **DTI tractography** enables time consuming [[Tractography analysis|02-Workflows#tractography]] (the user should enable each tract of interest from the options below).
+- **Parallel processes for each side tractography** splits each tract reconstruction into a number of processes (this option is ignored if CUDA is enabled).
+
+![Workflow - DTI](https://github.com/LICE-dev/swane/assets/65612564/54b0ca69-e21d-4fc3-9fae-9872885785e1)
 
 ***
 
@@ -438,6 +454,11 @@ style preferences fill:#D2B4DE,stroke:#8E44AD,stroke-width:3px,color:black
 style steps fill:#ABEBC6,stroke:#2ECC71,stroke-width:3px,color:black
 style results fill:#E6B0AA,stroke:#CD6155,stroke-width:3px,color:black
 ```
+
+### DTI and Tractography Preferences
+- **Use older but faster fsl eddy_correct** enables the use of the deprecated tool eddy_correct instead of the newer [eddy](https://fsl.fmrib.ox.ac.uk/fsl/fslwiki/eddy) tool, which is slower but more accurate and supports parallelization and GPU computation.
+- **DTI tractography** enables time consuming [[Tractography analysis|02-Workflows#tractography]] (the user should enable each tract of interest from the options below).
+- **Parallel processes for each side tractography** splits each tract reconstruction into a number of processes (this option is ignored if CUDA is enabled).
 
 ***
 
