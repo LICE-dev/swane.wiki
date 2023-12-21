@@ -47,6 +47,16 @@ style steps fill:#ABEBC6,stroke:#2ECC71,stroke-width:3px,color:black
 style results fill:#E6B0AA,stroke:#CD6155,stroke-width:3px,color:black
 ```
 
+### 3D T1w, FreeSurfer and FlaT1 Preferences
+- **Bias reduction for skull removal** enables the [-B argument](https://fsl.fmrib.ox.ac.uk/fsl/fslwiki/BET/UserGuide#Variations_on_default_bet2_functionality_.28mutually_exclusive_options.29) for BET.
+- **Threshold value for skull removal** sets the threshold value of [-f argument](https://fsl.fmrib.ox.ac.uk/fsl/fslwiki/BET/FAQ#What_do_the_-f_and_-g_options_in_BET_do.3F) for BET.
+- **FreeSurfer analysis** enables the [[FreeSurfer analysis|02-Workflows#freesurfer-analysis]].
+- **FreeSurfer hippocampal and amygdala subfields** enables the corresponding segmentation into the FreeSurfer analysis.
+- **FLAT1 analysis** enables the corresponding [[FlaT1 analysis|02-Workflows#flat1-analysis]].
+
+![3D T1w](https://github.com/LICE-dev/swane/assets/65612564/1408bd88-b472-416e-abf0-7f0e86691e37)
+
+
 ***
 
 # 3D Flair analysis
