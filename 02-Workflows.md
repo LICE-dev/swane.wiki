@@ -87,9 +87,11 @@ style steps fill:#ABEBC6,stroke:#2ECC71,stroke-width:3px,color:black
 style results fill:#E6B0AA,stroke:#CD6155,stroke-width:3px,color:black
 ```
 
-### 3D Flair Preferences
+### 3D Flair and Post Contrast 3DT1w Preferences
 - **Bias reduction for skull removal** enables the [-B argument](https://fsl.fmrib.ox.ac.uk/fsl/fslwiki/BET/UserGuide#Variations_on_default_bet2_functionality_.28mutually_exclusive_options.29) for BET.
 - **Threshold value for skull removal** sets the threshold value of [-f argument](https://fsl.fmrib.ox.ac.uk/fsl/fslwiki/BET/FAQ#What_do_the_-f_and_-g_options_in_BET_do.3F) for BET.
+
+![Workflow - 3D Flair](https://github.com/LICE-dev/swane/assets/65612564/d4c98e59-720f-4632-b8c4-b665147d0c81)
 
 ***
 
@@ -455,10 +457,21 @@ style steps fill:#ABEBC6,stroke:#2ECC71,stroke-width:3px,color:black
 style results fill:#E6B0AA,stroke:#CD6155,stroke-width:3px,color:black
 ```
 
-### DTI and Tractography Preferences
-- **Use older but faster fsl eddy_correct** enables the use of the deprecated tool eddy_correct instead of the newer [eddy](https://fsl.fmrib.ox.ac.uk/fsl/fslwiki/eddy) tool, which is slower but more accurate and supports parallelization and GPU computation.
-- **DTI tractography** enables time consuming [[Tractography analysis|02-Workflows#tractography]] (the user should enable each tract of interest from the options below).
-- **Parallel processes for each side tractography** splits each tract reconstruction into a number of processes (this option is ignored if CUDA is enabled).
+### Task fMRI Preferences
+- **Task names** sets a label for the Task A and B (Task B requires rArB block design).
+- **Block design** sets the event design between rArA (rest-taskA-rest-taskA...) and rArBrArB (rest-taskA-rest-taskB...).
+>[!IMPORTANT]
+All events and rests must have a constant duration.
+
+- **Tasks duration (sec)** sets the duration of all task events.
+- **Rest duration (sec)** sets the duration of all rests (can be set to 0 if the design does not include rest between taskA and taskB).
+- **Repetition Time (TR)** is the time of repetition of the BOLD sequence in seconds (can be set to -1 for automatic detection).
+- **Number of volumes** is the BOLD sequence volume number (can be set to -1 for automatic detection).
+- **Slice timing** is the slice order acquisition, if known.
+- **Delete start volumes** specifies the number of volumes to be deleted at the beginning of the BOLD sequence.
+- **Delete end volumes** specifies the number of volumes to be deleted at the end of the BOLD sequence.
+
+![Workflow - Task fMRI](https://github.com/LICE-dev/swane/assets/65612564/2778764b-0b00-4dcd-be32-9bb00b18667d)
 
 ***
 
