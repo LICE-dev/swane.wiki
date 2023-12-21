@@ -73,3 +73,5 @@ The **Results folder** is the storage of the outputs of all the completed **SWAN
 This folder stores also the 3D Slicer scene file, if exported.
 
 Deleting this folder will disable the **Results subtab** for the referred patient.
+
+![SWANe Results Folder](https://github.com/LICE-dev/swane/assets/65612564/bc6f89b4-2dbf-4fdd-8ae5-06dff3dad3de)
