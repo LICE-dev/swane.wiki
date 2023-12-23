@@ -55,7 +55,7 @@ If DICOM files with different Subject IDs refer to the same subject, the workflo
 
 > [!TIP]
 Some data slots have tooltips to help the User to correctly use them.<br>
-Move your mouse cursor on **🛈** symbol, if any, to show the tooltip.
+Move your mouse cursor on **<span>&#128712;</span>** symbol, if any, to show the tooltip.
 
 ![Data Load - Scan DICOM results](https://github.com/LICE-dev/swane/assets/65612564/e4b5c9d6-724f-4691-9dbe-b13ddc948e65)
 
