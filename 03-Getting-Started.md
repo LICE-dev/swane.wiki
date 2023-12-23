@@ -1,6 +1,6 @@
 > [!TIP]
-Some of **SWANe** analyses can be expensive in terms of resources, expecially with high resolution series.<br/>
-We suggest to use a PC with at least a 4-Core CPU and 8 GB RAM.
+Some of **SWANe** analyses can be expensive in terms of resources, especially with high-resolution series.<br/>
+We suggest using a PC with at least a 4-Core CPU and 8 GB RAM.
 
 # Suggested OS Versions
 
@@ -96,7 +96,7 @@ This is not necessary for previous Ubuntu versions.
 
 ## Scipy error with Apple Silicon mac
 
-During **SWANe** installation with pip, the following error may occur on hardwares with Apple Silicon CPU:
+During **SWANe** installation with pip, the following error may occur on hardware with Apple Silicon CPU:
 
 ```
 pip3 install swane
@@ -124,11 +124,11 @@ python3 -m swane
 
 ## Ubuntu Freesurfer and tcsh
 
-After the installation of FreeSurfer, the following error may occour at SWANe launching:
+After the installation of FreeSurfer, the following error may occur at SWANe launching:
 
 $ /usr/local/freesurfer/bin/recon-all: /bin/tcsh: badinterpreter: No such file or directory
 
-To solve it, launch the following install command.
+To solve it, launch the following installation command.
 
 ```
 sudo apt install tcsh
@@ -154,15 +154,15 @@ pip3 install --upgrade swane --break-system-packages
 
 **Anaconda** is a distribution of the Python and R programming languages for scientific computing.
 
-Anaconda uses its own environment and its own python interpreter for the execution of packages and softwares, and it is often set as the default environment in the terminal window of the OS after its installation.
+Anaconda uses its own environment and its own python interpreter for the execution of packages and software, and it is often set as the default environment in the terminal window of the OS after its installation.
 
-Currently there is no **SWANe** version compatible with the Anaconda environment due a known issue with FSL and some of its functions (e.g.: the BET function).
+Currently, there is no **SWANe** version compatible with the Anaconda environment due to a known issue with FSL and some of its functions (e.g.: the BET function).
 
 We're working on it, but in the meantime, to make sure **SWANe** can work properly, you can launch the SWANe installation command outside the Anaconda environment to execute it without using the Anaconda python interpreter.
 
-To point the right python interpreter you can specify its full path in the installation and launch command of **SWANe**.
+To point the right Python interpreter, you can specify its full path in the installation and launch command of **SWANe**.
 
-After the installation you can also create a customized alias to make it easier to start **SWANe**.
+After the installation, you can also create a customized alias to make it easier to start **SWANe**.
 
 ## Missing liblxml2
 

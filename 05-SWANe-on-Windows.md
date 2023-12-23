@@ -1,11 +1,11 @@
-**SWANe** can't run on Windows due the fact some mandatory (such as FSL) and optional but recommended dependencies (such as FreeSurfer) does not have a compatible version with the Microsoft OS.
+**SWANe** can't run on Windows due to the fact some mandatory (such as FSL) and optional but recommended dependencies (such as FreeSurfer) does not have a compatible version with the Microsoft OS.
 
-However, starting from Windows 10 (Build 19041) it is possible to use the Windows Subsystem for Linux (WSL) feature to run a Linux environment without the need for a separate virtual machine or dual booting.
+However, starting from Windows 10 (Build 19041), it is possible to use the Windows Subsystem for Linux (WSL) feature to run a Linux environment without the need for a separate virtual machine or dual booting.
 
-This guide will attempt to describe the basic steps to setup the WSL environment and run **SWANe** properly.
+This guide will attempt to describe the basic steps to set up the WSL environment and run **SWANe** properly.
 
 > [!NOTE]
-Installing a Linux Distro via WSL is quite simple, but its configuration can be a bit tricky due the fact a large number of packages and dependencies usually pre-installed in a standard Linux Distro are missing and need to be installed manually.
+Installing a Linux Distro via WSL is quite simple. However, its configuration can be a bit tricky due the fact a large number of packages and dependencies usually pre-installed in a standard Linux Distro are missing and need to be installed manually.
 
 > [!IMPORTANT]
 Keep in mind that, although WSL is a powerful and well-optimized tool and it is theoretically lighter in terms of resources used compared to a virtual machine, it is still a subsystem, and therefore less performing compared to a standalone Ubuntu.<br/>
@@ -15,7 +15,7 @@ This inevitably leads to a slowdown of SWANe and to an increment of memory and R
 
 # Linux Installation via Windows WSL
 
-To install and use a Linux Environment read the [official guide](https://learn.microsoft.com/en-us/windows/wsl/install).
+To install and use a Linux Environment, read the [official guide](https://learn.microsoft.com/en-us/windows/wsl/install).
 
 > [!TIP]
 WSL exists in two versions.<br/>
@@ -33,7 +33,7 @@ The environment terminal can be found in the Windows Start menu.
 
 <img title="Windows Start Menu - Ubuntu" alt="Alt text" src="https://github.com/LICE-dev/swane/assets/65612564/4df9c668-da45-44db-a6d3-efc38cc96841" height=500>
 
-To ease the Linux Environment setup, we suggest you to update both WSL and system package tool, respectively from the Windows Power Shell and the Linux terminal.
+To ease the Linux Environment setup, we suggest that you update both WSL and system package tool, respectively, from the Windows PowerShell and the Linux terminal.
 
 ```
 wsl --update
@@ -55,7 +55,7 @@ As said in a previous warning, the Linux Distro installed via WSL lacks many lib
 
 **libGL** is one of them, and it's mandatory for the execution of OpenGL-based programs.
 
-To install it on the WSL Environment execute the following command on the terminal:
+To install it on the WSL Environment, execute the following command in the terminal:
 
 ```
 sudo apt -y install python3-pyqt5
@@ -65,9 +65,9 @@ sudo apt -y install python3-pyqt5
 
 **libGL** is a reverse-polish desk calculator, a mandatory dependency for FSL.
 
-Such as libGL, it must probably be installed manually on a WSL Environment.
+Such as libGL, it must probably be installed manually in a WSL Environment.
 
-To install it, execute the following command on the terminal:
+To install it, execute the following command in the terminal:
 
 ```
 sudo apt install dc
@@ -75,15 +75,15 @@ sudo apt install dc
 
 ## WSL 2 Error: Can't open display
 
-This error could occurs in case the WSL version used to install the Linux Environment is pre 2021.
+This error could occur in case the WSL version used to install the Linux Environment is pre-2021.
 
-To solve the issue, just update WSL as described at the end of the **Linux Installation via Windows WSL** paragraph.
+To solve the issue, update WSL as described at the end of the **Linux Installation via Windows WSL** paragraph.
 
 ## 3D Slicer folder permissions
 
-The use of 3D Slicer Extension Manager for the installation of SlicerFreeSurfer could fail due the fact the 3D Slicer folder is missing the reading/writing permissions.
+The use of 3D Slicer Extension Manager for the installation of SlicerFreeSurfer could fail due to the fact the 3D Slicer folder is missing the reading/writing permissions.
 
-To solve this issue, execute the following command on the terminal:
+To solve this issue, execute the following command in the terminal:
 
 ```
 sudo chmod 755 PATH/TO/SLICER_FOLDER

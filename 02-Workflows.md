@@ -11,13 +11,13 @@ The estimation is based on an Intel i5 8th Gen. 6-core CPU with 8 GB RAM.
 
 Due to the complexity of configuring analyses preferences and the potential long computation time, **SWANe** provides two convenient workflow preference presets:
 
-- The **Morpho-Functional** preset is intended as instrument to better characterize the Epileptogenic Zone (EZ) and enables, if possible:
+- The **Morpho-Functional** preset is intended as an instrument to better characterize the Epileptogenic Zone (EZ) and enables, if possible:
   - hippocampal and amygdala segmentation based on FreeSurfer analysis;
   - FlaT1 analysis;
   - Asymmetry index map for PET and ASL.
-- The **Structural** preset aims to build up the multimodal 3D scene of all imaging modalities merged together in patient individual space. The above time consuming analyses are disabled, while probabilistic tractography is enabled.
+- The **Structural** preset aims to build up the multimodal 3D scene of all imaging modalities merged in subject individual space. The above time-consuming analyses are disabled, while probabilistic tractography is enabled.
 
-The two presets are not rigidly independent but each of them might be personalized with additional analyses.
+The two presets are not rigidly independent, but each of them might be personalized with additional analyses.
 
 Below a summary chart for each of **SWANe** analyses.
 
@@ -308,7 +308,7 @@ style results fill:#E6B0AA,stroke:#CD6155,stroke-width:3px,color:black
 ```
 
 ### PET and ASL Preferences
-- **Asymmetry Index map for ASL/PET** enables the asymmetry index calculation for the analyses (requires time consuming non-linear registration with a symmetric atlas).
+- **Asymmetry Index map for ASL/PET** enables the asymmetry index calculation for the analyses (requires time-consuming non-linear registration with a symmetric atlas).
 - **Threshold for Asymmetry Index map outliers removal** sets the threshold value to detect and discard the outliers.
 
 ![Workflow - ASL](https://github.com/LICE-dev/swane/assets/65612564/73b7e0b9-e80e-4726-8663-8f6fabe5566b)
@@ -319,7 +319,7 @@ style results fill:#E6B0AA,stroke:#CD6155,stroke-width:3px,color:black
 
 DTI preprocessing workflow and fractional anisotropy calculation.
 
-**Estimated analysis time: approx. 5 hour.**
+**Estimated analysis time: approx. 5 hours.**
 
 ```mermaid
 flowchart TD
@@ -354,7 +354,7 @@ style results fill:#E6B0AA,stroke:#CD6155,stroke-width:3px,color:black
 
 ### DTI and Tractography Preferences
 - **Use older but faster fsl eddy_correct** enables the use of the deprecated tool eddy_correct instead of the newer [eddy](https://fsl.fmrib.ox.ac.uk/fsl/fslwiki/eddy) tool, which is slower but more accurate and supports parallelization and GPU computation.
-- **DTI tractography** enables time consuming [[Tractography analysis|02-Workflows#tractography]] (the user should enable each tract of interest from the options below).
+- **DTI tractography** enables time-consuming [[Tractography analysis|02-Workflows#tractography]] (the user should enable each tract of interest from the options below).
 - **Parallel processes for each side tractography** splits each tract reconstruction into a number of processes (this option is ignored if CUDA is enabled).
 
 ![Workflow - DTI](https://github.com/LICE-dev/swane/assets/65612564/54b0ca69-e21d-4fc3-9fae-9872885785e1)
@@ -404,7 +404,7 @@ style results fill:#E6B0AA,stroke:#CD6155,stroke-width:3px,color:black
 
 fMRI first level analysis for a single or double task with constant task-rest paradigm.
 
-Up to three different fMRI run can be loaded and analyzed with different parameters.
+Up to three different fMRI runs can be loaded and analyzed with different parameters.
 
 **Estimated analysis time: approx. 30 minutes.**
 
@@ -465,7 +465,7 @@ All events and rests must have a constant duration.
 
 - **Tasks duration (sec)** sets the duration of all task events.
 - **Rest duration (sec)** sets the duration of all rests (can be set to 0 if the design does not include rest between taskA and taskB).
-- **Repetition Time (TR)** is the time of repetition of the BOLD sequence in seconds (can be set to -1 for automatic detection).
+- **Repetition Time (TR)** is the "Time of Repetition" of the BOLD sequence in seconds (can be set to -1 for automatic detection).
 - **Number of volumes** is the BOLD sequence volume number (can be set to -1 for automatic detection).
 - **Slice timing** is the slice order acquisition, if known.
 - **Delete start volumes** specifies the number of volumes to be deleted at the beginning of the BOLD sequence.
@@ -508,6 +508,6 @@ style results fill:#E6B0AA,stroke:#CD6155,stroke-width:3px,color:black
 
 ### Venous Preferences
 - **Threshold value for skull removal** sets the threshold value of [-f argument](https://fsl.fmrib.ox.ac.uk/fsl/fslwiki/BET/FAQ#What_do_the_-f_and_-g_options_in_BET_do.3F) for BET.
-- **Venous volume detection mode** specifies how **SWANe** tries to identify the venous volume (i.e.: magnitudo images) of the phase contrast sequence.
+- **Venous volume detection mode** specifies how **SWANe** tries to identify the venous volume (i.e.: magnitude images) of the phase contrast sequence.
 
 ![Workflow - Venous](https://github.com/LICE-dev/swane/assets/65612564/a19be144-b85a-4fd0-ac2d-e96845fe539d)

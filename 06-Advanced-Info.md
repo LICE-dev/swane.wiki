@@ -10,23 +10,23 @@ Moreover, you can manually change each preference (**at your own risk**).
 
 ***
 
-# The patient folder tree
+# The subject folder tree
 
-At the creation of a new patient, **SWANe** sets up its folder tree inside the software main working directory.
+At the creation of a new subject, **SWANe** sets up its folder tree inside the software main working directory.
 
-The patient folder tree contains the results of the analyses launched on the patient DICOM files and a wide variety of information that can be useful for whom wants to better understand the SWANe functionalities.
+The subject folder tree contains the results of the analyses launched on the subject DICOM files and a wide variety of information that can be useful for whom wants to better understand the SWANe functionalities.
 
-Each patient folder contains a hidden .config text file. This file stores all the analyses options set via the Workflow Preferences window.
+Each subject folder contains a hidden .config text file. This file stores all the analyses options set via the Workflow Preferences window.
 
-Deleting this file will reset all the patient options to default.
+Deleting this file will reset all the subject options to default.
 
-![SWANe Patient Folder](https://github.com/LICE-dev/swane/assets/65612564/0314a218-3d27-4eb5-aa09-aa44a4ce4bb4)
+![SWANe Subject Folder](https://github.com/LICE-dev/swane/assets/65612564/0314a218-3d27-4eb5-aa09-aa44a4ce4bb4)
 
 ***
 
 # The DICOM folder
 
-The **DICOM folder** is the storage of the DICOM files added to the patient in the **Data Load subtab**.
+The **DICOM folder** is the storage of the DICOM files added to the subject in the **Data Load subtab**.
 
 This folder contains a subfolder for each type of analysis that can be done with **SWANe**.
 
@@ -36,7 +36,7 @@ This folder contains a subfolder for each type of analysis that can be done with
 
 # The Graph folder
 
-The **Graph folder** contains the images of the analysis algorithms launched on the patient.
+The **Graph folder** contains the images of the analysis algorithms launched on the subject.
 
 ![SWANe Graph Folder](https://github.com/LICE-dev/swane/assets/65612564/6c383e4b-1bb0-4d21-bcf2-c4f284149f61)
 
@@ -44,7 +44,7 @@ The **Graph folder** contains the images of the analysis algorithms launched on 
 
 # The Log folder
 
-The **Log folder** contains the log of the analysis done on the patient and their crash reports.
+The **Log folder** contains the log of the analysis done on the subject and their crash reports.
 
 > [!TIP]
 It is good practice to attach the log file and the crash reports to any bug reports to allow **SWANe** developers to understand the issue you are encountering.
@@ -60,7 +60,7 @@ The **Nipype folder** is the storage of the commands and the algorithm operation
 ![SWANe Nipype Folder](https://github.com/LICE-dev/swane/assets/65612564/e685ff21-ff80-4ada-94be-10a357b973df)
 
 > [!TIP]
-For those who want to have details of the operations of SWANe and the external libraries used (FSL, FreeSurfer, etc.), it is possible to read the full command launched by SWANe reading the file command.txt
+For those interested in more details about the operations of SWANe and the external libraries used (FSL, FreeSurfer, etc.), it is possible to read the full command launched by SWANe reading the file command.txt
 
 ![SWANe Command File](https://github.com/LICE-dev/swane/assets/65612564/e86ebdeb-55b6-4bfb-bd30-0d32a8155aeb)
 
@@ -68,10 +68,10 @@ For those who want to have details of the operations of SWANe and the external l
 
 # The Results folder
 
-The **Results folder** is the storage of the outputs of all the completed **SWANe** analyses for the patient.
+The **Results folder** contains the outputs of all the completed **SWANe** analyses for the subject.
 
-This folder stores also the 3D Slicer scene file, if exported.
+This folder also stores the 3D Slicer scene file, if exported.
 
-Deleting this folder will disable the **Results subtab** for the referred patient.
+Deleting this folder will disable the **Results subtab** for the referred subject.
 
 ![SWANe Results Folder](https://github.com/LICE-dev/swane/assets/65612564/bc6f89b4-2dbf-4fdd-8ae5-06dff3dad3de)

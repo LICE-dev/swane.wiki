@@ -1,4 +1,4 @@
-**SWANe** includes an easy-to-use interface for managing patient records, importing DICOM images, generating and executing workflow, and exporting results.
+**SWANe** includes an easy-to-use interface for managing subject records, importing DICOM images, generating and executing workflow, and exporting results.
 
 ***
 
@@ -8,50 +8,50 @@ The **HOME** tab of **SWANe** user interface shows the results of dependency pre
 
 ![Home - Dependency Check](https://github.com/LICE-dev/swane/assets/65612564/6951aeff-3692-49c8-9ba4-5347c5cc1527)
 
-If a dependency is missing or obsolete, an error message and a link to the dependency installation guide is displayed.
+If a dependency is missing or obsolete, an error message and a link to the dependency installation guide are displayed.
 
 ![Home - Dependency Error](https://github.com/LICE-dev/swane/assets/65612564/fad06444-4b11-4477-8d05-048d7485c706)
 
-If a license or an optional dependency is missing, a warning message and a link to the referred instructions is displayed.
+If a license or an optional dependency is missing, a warning message and a link to the referred instructions are displayed.
 
 ![Home - Dependency Warning](https://github.com/LICE-dev/swane/assets/65612564/12f82f5b-b319-41b2-b88f-bf3761bcdb37)
 
 For a complete installation guide, see the **[[Getting Started|03-Getting-Started]]** section of this wiki.
 
 > [!NOTE]
-When **SWANe** starts for the first time, the user needs to to choose a main working directory to store the patient subfolders.<br>
+When **SWANe** starts for the first time, the user needs to choose a main working directory to store the subject subfolders.<br>
 The user can change the main working directory in the application preferences.
 
-![Choose Patient Folder Message](https://github.com/LICE-dev/swane/assets/65612564/a27da47d-6eb6-435e-8033-3b03af33c914)<br />
+![Choose Subject Folder Message](https://github.com/LICE-dev/swane/assets/65612564/a27da47d-6eb6-435e-8033-3b03af33c914)<br />
 
 ***
 
-# Patient Tab
+# Subject Tab
 
-The user can create or load a patient using the **File** option on the application menu bar.
+The user can create or load a subject using the **File** option on the application menu bar.
 
 > [!NOTE]
-The **Create new patient** option will create a new patient subfolder inside the **SWANe** main working directory. This subfolder will contain all the results, logs and info related to this patient and the workflows launched on its series (see the [**Advanced Info**](https://github.com/LICE-dev/swane/wiki/06-Advanced-Info) section for further details).<br>
-After the creation of a patient subfolder, the user can access and modify it using the **Load existing patient** option and selecting the desired patient subfolder from inside the **SWANe** main working directory.
+The **Create new subject** option will create a new subject subfolder inside the **SWANe** main working directory. This subfolder will contain all the results, logs and info related to this subject and the workflows launched on its series (see the [**Advanced Info**](https://github.com/LICE-dev/swane/wiki/06-Advanced-Info) section for further details).<br>
+After the creation of a subject subfolder, the user can access and modify it using the **Load existing subject** option and selecting the desired subject subfolder from inside the **SWANe** main working directory.
 
-A patient tab consists in three subtabs: **Data Load** , **Workflow Execution** , and **Result export**.
+A subject tab consists of three subtabs: **Data Load** , **Workflow Execution** , and **Result export**.
 
-![Patient Tab](https://github.com/LICE-dev/swane/assets/65612564/6f67f6dc-67fb-4c3f-bc54-729743f6cabe)
+![Subject Tab](https://github.com/LICE-dev/swane/assets/65612564/6f67f6dc-67fb-4c3f-bc54-729743f6cabe)
 
 ***
 
 # Data Load subtab
 
-In the **Data Load** subtab the user can select a local folder or an archive (hard-disk, CD, DVD, pen drive, etc.) to scan for looking for DICOM files.
+In the **Data Load** subtab, the user can select a local folder or an archive (hard-disk, CD, DVD, pen drive, etc.) to scan for looking for DICOM files.
 
 ![Data Load - Scanning DICOM folder](https://github.com/LICE-dev/swane/assets/65612564/5e2732ba-5b3f-45f3-a41d-7fbdf9bc8111)
 
 The found series are listed in the right section of the subtab.
 
 > [!IMPORTANT]
-The DICOM files must have the same Patient ID, otherwise **SWANe** will return an error.<br>
-The Patient ID check has been implemented to avoid the erroneous loading of DICOM files referred to different patients in the same patient folder.<br>
-If DICOM files with different Patient IDs refer to the same patient, the workflows can still be executed by placing the files in different folders based on their Patient IDs.
+The DICOM files must have the same Subject ID, otherwise **SWANe** will return an error.<br>
+The Subject ID check has been implemented to avoid the erroneous loading of DICOM files referred to different subjects in the same subject folder.<br>
+If DICOM files with different Subject IDs refer to the same subject, the workflows can still be executed by placing the files in different folders based on their Subject IDs.
 
 > [!TIP]
 Some data slots have tooltips to help the User to correctly use them.<br>
@@ -59,9 +59,9 @@ Move your mouse cursor on **<span style="font-size:36px">&#x1F6C8;</span>** symb
 
 ![Data Load - Scan DICOM results](https://github.com/LICE-dev/swane/assets/65612564/e4b5c9d6-724f-4691-9dbe-b13ddc948e65)
 
-The user can select and copy a series to the patient's chart using one of the **Import** buttons in the left section.
+The user can select and copy a series to the subject's chart using one of the **Import** buttons in the left section.
 
-It is also possible to delete a series from the patient's chart using the **Clear** button.
+It is also possible to delete a series from the subject's chart using the **Clear** button.
 
 > [!IMPORTANT]
 The **3D T1w** series is mandatory for the start of the workflow.
@@ -74,20 +74,20 @@ The **3D T1w** series is mandatory for the start of the workflow.
 
 The **Workflow Execution** subtab will be accessible after the load of at least the 3D T1w Series in the **Data Load** subtab.
 
-In the **Workflow execution** subtab the user can manage the preferences and execution of workflow types.
+In the **Workflow execution** subtab, the user can manage the preferences and execution of workflow types.
 
 It is possible to choose between two sets of preset analyses preferences, labelled as **structural** and **morpho-functional**.
 
 > [!NOTE]
-At its creation, a patient inherits its **Workflow Preferences** from the application **Default Workflow Preferences** the user can set up via the homonymous option under the **Tools** option on the application menu bar.
+At its creation, a subject inherits its **Workflow Preferences** from the application **Default Workflow Preferences** the user can set up via the homonym option under the **Tools** option on the application menu bar.
 
-The user can set up the patient specific workflow preferences by clicking the **Workflow preferences** button.
+The user can set up the subject-specific workflow preferences by clicking the **Workflow preferences** button.
 
 > [!IMPORTANT]
-The **Patient Workflow Preference Window** will show only the tabs relative to a loaded series.<br>
+The **Subject Workflow Preference Window** will show only the tabs relative to a loaded series.<br>
 The tabs relative to missing series will be automatically hide.
 
-![Workflow - Patient Workflow Preferences](https://github.com/LICE-dev/swane/assets/65612564/79efa228-56f5-4a7f-a154-479c3622d344)
+![Workflow - Subject Workflow Preferences](https://github.com/LICE-dev/swane/assets/65612564/79efa228-56f5-4a7f-a154-479c3622d344)
 
 > [!IMPORTANT]
 If an external dependency (e.g.: FreeSurfer for recon-all) or series (e.g.: DTI for tractography) is missing, relative analysis preferences will be disabled.
@@ -96,11 +96,11 @@ After setting preferences and clicking the **Generate SWANe workflow** button, *
 
 ![Workflow - Generate Workflow](https://github.com/LICE-dev/swane/assets/65612564/484aacd2-5f2f-4c1b-95fc-9428db5621b2)
 
-The user can select one of the analyses on the left section to expand it, show its steps list and display the workflow chart in the right section of the tab.
+The user can select one of the analyses on the left section to expand it, show its step list and display the workflow chart in the right section of the tab.
 
 ![Workflow - Workflow Chart](https://github.com/LICE-dev/swane/assets/65612564/667ff5bd-9681-45cc-8be0-851cad96f88f)
 
-The user can start the workflow clicking on the **Execute SWANe Workflow** button.
+The user can start the workflow by clicking on the **Execute SWANe Workflow** button.
 
 **SWANe** will display a status icon next to the steps of each analysis.
 
@@ -113,14 +113,14 @@ In case of error during the execution of one of the scheduled steps, **SWANe** w
 
 # Results Export subtab
 
-The **Results export** subtab will be accessible after the first successfull workflow execution of the patient.
+The **Results export** subtab will be accessible after the first successful workflow execution of the subject.
 
-In the **Results export** subtab the user can view the results of the tests performed on the patient during the current or previous sessions.
+In the **Results export** subtab, the user can view the results of the tests performed on the subject during the current or previous sessions.
 
 ![Results - Results Subtab](https://github.com/LICE-dev/swane/assets/65612564/9f7ed70d-3001-49ca-a019-40155bbf18d7)
 
 > [!WARNING]
-If the **results** folder is missing inside the patient folder, this subtab will be disabled untill a new workflow execution will be completed successfully for the patient.
+If the **results** folder is missing inside the subject folder, this subtab will be disabled until a new workflow execution is completed successfully for the subject.
 
 If the optional external dependency **3D Slicer** is installed in the system, the user can export the analyses results to a 3D Slicer scene using the **Export results into Slicer scene** button.
 
@@ -142,11 +142,11 @@ The base settings of the application.
 
 ### Performance
 The options that affect the performance of the analyses.
-- **Patient tab limit** is the maximum number of patients the user can open at the same time.
-- **CPU core limit per patient** is the maximum analysis steps each patient workflow can execute at the same time.
-- **CPU management for multi-core steps** is the performance policy for the parallel capable tools (e.g.: FSL bedpostx).
-- **Enable CUDA for GPUable commands** enables the use of the GPU computing if a NVIDIA GPU is available on the machine.
-- **GPU process limit per patient**  is the maximum analysis steps each patient workflow can execute at the same time using the GPU (it should not exceed the number of phisical GPU on the machine).
+- **Subject tab limit** is the maximum number of subjects the user can open at the same time.
+- **CPU core limit per subject** is the maximum analysis steps each subject workflow can execute at the same time.
+- **CPU management for multicore steps** is the performance policy for the parallel capable tools (e.g.: FSL bedpostx).
+- **Enable CUDA for GPUable commands** enables the use of the GPU computing if an NVIDIA GPU is available on the machine.
+- **GPU process limit per subject** is the maximum analysis steps each subject workflow can execute at the same time using the GPU (it should not exceed the number of physical GPU on the machine).
 
 ![Performance Settings](https://github.com/LICE-dev/swane/assets/65612564/946c6f1f-bad3-46e6-9697-82b0a457d1eb)
 
@@ -161,7 +161,7 @@ Activates the workflow optional series (currently only for 2D Flair).
 
 The user can customize the default workflow preferences using the **Tools --> Default Workflow Preferences** window on the application menu bar.
 
-The default workflow preferences contains a subsection for each of the analyses that can be managed with SWANe.
+The default workflow preferences window contains a subsection for each of the analyses that can be managed with SWANe.
 
-At the creation of a patient, the default workflow preferences will be inherited by the specific patient workflow preferences.<br />
-The user can customize the patient workflow prefences as explained in the **[[Workflow subtab|01-The-User-Interface#workflow-subtab]]** section.
+At the creation of a subject, the default workflow preferences will be inherited by the specific subject workflow preferences.<br />
+The user can customize the subject workflow preferences as explained in the **[[Workflow subtab|01-The-User-Interface#workflow-subtab]]** section.

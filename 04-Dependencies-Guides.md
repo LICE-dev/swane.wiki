@@ -2,8 +2,8 @@ Below some brief guides to help the User to install all the mandatory and option
 
 > [!IMPORTANT]
 Each one of these dependencies are free and some of them are open-source.<br/>
-That means that there is rarely an assistance service to resolve the issues that can occur using the softwares.<br/>
-By the way it's always possible to find help and clarifications on the websites, official documentations and forums of the dependencies developing communities.
+That means that there is rarely an assistance service to resolve the issues that can occur using the software.<br/>
+By the way it's always possible to find help and clarifications on the websites, official documentation and forums of the dependencies developing communities.
 
 ***
 
@@ -13,7 +13,7 @@ By the way it's always possible to find help and clarifications on the websites,
 
 It is the main dependency of SWANe, required from both SWANe software and most of its direct dependencies that simply can't be executed without it.
 
-Before trying to install Python3, check your Python Version on a terminal window, launching the following command:
+Before trying to install Python3, check your Python Version in a terminal window, launching the following command:
 
 ```
 python3 --version
@@ -44,10 +44,10 @@ Download the installer from this [link](https://www.python.org/downloads/macos/)
 
 [PIP](https://pip.pypa.io/en/stable/) is the most common package installer for Python.
 
-A lot of Python libraries and softwares, such as **SWANe**, are published on PIP.
+A lot of Python libraries and software, such as **SWANe**, are published on PIP.
 
 > [!NOTE]
-Usually, pip is automatically installed with python, thus you won't need to install it manually.
+Usually, pip is automatically installed with Python, thus you won't need to install it manually.
 
 After the installation of Python3, PIP can be installed following the [official guide](https://pip.pypa.io/en/stable/installation/) by launching the following command on terminal window:
 
@@ -63,7 +63,7 @@ python3 -m ensurepip --upgrade
 
 [Dcm2niix](https://github.com/rordenlab/dcm2niix) is designed to convert neuroimaging data from the DICOM format to the Nifti format.
 
-Many scientific tools expect medical images to be stored in the Nifti format, much simplier than the DICOM format. That's why dcm2niix is one of the mandatory dependencies of SWANe.
+Many scientific tools expect medical images to be stored in the Nifti format, much simpler than the DICOM format. That's why dcm2niix is one of the mandatory dependencies of SWANe.
 
 ### Ubuntu
 [**Official Guide**](/Users/annaelisabettavaudano/Downloads/Ubuntu)
@@ -85,7 +85,7 @@ sudo port install dcm2niix
 
 > [!NOTE]
 The command above is using MacPorts (port command).<br />
-You can use another macOS package manager, but for this dependency we suggest you to use MacPorts.
+You can use another macOS package manager, but for this dependency we suggest that you use MacPorts.
 
 > [!TIP]
 If you have difficulty installing dcm2niix via MacPorts, you can download and execute the latest Mac Package Installer (.pkg file) from the official [GitHub Releases](https://github.com/rordenlab/dcm2niix/releases) webpage.
@@ -99,7 +99,7 @@ If you have difficulty installing dcm2niix via MacPorts, you can download and ex
 It's one of the mandatory dependencies of SWANe.
 
 > [!WARNING]
-FSL is a heavy software, the installation could take time.<br/>
+FSL is heavy software, the installation could take time.<br/>
 Some of the oldest 6.0.5.X versions encounter issues with the Robust parameter of BET. To avoid them, please install the recommended FSL version (6.0.6).
 
 ### Ubuntu
@@ -152,7 +152,7 @@ Remember to save the path configuration of FreeSurfer in your user terminal .pro
 By default, the Ubuntu hidden profile file is **$HOME/.profile**. If you are using another shell, just apply these configurations in the relative profile configuration file.<br/>
 Check this [guide](https://surfer.nmr.mgh.harvard.edu/fswiki/LinuxInstall) for further details.
 
-Open it with a text editor (by default, macOS uses **GNOME Text Editor**) and follow the example below, replacing the path with your current FreeSurfer installation path. By default it should be something like **/home/freesurfer**:
+Open it with a text editor (by default, macOS uses **GNOME Text Editor**) and follow the example below, replacing the path with your current FreeSurfer installation path. By default, it should be something like **/home/freesurfer**:
 
 ```
 export FREESURFER\_HOME=$HOME/freesurfer
@@ -167,7 +167,7 @@ Logout and login to start using FreeSurfer.
 ### macOS
 [**Official Guide**](https://surfer.nmr.mgh.harvard.edu/fswiki/FS7_mac#UsingtheMacPackageInstaller)
 
-We recommend you to install FreeSurfer using the Mac Package Installer found [here](https://surfer.nmr.mgh.harvard.edu/fswiki/rel7downloads). Just download and execute it.
+We recommend you to install FreeSurfer using the Mac Package Installer found [here](https://surfer.nmr.mgh.harvard.edu/fswiki/rel7downloads). Download and execute it.
 
 Remember to save the path configuration of FreeSurfer in your user terminal profile.
 
@@ -217,7 +217,7 @@ We recommend you to use the automatic error fixing option.
 
 [3D Slicer](https://www.slicer.org/) is a software for visualization, processing, segmentation, registration and analysis of medical, biomedical and other 3D images and meshes and for planning and navigating image-guided processes.
 
-If Slicer is available, SWANe will export workflow outputs in a complete and ready-to-use multimodal scene and will generate 3D models to better visualization of analysis results.
+If Slicer is available, SWANe will export workflow outputs in a complete and ready-to-use multimodal scene and will generate 3D models for better visualization of analysis results.
 
 Download the right version from this [link](https://download.slicer.org/), then follow the configuration instructions below.
 
