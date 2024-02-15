@@ -221,8 +221,6 @@ flowchart TD
 analysis("<h3><b>Required Analysis</b></h3>
 3D T1w
 3D Flair")
-preferences("<h3><b>FlaT1 Preferences</b></h3>
-<b>Coronal</b> OR <b>Sagittal</b> OR <b>Trasverse</b>")
 steps("<h3><b>Main Steps</b></h3>
 Nonlinear registration to MNI atlas
 Segmentation of white matter, grey matter, CFS
@@ -239,11 +237,9 @@ results("<h3><b>Results</b></h3>
 <b>r-binary_flair.nii.gz</b>: binary flair in reference space")
 
 analysis-->steps
-preferences-->steps
 steps-->results
 
 style analysis fill:#EDBB99,stroke:#DC7633,stroke-width:3px,color:black
-style preferences fill:#D2B4DE,stroke:#8E44AD,stroke-width:3px,color:black
 style steps fill:#ABEBC6,stroke:#2ECC71,stroke-width:3px,color:black
 style results fill:#E6B0AA,stroke:#CD6155,stroke-width:3px,color:black
 ```
