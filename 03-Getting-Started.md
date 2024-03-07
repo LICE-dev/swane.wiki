@@ -150,15 +150,15 @@ pip3 install --upgrade swane --break-system-packages
 
 # Troubleshots
 
-## SWANe and Anaconda
+## SWANe and Conda
 
-**Anaconda** is a distribution of the Python and R programming languages for scientific computing.
+**Conda** is a a package and environment management system, widely used for Python and R.
 
-Anaconda uses its own environment and its own python interpreter for the execution of packages and software, and it is often set as the default environment in the terminal window of the OS after its installation.
+Conda uses its own environment and its own python interpreter for the execution of packages and software, and it is often set as the default environment in the terminal window of the OS after its installation.
 
-Currently, there is no **SWANe** version compatible with the Anaconda environment due to a known issue with FSL and some of its functions (e.g.: the BET function).
+Currently, there is no **SWANe** version compatible with the Conda environment due to a known issue with FSL and some of its functions (e.g.: the BET function).
 
-We're working on it, but in the meantime, to make sure **SWANe** can work properly, you can launch the SWANe installation command outside the Anaconda environment to execute it without using the Anaconda python interpreter.
+We're working on it, but in the meantime, to make sure **SWANe** can work properly, you can launch the SWANe installation command outside the Conda environment to execute it without using the Conda python interpreter.
 
 To point the right Python interpreter, you can specify its full path in the installation and launch command of **SWANe**.
 
