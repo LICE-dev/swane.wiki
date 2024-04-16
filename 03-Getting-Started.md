@@ -81,6 +81,23 @@ Below the recommend software/package installation order to make sure SWANe works
 
 # SWANe Installation
 
+There are two main ways to install SWANe on your machine.
+The first one is to use PIP, a package installer for Python on which SWANe has been published.
+The second one is to launch the following bash script LINK written by the SWANe developers.
+
+## Bash Script Installation
+The bash script is suggested for the users with fewer computer skills.
+The script checks the .profile configuration to avoid the use of a wrong version on python3 for the installation of the software and creates a virtual environment dedicated to SWANe, in which it will be installed along with all its direct dependencies.
+
+> [!WARNING]
+The user will still have to manually install all the third part softwares needed for the correct functioning of SWANe (for example: FSL).
+
+## PIP Installation
+The installation via PIP will install SWANe on the environment and with the python version chosen by the user.
+
+> [!WARNING]
+Please pay attention to well known [installationissues](https://github.com/LICE-dev/swane/wiki/03-Getting-Started#swane-and-conda) listed below on this guide.
+
 ### Ubuntu/macOS
 
 On a terminal launch the following command:
