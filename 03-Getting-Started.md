@@ -81,12 +81,12 @@ Below the recommend software/package installation order to make sure SWANe works
 
 # SWANe Installation
 
-There are two main ways to install SWANe on your machine.
-The first one is to use PIP, a package installer for Python on which SWANe has been published.
-The second one is to launch the following bash script LINK written by the SWANe developers.
+There are two main ways to install SWANe on your machine:
+- The first one is to use PIP, a package installer for Python on which SWANe has been published.
+- The second one is to launch the following bash script LINK written by the SWANe developers.
 
 ## Bash Script Installation
-The bash script is suggested for the users with fewer computer skills.
+The bash script is suggested for the users with fewer computer skills.<br/>
 The script checks the .profile configuration to avoid the use of a wrong version on python3 for the installation of the software and creates a virtual environment dedicated to SWANe, in which it will be installed along with all its direct dependencies.
 
 > [!WARNING]
