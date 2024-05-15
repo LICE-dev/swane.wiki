@@ -274,8 +274,6 @@ sudo apt install graphviz
 ### macOS
 [**Official Guide**](https://graphviz.org/download/#mac)
 
-We recommend you to install Graphviz using [Port](https://www.macports.org/).
-
 Open a terminal window and launch the following command, based on the package manager you are using:
 
 **Homebrew**
@@ -289,4 +287,4 @@ sudo port install graphviz
 ```
 
 > [!TIP]
-Homebrew may encounter some compatibility issues. We recommend you to use Port for Graphviz installation.
+Homebrew may encounter some compatibility issues. We recommend you to use [Port](https://www.macports.org/) for Graphviz installation.
