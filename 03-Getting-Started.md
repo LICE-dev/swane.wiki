@@ -148,6 +148,55 @@ pip3 install --upgrade swane --break-system-packages
 
 ***
 
+# SWANe Virtual Environment
+During the installation of SWANe you may encour in dependency conflicts, expecially if on your OS there are different python environments (for example if you've installed Anaconda).
+To avoid module conflict problems, we suggest you to consider the creation of a Python virtual environment for the execution of SWANe.
+
+A [Python virtual environment](https://docs.python.org/3/library/venv.html) is a self-contained directory that allows you to maintain separate and isolated settings and dependencies for different Python projects. This ensures that each project can have its own versions of libraries and modules, without interfering with those required by other projects.
+By using a virtual environment, you can manage project-specific package installations independently of the global Python environment installed on your system.
+
+The creation and the configuration of a virtual environment is quite simple. Just follow these steps:
+- Open your terminal and deactivate all the previous already active virtual environments with the following command (or equivalent, based on your OS and python3 version):
+
+```
+deactivate
+```
+
+- Launch the virtual environment creation command. You can customize the virtual environment name as you wish:
+
+```
+python3 -m venv swane_env
+```
+
+- Activate the SWANe virtual environment. You will see a prefix at the beginning of your terminal command line containing the name of the activated virtual environment (in our example: swane_env):
+
+```
+source $HOME/swane_env/bin/activate
+```
+
+- Install SWANe inside the activated environment:
+
+```
+python3 -m pip install swane
+```
+
+- At the end of the utilization of SWANe you can deactivate its virtual environment:
+
+```
+deactivate
+```
+
+- OPTIONAL: you can create a quick bash script to activate the SWANe virtual environment and launch SWANe to speed up the process:
+
+```
+echo "#!/bin/bash" > run_swane.sh
+echo "source $HOME/$venv_name/bin/activate" >> run_swane.sh
+echo "${python_version} -m swane" >> run_swane.sh
+chmod +x run_swane.sh
+```
+
+***
+
 # Troubleshots
 
 ## SWANe and Conda
