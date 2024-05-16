@@ -190,8 +190,8 @@ deactivate
 
 ```
 echo "#!/bin/bash" > run_swane.sh
-echo "source $HOME/$venv_name/bin/activate" >> run_swane.sh
-echo "${python_version} -m swane" >> run_swane.sh
+echo "source $HOME/swane_env/bin/activate" >> run_swane.sh
+echo "python3 -m swane" >> run_swane.sh
 chmod +x run_swane.sh
 ```
 
