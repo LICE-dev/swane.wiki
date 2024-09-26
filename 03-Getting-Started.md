@@ -236,3 +236,17 @@ sudo port install py27-lxml
 ```
 
 If you haven't already done it, your OS will ask you to install **Xcode**.
+
+## Missing liblxml2
+
+**libxcb-cursor0** is a porting for Xlib functions. a C library and a direct and mandatory dependency for a wide range of other libraries.
+
+Some of the Ubuntu versions may need the manual installation of this package.
+
+### Ubuntu
+
+On a terminal window launch the following command:
+
+```
+sudo apt install libxcb-cursor0
+```
