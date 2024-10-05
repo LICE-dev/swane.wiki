@@ -237,7 +237,7 @@ sudo port install py27-lxml
 
 If you haven't already done it, your OS will ask you to install **Xcode**.
 
-## Missing liblxml2
+## Missing libxcb-cursor0
 
 **libxcb-cursor0** is a porting for Xlib functions. a C library and a direct and mandatory dependency for a wide range of other libraries.
 
@@ -249,4 +249,17 @@ On a terminal window launch the following command:
 
 ```
 sudo apt install libxcb-cursor0
+```
+## Missing locale
+
+Some of the new Ubuntu installation may miss the locale setup.
+The missing locale brings to an error with FSL.
+To fix the issue generate and set the locale for your OS.
+
+### Ubuntu
+
+On a terminal window launch the following command:
+
+```
+sudo locale-gen en_US.UTF-8
 ```
