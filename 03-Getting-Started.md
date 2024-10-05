@@ -254,7 +254,11 @@ sudo apt install libxcb-cursor0
 
 Some of the new Ubuntu installation may miss the locale setup.
 
-The missing locale brings to an error with FSL.
+The missing locale brings to an error with FSL, as follows:
+
+```
+LC_ALL: cannot change locale (en_US.UTF-8)
+```
 
 To fix the issue generate and set the locale for your OS.
 
