@@ -72,11 +72,10 @@ analysis("<h3><b>Required Analysis</b></h3>
 3D T1w")
 steps("<h3><b>Main Steps</b></h3>
 DICOM ⮕ Nifti Conversion
-Scalp Removal
-Neck removal
+Neck and scalp Removal
 Linear registration to reference space")
 results("<h3><b>Results</b></h3>
-<b>r-flair.nii.gz</b>: s3D Flair Nifti file"
+<b>r-flair.nii.gz</b>: 3D Flair Nifti file
 <b>r-flair_brain.nii.gz</b>: skull stripped 3D Flair Nifti file")
 
 data-->steps
@@ -113,7 +112,7 @@ preferences("<h3><b>2D Flair Preferences</b></h3>
 <b>Coronal</b> OR <b>Sagittal</b> OR <b>Trasverse</b>")
 steps("<h3><b>Main Steps</b></h3>
 DICOM ⮕ Nifti Conversion
-Scalp Removal
+Neck and scalp Removal
 Linear registration to reference space")
 results("<h3><b>Results</b></h3>
 <b>r-flair2d_cor/sag/tra_brain.nii.gz</b>: skull stripped 2d Flair Nifti file")
@@ -148,9 +147,10 @@ analysis("<h3><b>Required Analysis</b></h3>
 3D T1w")
 steps("<h3><b>Main Steps</b></h3>
 DICOM ⮕ Nifti Conversion
-Scalp Removal
+Neck and scalp Removal
 Linear registration to reference space")
 results("<h3><b>Results</b></h3>
+<b>r-mdc.nii.gz</b>:  Post-Contrast 3D T1w Nifti file
 <b>r-mdc_brain.nii.gz</b>:  skull stripped Post-Contrast 3D T1w Nifti file
 ")
 
