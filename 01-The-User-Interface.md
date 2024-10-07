@@ -138,7 +138,8 @@ The application settings consist in three subsections:
 ### **Global settings**
 The base settings of the application.
 
-![Application Settings - Global Settings](https://github.com/LICE-dev/swane/assets/65612564/f70ec622-0f7c-4db5-951b-d243d07110cb)
+//TODO - UPDATE IMAGE
+![Application Settings - Global settings](https://github.com/LICE-dev/swane/assets/65612564/f70ec622-0f7c-4db5-951b-d243d07110cb)
 
 ### Performance
 The options that affect the performance of the analyses.
@@ -148,12 +149,29 @@ The options that affect the performance of the analyses.
 - **Enable CUDA for GPUable commands** enables the use of the GPU computing if an NVIDIA GPU is available on the machine.
 - **GPU process limit per subject** is the maximum analysis steps each subject workflow can execute at the same time using the GPU (it should not exceed the number of physical GPU on the machine).
 
-![Performance Settings](https://github.com/LICE-dev/swane/assets/65612564/946c6f1f-bad3-46e6-9697-82b0a457d1eb)
+//TODO - UPDATE IMAGE
+![Application Settings - Performance settings](https://github.com/LICE-dev/swane/assets/65612564/946c6f1f-bad3-46e6-9697-82b0a457d1eb)
 
 ### Optional series
-Activates the workflow optional series (currently only for 2D Flair).
+Activates the workflow optional series for:
+- 2D Flair
+- 2D Coronal
 
-![Optional Series](https://github.com/LICE-dev/swane/assets/65612564/f8389b1c-81ed-4c49-9392-645962f50a29)
+//TODO - UPDATE IMAGE
+![Application Settings - Optional series](https://github.com/LICE-dev/swane/assets/65612564/f8389b1c-81ed-4c49-9392-645962f50a29)
+
+### Mail settings
+The mail manager configuration window. It can be configured like any other mail client.
+- **Enabled** toggles on/off the mail report sending service. If enabled, a mail report will be sent to the chosen email at each workflow completion.
+- **Address** is the POP3/IMAP address of the mail host.
+- **Port** is the port indicated in the mail host documentation.
+- **Username** is the username used to log into the email. Usually it's the email address (e.g.: yourname@yourdomain.ext).
+- **Password** is password used to log into the email. SWANe will encrypt this data to protect it.
+- **Use SSL** allows the activation of SSL security protocol, if required by the mail host.
+- **Use TLS** allows the activation of TLS security protocol, if required by the mail host. Not used if Use SSL is active.
+
+//TODO - UPDATE IMAGE
+![Application Settings - Mail settings](https://github.com/LICE-dev/swane/assets/65612564/f8389b1c-81ed-4c49-9392-645962f50a29)
 
 ***
 
