@@ -131,6 +131,40 @@ style results fill:#E6B0AA,stroke:#CD6155,stroke-width:3px,color:black
 
 ***
 
+# 2D T2 Cor analysis
+
+Generates 2D T2 Coronal Nifti files and perform linear registration to reference space.
+
+**Estimated analysis time: approx. 15 minutes.**
+
+```mermaid
+flowchart TD
+data("<h3><b>Required Data</b></h3>
+2D Flair")
+analysis("<h3><b>Required Analysis</b></h3>
+3D T1w")
+preferences("<h3><b>2D T2 Coronal Preferences</b></h3>")
+steps("<h3><b>Main Steps</b></h3>
+DICOM ⮕ Nifti Conversion
+Neck and scalp Removal
+Linear registration to reference space")
+results("<h3><b>Results</b></h3>
+<b>r-t2_cor/sag/tra_brain.nii.gz</b>: skull stripped 2d T2 Nifti file")
+
+data-->steps
+analysis-->steps
+preferences-->steps
+steps-->results
+
+style data fill:#AED6F1,stroke:#5499C7,stroke-width:3px,color:black
+style analysis fill:#EDBB99,stroke:#DC7633,stroke-width:3px,color:black
+style preferences fill:#D2B4DE,stroke:#8E44AD,stroke-width:3px,color:black
+style steps fill:#ABEBC6,stroke:#2ECC71,stroke-width:3px,color:black
+style results fill:#E6B0AA,stroke:#CD6155,stroke-width:3px,color:black
+```
+
+***
+
 # Post-contrast 3D T1w analysis
 
 Generates post-contrast 3D T1w NIFTI files and perform linear registration to T13D reference space.
