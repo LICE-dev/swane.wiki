@@ -34,7 +34,7 @@ data("<h3><b>Required Data</b></h3>
 3D T1w")
 steps("<h3><b>Main Steps</b></h3>
 DICOM ⮕ Nifti Conversion
-Scalp Removal")
+Neck and scalp Removal")
 results("<h3><b>Results</b></h3>
 <b>ref.nii.gz</b>: T13D Nifti file
 <b>ref_brain.nii.gz</b>: skull stripped T13D Nifti file")
