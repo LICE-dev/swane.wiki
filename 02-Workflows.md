@@ -73,8 +73,10 @@ analysis("<h3><b>Required Analysis</b></h3>
 steps("<h3><b>Main Steps</b></h3>
 DICOM ⮕ Nifti Conversion
 Scalp Removal
+Neck removal
 Linear registration to reference space")
 results("<h3><b>Results</b></h3>
+<b>r-flair.nii.gz</b>: s3D Flair Nifti file"
 <b>r-flair_brain.nii.gz</b>: skull stripped 3D Flair Nifti file")
 
 data-->steps
