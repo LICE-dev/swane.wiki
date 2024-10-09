@@ -115,6 +115,7 @@ DICOM ⮕ Nifti Conversion
 Neck and scalp Removal
 Linear registration to reference space")
 results("<h3><b>Results</b></h3>
+<b>r-flair2d_cor/sag/tra.nii.gz</b>: 2d Flair Nifti file
 <b>r-flair2d_cor/sag/tra_brain.nii.gz</b>: skull stripped 2d Flair Nifti file")
 
 data-->steps
@@ -131,11 +132,11 @@ style results fill:#E6B0AA,stroke:#CD6155,stroke-width:3px,color:black
 
 ***
 
-# 2D T2 Cor analysis
+# 2D Cor T2 analysis
 
-Generates 2D T2 Coronal Nifti files and perform linear registration to reference space.
+Generates 2D Cor T2 Nifti files and perform linear registration to reference space.
 
-**Estimated analysis time: approx. 15 minutes.**
+**Estimated analysis time: approx. 5 minutes.**
 
 ```mermaid
 flowchart TD
@@ -149,7 +150,8 @@ DICOM ⮕ Nifti Conversion
 Neck and scalp Removal
 Linear registration to reference space")
 results("<h3><b>Results</b></h3>
-<b>r-t2_cor/sag/tra_brain.nii.gz</b>: skull stripped 2d T2 Nifti file")
+<b>r-t2_cor.nii.gz</b>: 2d Cor T2 Nifti file
+<b>r-t2_cor_brain.nii.gz</b>: skull stripped 2d T2 Nifti file")
 
 data-->steps
 analysis-->steps
@@ -184,8 +186,8 @@ DICOM ⮕ Nifti Conversion
 Neck and scalp Removal
 Linear registration to reference space")
 results("<h3><b>Results</b></h3>
-<b>r-mdc.nii.gz</b>:  Post-Contrast 3D T1w Nifti file
-<b>r-mdc_brain.nii.gz</b>:  skull stripped Post-Contrast 3D T1w Nifti file
+<b>r-mdc.nii.gz</b>: Post-Contrast 3D T1w Nifti file
+<b>r-mdc_brain.nii.gz</b>: skull stripped Post-Contrast 3D T1w Nifti file
 ")
 
 data-->steps
