@@ -45,17 +45,18 @@ Installing some of these dependencies can be tricky. If you are unfamiliar with 
 
 - networkx (\<3.0)
 - nipype (1.8.6)
-- PySide6 (6.4.3)
+- PySide6
 - PySide6_VerticalQTabWidget (0.0.3)
-- pydicom (2.3.1)
-- configparser (5.3.0)
-- psutil (5.9.4)
-- swane_supplement (>=0.1.2)
-- matplotlib (3.5.2)
-- nibabel (5.0.0)
+- pydicom (3.0.1)
+- configparser (7.1.0)
+- psutil (6.0.0)
+- swane_supplement (0.1.2)
+- matplotlib (3.9.2)
+- nibabel (5.3.0)
 - packaging
 - GPUtil (1.4.0)
-- numpy
+- numpy (2.1.1)
+- cryptography
 
 > [!NOTE]
 In case your environment lacks some of the above packages in the required version, **SWANe** installation process will retrieve them.
