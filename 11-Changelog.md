@@ -5,11 +5,14 @@
 - Mail Settings for mail report at the workflow completion
 - 2D Cor 2T workflow (in Optional Series)
 - Unbetted series saved into workflow results
-- New dependency check in Home
+- New dependency checks in Home
 
 ## Changed
 
+- Various python packages dependency requirement updated
 - FSL robustfov for neck cropping
+- 3D Slicer **setMasterVolumeNode** replaced with **setSourceVolumeNode**
+- pydicom **read_file** replaced with **dcmread**
 
 ## Fixed
 
