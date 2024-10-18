@@ -1,4 +1,4 @@
-# [0.1.1] - 2024-10-08
+# [0.1.1] - 2024-10-18
 
 ## Added
 
@@ -13,6 +13,7 @@
 - FSL robustfov for neck cropping
 - 3D Slicer **setMasterVolumeNode** replaced with **setSourceVolumeNode**
 - pydicom **read_file** replaced with **dcmread**
+- ASL Flirt cost function param **Mutual Information** replaced with **Normalized Mutual Information**
 
 ## Fixed
 
