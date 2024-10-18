@@ -138,8 +138,7 @@ The application settings consist in three subsections:
 ### **Global settings**
 The base settings of the application.
 
-//TODO - UPDATE IMAGE
-![Application Settings - Global settings](https://github.com/LICE-dev/swane/assets/65612564/f70ec622-0f7c-4db5-951b-d243d07110cb)
+![Application Settings - Global settings](https://github.com/user-attachments/assets/0ae9b026-1493-476f-a1a7-c79e1c1f40af)
 
 ### Performance
 The options that affect the performance of the analyses.
@@ -149,16 +148,14 @@ The options that affect the performance of the analyses.
 - **Enable CUDA for GPUable commands** enables the use of the GPU computing if an NVIDIA GPU is available on the machine.
 - **GPU process limit per subject** is the maximum analysis steps each subject workflow can execute at the same time using the GPU (it should not exceed the number of physical GPU on the machine).
 
-//TODO - UPDATE IMAGE
-![Application Settings - Performance settings](https://github.com/LICE-dev/swane/assets/65612564/946c6f1f-bad3-46e6-9697-82b0a457d1eb)
+![Application Settings - Performance settings](https://github.com/user-attachments/assets/398e3be2-6dc7-4e48-90ab-f36242cbe08a)
 
 ### Optional series
 Activates the workflow optional series for:
 - 2D Flair
 - 2D Coronal
 
-//TODO - UPDATE IMAGE
-![Application Settings - Optional series](https://github.com/LICE-dev/swane/assets/65612564/f8389b1c-81ed-4c49-9392-645962f50a29)
+![Application Settings - Optional series](https://github.com/user-attachments/assets/ea4cce1a-2fa1-4d8f-9801-913170a52ba3)
 
 ### Mail settings
 The mail manager configuration window. It can be configured like any other mail client.
@@ -170,8 +167,7 @@ The mail manager configuration window. It can be configured like any other mail 
 - **Use SSL** allows the activation of SSL security protocol, if required by the mail host.
 - **Use TLS** allows the activation of TLS security protocol, if required by the mail host. Not used if Use SSL is active.
 
-//TODO - UPDATE IMAGE
-![Application Settings - Mail settings](https://github.com/LICE-dev/swane/assets/65612564/f8389b1c-81ed-4c49-9392-645962f50a29)
+![Application Settings - Mail settings](https://github.com/user-attachments/assets/edb51dc7-5ec5-49dd-aef5-cd69ed61759b)
 
 ***
 
