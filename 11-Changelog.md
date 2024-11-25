@@ -1,3 +1,19 @@
+# [0.1.2] - 2024-11-25
+
+## Added
+
+- Multiframe Series reading function
+
+## Changed
+
+- FLAT1 Outliers Mask restored
+- DICOM Tree analyze worker improved
+
+## Fixed
+
+- fMRI Task names conflict in nypipe command
+- numpy >= 2 conflict with nypipe: numpy version forced to < 2 waiting for nypipe upgrade
+
 # [0.1.1] - 2024-10-18
 
 ## Added
