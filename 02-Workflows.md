@@ -473,11 +473,11 @@ General linear model estimation
 Cluster extraction")
 results("<h3><b>Results</b></h3>
 <h4><b>For rArA design</b></h4>
-<b>r-fMRI_0_cluster_TaskA_versus_Rest.nii.gz</b>: cluster of activation (task vs rest) in reference space
+<b>r-fMRI_%_cluster_t%_TaskA_versus_Rest.nii.gz</b>: cluster of activation (task vs rest) in reference space for different threshold (3.1, 5.1, 7.1)
 
 <h4><b>For rArBrArB design</b></h4>
-<b>r-fMRI_0_cluster_TaskA_versus_TaskB.nii.gz</b>: cluster of activation (task A vs task B) in reference space
-<b>r-fMRI_0_cluster_TaskB_versus_TaskA.nii.gz</b>: cluster of activation (task B vs task A) in reference space")
+<b>r-fMRI_%_cluster_t%_TaskA_versus_TaskB.nii.gz</b>: cluster of activation (task A vs task B) in reference space for different threshold (3.1, 5.1, 7.1)
+<b>r-fMRI_%_cluster_t%_TaskB_versus_TaskA.nii.gz</b>: cluster of activation (task B vs task A) in reference space for different threshold (3.1, 5.1, 7.1)")
 
 data-->steps
 analysis-->steps
