@@ -178,8 +178,8 @@ Check this [guide](https://surfer.nmr.mgh.harvard.edu/fswiki/MacOsInstall#Setupa
 Open it with a text editor (by default, macOS uses  **Apple's TextEdit** ) and follow the example below, replacing the path with your current FreeSurfer installation path (**/Applications/freesurfer/{version-num}** , where {version-num} is the installed version from the official guide):
 
 ```
-export FREESURFER\_HOME=/Applications/freesurfer/{version-num}
-source $FREESURFER\_HOME/SetUpFreeSurfer.sh
+export FREESURFER_HOME=/Applications/freesurfer/{version-num}
+source $FREESURFER_HOME/SetUpFreeSurfer.sh
 ```
 
 > [!WARNING]
