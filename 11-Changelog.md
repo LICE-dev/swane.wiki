@@ -1,3 +1,14 @@
+# [0.1.4] - Pending
+
+# Added
+
+- setuptools dependency for GPUtils Series
+- fMRI cluster outputs with different thresholds (3.1, 5.1, 7.1)
+
+# Changed
+
+- PySide6 QSpinBox & QDoubleSpinBox implementation in App & Workflow Preferences
+
 # [0.1.3] - 2024-11-28
 
 ## Fixed
