@@ -200,6 +200,22 @@ chmod +x run_swane.sh
 
 # Troubleshots
 
+## Install thir party libraries in Mac OS
+
+To use all **SWANE** funcitionalities you need to install lot of different tools and some of them are marked as unsecure or third party.
+In order to allow them to be installed you should follow this steps:
+
+* Open System Settings.
+
+* Click Privacy & Security, scroll down, and click the Open Anyway button to confirm your intent to open or install the app.
+
+![macos-sequoia-system-settings-privacy-and-security-open-app-anyway](https://github.com/user-attachments/assets/aa1b3982-e83e-4b7d-92d8-c4112d98734c)
+
+
+* The warning prompt apper and, if you're absolutely sure that you want to open the app anyway, you can click Open.
+
+* The app is now saved as an exception to your security settings, and you can open it in the future by double-clicking it, just as you can any authorized app.
+
 ## SWANe and Conda
 
 **Conda** is a a package and environment management system, widely used for Python and R.
