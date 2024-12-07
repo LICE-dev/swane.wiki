@@ -216,6 +216,8 @@ In order to allow them to be installed you should follow this steps:
 
 * The app is now saved as an exception to your security settings, and you can open it in the future by double-clicking it, just as you can any authorized app.
 
+For more information about privacy and security for macos please look at https://support.apple.com/en-us/102445
+
 ## SWANe and Conda
 
 **Conda** is a a package and environment management system, widely used for Python and R.
