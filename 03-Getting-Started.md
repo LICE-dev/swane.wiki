@@ -238,6 +238,36 @@ sudo port install py27-lxml
 
 If you haven't already done it, your OS will ask you to install **Xcode**.
 
+## Missing OpenGL packages
+
+**OpenGL** is a multiplatform utility for 2D and 3D graphic renderig.
+
+The missing of some or all OpenGL packages will bring to an error like this:
+
+```
+qt.qpa.plugin could not load the Qt platform plugin "xcb" in "" even though it was found
+```
+
+### Ubuntu
+
+On a terminal window launch the following command:
+
+```
+sudo apt-get install '^libxcb.*-dev' libx11-xcb-dev libglu1-mesa-dev libxrender-dev libxi-dev libxkbcommon-dev libxkbcommon-x11-dev
+```
+
+if the problem persists after the OpenGL packages installation, and the launch of SWANe returns an error like this:
+
+```
+qt.qpa.plugin: Could not load the Qt platform plugin "wayland" in "" even though it was found.
+```
+
+it's necessary tu update the **.profile** configuration, adding the following string:
+
+```
+export QT_QPA_PLATFORM=xcb
+```
+
 ## Missing libxcb-cursor0
 
 **libxcb-cursor0** is a porting for Xlib functions. a C library and a direct and mandatory dependency for a wide range of other libraries.
@@ -251,11 +281,10 @@ On a terminal window launch the following command:
 ```
 sudo apt install libxcb-cursor0
 ```
+
 ## Missing locale
 
-Some of the new Ubuntu installation may miss the locale setup.
-
-The missing locale brings to an error with FSL, as follows:
+Some of the new Ubuntu installation may miss the locale setup, that brings to an error with FSL, as follows:
 
 ```
 LC_ALL: cannot change locale (en_US.UTF-8)
@@ -269,4 +298,22 @@ On a terminal window launch the following command:
 
 ```
 sudo locale-gen en_US.UTF-8
+```
+
+## unzip: command not found 
+
+Some of the new Ubuntu installation may miss the unzip utility, that brings to an error with the MATLAB Runtime installation through FreeSurfer.
+
+```
+./fs_install_mcr: line 62: unzip: command not found
+```
+
+To fix the issue just install the unzip utility
+
+### Ubuntu
+
+On a terminal window launch the following command:
+
+```
+sudo apt install unzip -y
 ```

@@ -191,15 +191,59 @@ The MATLAB Runtime is a standalone set of shared libraries that enables the exec
 
 If Matlab Runtime is installed in your system, SWANe can execute [FreeSurfer](https://surfer.nmr.mgh.harvard.edu/fswiki/HippocampalSubfieldsAndNucleiOfAmygdala) to produce an automated segmentation of the hippocampal substructures and the nuclei of the amygdala.
 
-To check if MatlabRuntime is installed or get installation instructions, use this command on both Ubuntu and macOS:
+To check if MatlabRuntime is installed or get installation instructions, enter into the **/freesurfer/bin** folder and use this command on both Ubuntu and macOS:
 
 ```
-checkMCR.sh
+./checkMCR.sh
+```
+
+The **./CheckMCR.sh** bash file is executed by SWANe at its launch.<br />
+If the SWANe terminal window returns the following alert:
+```
+checkMCR.sh: Permission denied
+```
+it means that the bash file is not executable. You can set the execution permission on the file with the following command (from the **/freesurfer/bin** folder)
+```
+sudo chmod + checkMCR.sh
 ```
 
 > [!IMPORTANT]
 If the command returns no output, MATLAB Runtime for FreeSurfer is installed, otherwise the output will suggest the command to install the dependency.<br />
-For example: fs\_install\_mcr R2019b
+For example:
+```
+ERROR: cannot find Matlab 2019b runtime in location:
+
+/home/your_username/freesurfer/freesurfer/MCRv97
+
+It is looking for either:
+  bin/glnxa64/libmwlaunchermain.so (Linux 64b) or
+  bin/maci64/libmwlaunchermain.dylib (Mac 64b)
+
+The hippocampal/amygdala and brainstem modules require the (free) Matlab runtime.
+You will need to download the Matlab Compiler Runtime (MCR) for Matlab 2019b.
+To do so, please run the following command (you might need root permissions):
+
+fs_install_mcr R2019b
+
+For further details, please visit https://surfer.nmr.mgh.harvard.edu/fswiki/MatlabRuntime
+```
+
+The **fs\_install\_mcr** installation file is stored in the **/freesurfer/bin** folder and it needs the executable permission to be executed.
+
+Set the permission with the following command:
+```
+sudo chmod + ./fs\_install\_mcr
+```
+
+Then launch the following command
+```
+./fs\_install\_mcr 2019b
+```
+
+> [!IMPORTANT]
+You may need the **root** permission to execute the **fs\_install\_mcr** command.
+In that case, you may need to insert into the installing command the **$FREESURFER_HOME** local variable.
+Be sure to follow the instructions that will appear on your terminal window. 
 
 ## FreeSurfer/FSL conflict with Python
 
