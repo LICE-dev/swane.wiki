@@ -6,6 +6,7 @@
 - fMRI cluster outputs with different thresholds (3.1, 5.1, 7.1)
 - Threshold for 3DSlicer DTI Tract in Workflow Preferences
 - Threshold (%) for 3DSlicer Vein Segment in Workflow Preferences
+- Cost Function for ASL/PET in Workflow Preferences
 
 # Changed
 
