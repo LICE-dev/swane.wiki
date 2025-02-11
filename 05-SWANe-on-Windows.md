@@ -88,3 +88,46 @@ To solve this issue, execute the following command in the terminal:
 ```
 sudo chmod 755 PATH/TO/SLICER_FOLDER
 ```
+
+## 3D Slicer and WSL MIT-SHM incompatibility
+
+WSL could return the following error at the 3D Slicer start:
+
+```
+X Error: BadAccess (attempt to access private resource denied) 10
+  Extension:    130 (MIT-SHM)
+  Minor opcode: 1 (X_ShmAttach)
+  Resource id:  0xfe
+X Error: BadShmSeg (invalid shared segment parameter) 128
+  Extension:    130 (MIT-SHM)
+  Minor opcode: 3 (X_ShmPutImage)
+  Resource id:  0x600009
+```
+
+This issue is caused by a partial incompatibility between WSL and X11.
+To solve this issue, you can disable the unsupported X11 feature creating or inserting the following environmental variable in your profile. 
+
+```
+export QT_X11_NO_MITSHM=1
+```
+
+## 3D Slicer Extension Manager crash
+
+3D Slicer Extension Manager is a module based on Chromium (QtWebEngine) that should be executed without root permissions.
+Opening 3D Slicer Extension Manager under root permissions could cause the software crash and the following error:
+
+```
+An OpenGL Core Profile was requested, but it is not supported on the current platform. Falling back to a non-Core profile. Note that this might cause rendering issues.
+[10625:10625:0211/162005.662866:ERROR:zygote_host_impl_linux.cc(89)] Running as root without --no-sandbox is not supported. See https://crbug.com/638180.
+```
+
+To solve the issue you can:
+- Execute 3D Slicer under the --no-sandbox flag:
+```
+./Slicer --no-sandbox
+```
+
+- Create or insert the following environmental variable in your profile. 
+```
+export QTWEBENGINE_DISABLE_SANDBOX=1
+```
