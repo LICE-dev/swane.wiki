@@ -1,12 +1,16 @@
 # [0.1.5] - Pending
 
-# Added
+## Added
 
 - ImageType series error shown after DICOM folder scan: the error is shown only if no valid series are found into the folder and list all the wrong ImageType found in the path
 
+## Fixed
+
+- Minor bug in subject workflow status tracing.
+
 # [0.1.4] - 2025-02-18
 
-# Added
+## Added
 
 - setuptools dependency for GPUtils Series
 - fMRI cluster outputs with different thresholds (3.1, 5.1, 7.1)
@@ -14,7 +18,7 @@
 - Threshold (%) for 3DSlicer Vein Segment in Workflow Preferences
 - Cost Function for ASL/PET in Workflow Preferences
 
-# Changed
+## Changed
 
 - PySide6 QSpinBox & QDoubleSpinBox implementation in App & Workflow Preferences
 
