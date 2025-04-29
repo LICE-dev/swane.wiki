@@ -237,7 +237,7 @@ sudo chmod + ./fs\_install\_mcr
 
 Then launch the following command
 ```
-./fs\_install\_mcr 2019b
+./fs\_install\_mcr R2019b
 ```
 
 > [!IMPORTANT]
