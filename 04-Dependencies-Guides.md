@@ -232,12 +232,12 @@ The **fs\_install\_mcr** installation file is stored in the **/freesurfer/bin** 
 
 Set the permission with the following command:
 ```
-sudo chmod + ./fs\_install\_mcr
+sudo chmod + ./fs_install_mcr
 ```
 
 Then launch the following command
 ```
-./fs\_install\_mcr R2019b
+./fs_install_mcr R2019b
 ```
 
 > [!IMPORTANT]
