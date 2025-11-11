@@ -1,4 +1,4 @@
-# [0.1.5] - 2025-10-25
+# [0.1.5] - 2025-11-15
 
 ## Added
 
@@ -8,6 +8,7 @@
 
 ## Changed
 
+- multiframe series reading improved
 - networkx version requisites
 - nipype version requisites
 - using typing package to ensure SWANe compatibility with older python versions
