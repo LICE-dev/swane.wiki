@@ -114,7 +114,7 @@ python3 fslinstaller.py
 
 Logout and login to start using FSL.
 
-## macOS
+### macOS
 [**Official Guide**](https://fsl.fmrib.ox.ac.uk/fsl/fslwiki/FslInstallation#Installing_FSL)
 
 Download the installer script from this [link](http://fsl.fmrib.ox.ac.uk/fsldownloads), open a terminal-window and launch the following command:
