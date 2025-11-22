@@ -66,6 +66,9 @@ It is also possible to delete a series from the subject's chart using the **Clea
 > [!IMPORTANT]
 The **3D T1w** series is mandatory for the start of the workflow.
 
+> [!TIP]
+Turning on the **Automatic series classification** option into the **Global Settings**, **SWANe** will try to automatically classify the series loaded by the User into the right series slots.
+
 ![Data Load - Series Import](https://github.com/LICE-dev/swane/assets/65612564/456dc1bc-09ed-4519-af08-cdd3b7fe4980)
 
 ***
@@ -179,3 +182,19 @@ The default workflow preferences window contains a subsection for each of the an
 
 At the creation of a subject, the default workflow preferences will be inherited by the specific subject workflow preferences.<br />
 The user can customize the subject workflow preferences as explained in the **[[Workflow subtab|01-The-User-Interface#workflow-subtab]]** section.
+
+# SWANe Assistant
+
+**SWANe Assistant** is a **GPTs** designed to help users understand and use SWANe software and documentation.
+It can answer questions related to technical texts, manuals, and guides, offering clear and contextualized explanations.
+When necessary, it can also propose solutions to technical problems related to the installation, configuration, or use of tools and software described in the documentation.
+
+The assistant:
+- Reads and interprets documents attached or provided by the user.
+- Answers questions about the documentation coherently and accurately.
+- Suggests possible technical solutions, even when information is incomplete.
+- Specifies when important details are missing and asks questions for clarification.
+- Uses clear, technical language, adapted to the user's level.
+- When possible, provides the user the source of the solution proposed, both on SWANe documentation or externa documentation.
+
+You can access the GPTs using the link in the footer bar of SWANe Client, or following this [**link**](https://realpython.com/installing-python/#how-to-install-python-on-linux).
