@@ -18,10 +18,10 @@ Before trying to install Python3, check your Python Version in a terminal window
 ```
 python3 --version
 
-Python 3.9.6
+Python 3.10
 ```
 
-If Python3 is missing or its version is \< 3.7, install Python 3.10 following the instructions below:
+If Python3 is missing or its version is \< 3.10, install Python 3.10 following the instructions below:
 
 ### Ubuntu
 [**External Full Guide**](https://realpython.com/installing-python/#how-to-install-python-on-linux)
@@ -29,8 +29,6 @@ If Python3 is missing or its version is \< 3.7, install Python 3.10 following th
 ```
 sudo apt update
 sudo apt install python3.10 python3-pip
-
-Python 3.9.6
 ```
 
 ### macOS

@@ -42,21 +42,20 @@ Installing some of these dependencies can be tricky. If you are unfamiliar with 
 # Python Packages
 
 **SWANe** uses the following Python Packages:
-
-- networkx (\<3.0)
-- nipype (1.8.6)
+- networkx == 3.4.2
+- nipype == 1.10.0
 - PySide6
-- PySide6_VerticalQTabWidget (0.0.3)
-- pydicom (3.0.1)
-- configparser (7.1.0)
-- psutil (6.0.0)
-- swane_supplement (0.1.2)
-- matplotlib (3.9.2)
-- nibabel (5.3.0)
+- pydicom == 3.0.1
+- configparser \<= 7.1.0
+- psutil == 7.0.0
+- swane_supplement \>= 0.1.2
+- matplotlib == 3.10.1
+- nibabel \>= 5.3.0,\<6
 - packaging
-- GPUtil (1.4.0)
-- numpy (2.1.1)
+- PySide6_VerticalQTabWidget == 0.0.3
+- numpy == 2.2.4
 - cryptography
+- dicom-sequence-classifier == 1.0.4
 
 > [!NOTE]
 In case your environment lacks some of the above packages in the required version, **SWANe** installation process will retrieve them.
