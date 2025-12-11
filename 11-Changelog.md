@@ -1,3 +1,10 @@
+# [0.1.5.2] - 2025-12-11
+
+## Changed
+
+- **Flat1 Workflow**: outliers removal improvement.
+
+
 # [0.1.5.1] - 2025-12-04
 
 ## Changed
