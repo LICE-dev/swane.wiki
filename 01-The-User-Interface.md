@@ -112,6 +112,14 @@ In case of error during the execution of one of the scheduled steps, **SWANe** w
 
 ![Workflow - Workflow Execution](https://github.com/LICE-dev/swane/assets/65612564/4ec825c1-83b2-4a5b-a731-a27757708f2b)
 
+By selecting a single step of the workflow the User can visualize:
+- the execution folder
+- the executed command, if any
+- the execution time
+- the output file and/or statistics
+
+![Workflow - Step Info](TODO - INSERIRE IMMAGINE)
+
 ***
 
 # Results Export subtab
@@ -155,10 +163,15 @@ The options that affect the performance of the analyses.
 
 ### Optional series
 Activates the workflow optional series for:
+- Venous MRA-Phase Contrast
+- Venous CT
+- Stereo-EEG CT
 - 2D Flair
-- 2D Coronal
+- 2D T2 Coronal
+- Task fMRI
+- Resting State fMRI
 
-![Application Settings - Optional series](https://github.com/user-attachments/assets/ea4cce1a-2fa1-4d8f-9801-913170a52ba3)
+![Application Settings - Optional series](TODO - Cambiare immagine)
 
 ### Mail settings
 The mail manager configuration window. It can be configured like any other mail client.
