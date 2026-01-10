@@ -448,16 +448,6 @@ data("<h3><b>Required Data</b></h3>
 Task fMRI 0/1/2")
 analysis("<h3><b>Required Analysis</b></h3>
 3D T1w")
-preferences("<h3><b>fMRI 0/1/2 Preferences</b></h3>
-Set the fMRI anlysis preferences for each loaded run
-<b>Task names</b>: names of the tasks
-<b>Task duration</b>: duration in seconds of the tasks (only paradigm with constant duration of both tasks is supported)
-<b>Rest duration</b>: duration in seconds of the rest periods (only paradigm with constant duration of both tasks is supported)
-<b>TR</b>: times of repetition in seconds (if set to auto the preference will be auto detected)
-<b>Number of EPI runs</b>: EPI runs contained in current sequence (if set to auto the preference will be auto detected)
-<b>Block design</b>: one between rArA (rest-taskA-rest-taskA) and rArBrArB (rest-taskA-rest-taskB-rest-taskA-resttaskB). If rArA is selected, Task B will be ignored
-<b>Slice timing</b>: one among <b>Unknown</b> (correction disabled), <b>Regular Up, Regular Down, Interleaved</b> for slice timing correction
-<b>Delete start/end volumes</b>: volumes to discard from start and end of the sequence")
 steps("<h3><b>Main Steps</b></h3>
 DICOM ⮕ Nifti Conversion
 Reference volume selection
@@ -481,12 +471,10 @@ results("<h3><b>Results</b></h3>
 
 data-->steps
 analysis-->steps
-preferences-->steps
 steps-->results
 
 style data fill:#AED6F1,stroke:#5499C7,stroke-width:3px,color:black
 style analysis fill:#EDBB99,stroke:#DC7633,stroke-width:3px,color:black
-style preferences fill:#D2B4DE,stroke:#8E44AD,stroke-width:3px,color:black
 style steps fill:#ABEBC6,stroke:#2ECC71,stroke-width:3px,color:black
 style results fill:#E6B0AA,stroke:#CD6155,stroke-width:3px,color:black
 ```
@@ -507,6 +495,55 @@ All events and rests must have a constant duration.
 - **Delete end volumes** specifies the number of volumes to be deleted at the end of the BOLD sequence.
 
 ![Workflow - Task fMRI](https://github.com/LICE-dev/swane/assets/65612564/2778764b-0b00-4dcd-be32-9bb00b18667d)
+
+***
+
+# Resting State fMRI analysis
+
+Indipendent Component Analysis (ICA) for Resting State fMRI with **Melodic** (included in FSL).
+
+**Estimated analysis time: approx. 15 minutes.**
+
+```mermaid
+flowchart TD
+data("<h3><b>Required Data</b></h3>
+Resting State fMRI")
+analysis("<h3><b>Required Analysis</b></h3>
+3D T1w")
+steps("<h3><b>Main Steps</b></h3>
+DICOM ⮕ Nifti Conversion
+Reference volume selection
+Scalp removal
+Linear registration to reference space
+Start/End volumes removal
+Smoothing
+Image correction (motion correction, outlier removal, denoising)
+Intensity normalization
+Highpass temporal filtering
+ICA analysis
+Z-Stat thresholding")
+results("<h3><b>Results</b></h3>
+<b>stats/thresh_zstat*.nii.gz</b>: thresholded z-stat for detected indipendent components (files number is variable)")
+
+data-->steps
+analysis-->steps
+steps-->results
+
+style data fill:#AED6F1,stroke:#5499C7,stroke-width:3px,color:black
+style analysis fill:#EDBB99,stroke:#DC7633,stroke-width:3px,color:black
+style steps fill:#ABEBC6,stroke:#2ECC71,stroke-width:3px,color:black
+style results fill:#E6B0AA,stroke:#CD6155,stroke-width:3px,color:black
+```
+
+### Resting State fMRI Preferences
+- **Repetition Time (TR)** is the "Time of Repetition" of the BOLD sequence in seconds (can be set to -1 for automatic detection).
+- **Number of volumes** is the BOLD sequence volume number (can be set to -1 for automatic detection).
+- **Delete start volumes** specifies the number of volumes to be deleted at the beginning of the BOLD sequence.
+- **Delete end volumes** specifies the number of volumes to be deleted at the end of the BOLD sequence.
+- **ICA-AROMA denoising** enables denoising using ICA-AROMA algorithm[8].
+- TODO - Preference da integrare
+
+![Workflow - Resting State fMRI](TODO - Immagine da fare)
 
 ***
 
