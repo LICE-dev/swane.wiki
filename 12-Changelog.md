@@ -1,8 +1,42 @@
-# [0.1.5.2] - 2025-12-11
+# [0.2] - 2026-01-XX
+
+## Added
+
+- **Venous CT Workflow**
+- **Stereo-EEG CT Workflow**
+- **Resting State fMRI Workflow**
+- information window for running and completed workflow steps
+- FreeSurfer Synth tools support
 
 ## Changed
 
-- **Flat1 Workflow**: outliers removal improvement.
+- **Venous MRA** and **Task fMRI** now flagged as optional analyses
+- Recon-all core management improved
+- Preferences window layout improved
+
+## Fixed
+
+- Result tab now correctly refreshes the file list after workflow fresh execution.
+
+
+# [0.1.5.2] - 2025-12-11
+
+## Added
+
+- **ImageType series error shown after DICOM folder scan**: the error is shown only if no valid series are found into the folder and list all the wrong ImageType found in the path
+- **Shutdown SWANe at Analysis End**: in Toolbar --> Tools, if enabled it turns off the OS when SWANe ends all the started analyses without error
+- **UBUNTU ONLY**: check xclip dependency existance.
+
+## Changed
+
+- multiframe series reading improved
+- networkx version requisites
+- nipype version requisites
+- using typing package to ensure SWANe compatibility with older python versions
+
+## Fixed
+
+- Minor bug in subject workflow status tracing.
 
 
 # [0.1.5.1] - 2025-12-04

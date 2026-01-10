@@ -134,14 +134,18 @@ If FreeSurfer is available on your system, SWANe can run recon-all cortical reco
 
 Download the right version from this [link](https://surfer.nmr.mgh.harvard.edu/fswiki/rel7downloads) and follow the configuration instructions below.
 
-### Ubuntu
-[**Official Guide**](https://surfer.nmr.mgh.harvard.edu/fswiki/FS7_linux#InstallationwiththeTarArchive)
+> [!NOTE]
+Starting from version 8.1 FreeSurfer includes new Synth tools, that greatly improve the speed workflow execution using Deep Learning algorithms.
+**SWANe** will automatically use them only if your PC has enough RAM (at least 15 GB).
 
-We recommend you to install FreeSurfer using the Tar Archive. Download Ubuntu tar archive from [here](https://surfer.nmr.mgh.harvard.edu/fswiki/rel7downloads), copy it in your home folder and extract it with the following commands (change the file name with your actual downloaded file):
+### Ubuntu
+[**Official Guide**](https://surfer.nmr.mgh.harvard.edu/fswiki/FS7_linux)
+
+Download the .deb installer from [here](https://surfer.nmr.mgh.harvard.edu/fswiki/rel7downloads#A8.1.0_release) and launch it using:
 
 ```
-cd $HOME
-tar -v -zxpf freesurfer-linux-ubuntu22\_amd64-7.3.2.tar.gz
+# Change the name of the file if you change it during download or download another version
+sudo apt install ./freesurfer_ubuntu22-8.1.0_amd64.deb
 ```
 
 Remember to save the path configuration of FreeSurfer in your user terminal .profile.
@@ -163,9 +167,9 @@ FreeSurfer configuration lines should be placed **BEFORE** FSL configuration lin
 Logout and login to start using FreeSurfer.
 
 ### macOS
-[**Official Guide**](https://surfer.nmr.mgh.harvard.edu/fswiki/FS7_mac#UsingtheMacPackageInstaller)
+[**Official Guide**](https://surfer.nmr.mgh.harvard.edu/fswiki/FS7_mac)
 
-We recommend you to install FreeSurfer using the Mac Package Installer found [here](https://surfer.nmr.mgh.harvard.edu/fswiki/rel7downloads). Download and execute it.
+We recommend you to install FreeSurfer using the Mac Package Installer found [here](https://surfer.nmr.mgh.harvard.edu/fswiki/rel7downloads#A8.1.0_release). Download and execute it.
 
 Remember to save the path configuration of FreeSurfer in your user terminal profile.
 
@@ -280,10 +284,10 @@ sudo apt install libpulse-dev libnss3 libglu1-mesa
 sudo apt install --reinstall libxcb-xinerama0
 ```
 
-Install the **SlicerFreeSurfer** Extension.
-
-> [!WARNING]
-In some versions of 3D Slicer the Extension Manager seems to be bugged and does not allow searching for additional extensions. If you encounter a similar problem, just download the SlicerFreeSurfer Extension from the [Slicer Extensions Manager](https://extensions.slicer.org/view/SlicerFreeSurfer/31317/linux) and import it to your local 3D Slicer Extensions Manager.
+**SWANe** will try to install some additional extensions at the start.
+If the automatic installation fails, please install the following extensions:
+- **SlicerFreeSurfer**
+- **SurfaceWrapSolidify**
 
 ### macOS
 [**Official Guide**](https://slicer.readthedocs.io/en/latest/user_guide/getting_started.html#mac)

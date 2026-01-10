@@ -6,7 +6,7 @@ If a conflict occurs during the SWANe execution, the User can refresh the applic
 
 Moreover, you can manually change each preference (**at your own risk**).
 
-![SWANe Config File](https://github.com/LICE-dev/swane/assets/65612564/ffa503fa-30ed-4b8d-ad1b-63a28f8fba72)
+![SWANe Config File](TODO - Rifare immagine)
 
 ***
 
@@ -20,7 +20,7 @@ Each subject folder contains a hidden .config text file. This file stores all th
 
 Deleting this file will reset all the subject options to default.
 
-![SWANe Subject Folder](https://github.com/LICE-dev/swane/assets/65612564/0314a218-3d27-4eb5-aa09-aa44a4ce4bb4)
+![SWANe Subject Folder](TODO - Rifare immagine)
 
 ***
 
@@ -30,7 +30,7 @@ The **DICOM folder** is the storage of the DICOM files added to the subject in t
 
 This folder contains a subfolder for each type of analysis that can be done with **SWANe**.
 
-![SWANe DICOM Folder](https://github.com/LICE-dev/swane/assets/65612564/af78cc85-1f94-4a69-b7d1-cb600c796cf4)
+![SWANe DICOM Folder](TODO - Rifare immagine)
 
 ***
 
@@ -38,7 +38,7 @@ This folder contains a subfolder for each type of analysis that can be done with
 
 The **Graph folder** contains the images of the analysis algorithms launched on the subject.
 
-![SWANe Graph Folder](https://github.com/LICE-dev/swane/assets/65612564/6c383e4b-1bb0-4d21-bcf2-c4f284149f61)
+![SWANe Graph Folder](TODO - Rifare immagine)
 
 ***
 
@@ -49,7 +49,7 @@ The **Log folder** contains the log of the analysis done on the subject and thei
 > [!TIP]
 It is good practice to attach the log file and the crash reports to any bug reports to allow **SWANe** developers to understand the issue you are encountering.
 
-![SWANe Log Folder](https://github.com/LICE-dev/swane/assets/65612564/f1004f7d-2c48-46c5-bff5-51d6c10edb28)
+![SWANe Log Folder](TODO - Rifare immagine)
 
 ***
 
@@ -57,7 +57,7 @@ It is good practice to attach the log file and the crash reports to any bug repo
 
 The **Nipype folder** is the storage of the commands and the algorithm operations of each analysis.
 
-![SWANe Nipype Folder](https://github.com/LICE-dev/swane/assets/65612564/e685ff21-ff80-4ada-94be-10a357b973df)
+![SWANe Nipype Folder](TODO - Rifare immagine)
 
 > [!TIP]
 For those interested in more details about the operations of SWANe and the external libraries used (FSL, FreeSurfer, etc.), it is possible to read the full command launched by SWANe reading the file command.txt
