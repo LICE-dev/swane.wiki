@@ -494,6 +494,7 @@ style results fill:#E6B0AA,stroke:#CD6155,stroke-width:3px,color:black
 ### Task fMRI Preferences
 - **Task names** sets a label for the Task A and B (Task B requires rArB block design).
 - **Block design** sets the event design between rArA (rest-taskA-rest-taskA...) and rArBrArB (rest-taskA-rest-taskB...).
+
 >[!IMPORTANT]
 All events and rests must have a constant duration.
 
@@ -528,7 +529,7 @@ Linear registration to reference space
 Angiographic phase detection
 Intensity values scaling in 0-100 range")
 results("<h3><b>Results</b></h3>
-<b>r-veins-inskull.nii.gz</b>: intracranial veins in reference space")
+<b>r-veins_mra_inskull.nii.gz</b>: intracranial veins in reference space")
 
 data-->steps
 analysis-->steps
@@ -540,8 +541,94 @@ style steps fill:#ABEBC6,stroke:#2ECC71,stroke-width:3px,color:black
 style results fill:#E6B0AA,stroke:#CD6155,stroke-width:3px,color:black
 ```
 
-### Venous Preferences
+### Venous MRA Preferences
 - **Threshold value for skull removal** sets the threshold value of [-f argument](https://fsl.fmrib.ox.ac.uk/fsl/fslwiki/BET/FAQ#What_do_the_-f_and_-g_options_in_BET_do.3F) for BET.
 - **Venous volume detection mode** specifies how **SWANe** tries to identify the venous volume (i.e.: magnitude images) of the phase contrast sequence.
+- **Threshold (%) for 3D Slicer Vein Segment** sets the threshold for 3D reconstruction in 3D Slicer scene, if the software is installed.
 
-![Workflow - Venous](https://github.com/LICE-dev/swane/assets/65612564/a19be144-b85a-4fd0-ac2d-e96845fe539d)
+![Workflow - Venous MRA](TODO - Rifare immagine)
+
+***
+
+# Venous CT analysis
+
+Analysis of venous Angio-CT phases to obtain in-skull veins in reference space.
+Both contrast and non-contrast scans are needed. User may provide up to 3 contrast scans.
+Accepts series from **standard** and **cone-beam** CT.
+
+>[!IMPORTANT]
+For this analysis 3D Slicer **SurfaceWrapSolidify** module is a mandatory dependency.
+
+**Estimated analysis time: approx. 10 minutes.**
+
+```mermaid
+flowchart TD
+data("<h3><b>Required Data</b></h3>
+Venous CT")
+analysis("<h3><b>Required Analysis</b></h3>
+3D T1w")
+steps("<h3><b>Main Steps</b></h3>
+DICOM ⮕ Nifti Conversion
+Scalp removal and skull mask application
+Linear registration to reference space
+Linear registration between contrast and non-contrast scans
+Summation of contrast-enhanced images followed by subtraction of the non-contrast image
+Intensity values scaling in 0-100 range")
+results("<h3><b>Results</b></h3>
+<b>r-veins_ct_inskull.nii.gz</b>: intracranial veins in reference space")
+
+data-->steps
+analysis-->steps
+steps-->results
+
+style data fill:#AED6F1,stroke:#5499C7,stroke-width:3px,color:black
+style analysis fill:#EDBB99,stroke:#DC7633,stroke-width:3px,color:black
+style steps fill:#ABEBC6,stroke:#2ECC71,stroke-width:3px,color:black
+style results fill:#E6B0AA,stroke:#CD6155,stroke-width:3px,color:black
+```
+
+### Venous CT Preferences
+- **Threshold for skull identification** sets the threshold value for skull identification in Hounsfield Unit. If set to -1 **SWANe** will perform an automatic segmentation.
+- **Iteration for brain extraction** sets the number of shrink-wrap iterations (higher = more accurate, slower).
+- **Smoothing kernel size for brain extraction** sets the size of the morphological smoothing kernel (larger = smoother, slower).
+- **Mesh oversampling factor for brain extraction** sets the surface remeshing resolution (higher = more detail, slower).
+- **Threshold (%) for 3D Slicer Vein Segment** sets the threshold for 3D reconstruction in 3D Slicer scene.
+
+![Workflow - Venous CT](TODO - Inserire immagine)
+
+***
+
+# Stereo-EEG CT
+
+Analysis of post-implant CT scans following stereo-EEG catheter placement.
+
+**Estimated analysis time: approx. 15 minutes.**
+
+```mermaid
+flowchart TD
+data("<h3><b>Required Data</b></h3>
+Stereo-EEG CT")
+analysis("<h3><b>Required Analysis</b></h3>
+3D T1w")
+steps("<h3><b>Main Steps</b></h3>
+DICOM ⮕ Nifti Conversion
+Scalp removal (maintaining extracerebral portion of stereo-EEG catheters)
+Linear registration to reference space")
+results("<h3><b>Results</b></h3>
+<b>r-seeg_electrodes.nii.gz</b>: brain and stereo-EEG catheters in reference space")
+
+data-->steps
+analysis-->steps
+steps-->results
+
+style data fill:#AED6F1,stroke:#5499C7,stroke-width:3px,color:black
+style analysis fill:#EDBB99,stroke:#DC7633,stroke-width:3px,color:black
+style steps fill:#ABEBC6,stroke:#2ECC71,stroke-width:3px,color:black
+style results fill:#E6B0AA,stroke:#CD6155,stroke-width:3px,color:black
+```
+
+### Venous CT Preferences
+- **Threshold for electrode identification** sets the threshold value for electode identification in Hounsfield Unit. If set to -1 **SWANe** will perform an automatic segmentation.
+- **Kernel dimension for brain mask erosion** sets the erosion dimension (in mm) of the brain mask. Increase this value if final electrode mask includes skull.
+
+![Workflow - Stereo-EEG CT](TODO - Inserire immagine)
