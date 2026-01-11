@@ -540,6 +540,8 @@ style results fill:#E6B0AA,stroke:#CD6155,stroke-width:3px,color:black
 - **Number of volumes** is the BOLD sequence volume number (can be set to -1 for automatic detection).
 - **Delete start volumes** specifies the number of volumes to be deleted at the beginning of the BOLD sequence.
 - **Delete end volumes** specifies the number of volumes to be deleted at the end of the BOLD sequence.
+- **Independent Components to estimate** specifies the number of ICs that MELODIC try to estimate from data.
+- **Threshold for mixture model estimation** is the threshold applied in the statistical mixture model (use 0.5 for alternative hypothesis or a greater value to exclude more false-positives).  
 - **ICA-AROMA denoising** enables denoising using ICA-AROMA algorithm[8].
 - TODO - Preference da integrare
 

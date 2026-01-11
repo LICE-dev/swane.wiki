@@ -156,10 +156,11 @@ The options that affect the performance of the analyses.
 - **Subject tab limit** is the maximum number of subjects the user can open at the same time.
 - **CPU core limit per subject** is the maximum analysis steps each subject workflow can execute at the same time.
 - **CPU management for multicore steps** is the performance policy for the parallel capable tools (e.g.: FSL bedpostx).
+- **Exclude FreeSurfer Synth tools** disable the execution of Synth tools, as they may crash on some systems.
 - **Enable CUDA for GPUable commands** enables the use of the GPU computing if an NVIDIA GPU is available on the machine.
 - **GPU process limit per subject** is the maximum analysis steps each subject workflow can execute at the same time using the GPU (it should not exceed the number of physical GPU on the machine).
 
-![Application Settings - Performance settings](https://github.com/user-attachments/assets/398e3be2-6dc7-4e48-90ab-f36242cbe08a)
+![Application Settings - Performance settings](TODO - Cambiare immagine)
 
 ### Optional series
 Activates the workflow optional series for:
