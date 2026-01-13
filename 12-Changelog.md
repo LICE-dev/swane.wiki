@@ -33,6 +33,7 @@
 - networkx version requisites
 - nipype version requisites
 - using typing package to ensure SWANe compatibility with older python versions
+- DICON scan improved
 
 ## Fixed
 
