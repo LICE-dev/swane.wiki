@@ -7,10 +7,12 @@
 - **Resting State fMRI Workflow**
 - information window for running and completed workflow steps
 - FreeSurfer Synth tools support
+- introduced a configuration wizard for easier initial configuration
 
 ## Changed
 
 - **Venous MRA** and **Task fMRI** now flagged as optional analyses
+- Recon-all can now be run partially, allowing users to execute only the steps they need
 - Recon-all core management improved
 - Preferences window layout improved
 
