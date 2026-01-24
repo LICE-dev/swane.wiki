@@ -666,7 +666,7 @@ style steps fill:#ABEBC6,stroke:#2ECC71,stroke-width:3px,color:black
 style results fill:#E6B0AA,stroke:#CD6155,stroke-width:3px,color:black
 ```
 
-### Venous CT Preferences
+### Stereo-EEG CT Preferences
 - **Threshold for electrode identification** sets the threshold value for electode identification in Hounsfield Unit. If set to -1 **SWANe** will perform an automatic segmentation.
 - **Kernel dimension for brain mask erosion** sets the erosion dimension (in mm) of the brain mask. Increase this value if final electrode mask includes skull.
 

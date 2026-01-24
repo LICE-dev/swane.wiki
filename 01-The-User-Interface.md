@@ -24,6 +24,10 @@ The user can change the main working directory in the application preferences.
 
 ![Choose Subject Folder Message](https://github.com/LICE-dev/swane/assets/65612564/a27da47d-6eb6-435e-8033-3b03af33c914)<br />
 
+> [!NOTE]
+After the selection of the working directory, **SWANe** will start the **Configuration Wizard**, to guide the user choosing the initial configuration.<br>
+The user can restar the **Configuration Wizard** anytime clicking on the option into the **Tools** menu.
+
 ***
 
 # Subject Tab
@@ -162,6 +166,15 @@ The options that affect the performance of the analyses.
 
 ![Application Settings - Performance settings](TODO - Cambiare immagine)
 
+### Synth Tools
+To manage the usage of FreeSurfer Synth Tools.
+WARNING! High performance but high RAM usage. **SWANe** will automatically disable some options to match User PC resource limits.
+- **Use SynthStrip for brain extraction** instead of BET.
+- **Use SynthMorph registration** instead of FLIRT/FNIRT.
+- **Use Synth tools during recon-all**.
+
+![Application Settings - Synth Tools settings](TODO - Cambiare immagine)
+
 ### Optional series
 Activates the workflow optional series for:
 - Venous MRA-Phase Contrast
@@ -196,6 +209,17 @@ The default workflow preferences window contains a subsection for each of the an
 
 At the creation of a subject, the default workflow preferences will be inherited by the specific subject workflow preferences.<br />
 The user can customize the subject workflow preferences as explained in the **[[Workflow subtab|01-The-User-Interface#workflow-subtab]]** section.
+
+# Tool References
+
+**Tool References** includes information about all the tools used by **SWANe**.
+For each tool the following information are shown:
+- the command/name of the tool.
+- the official website.
+- the list of scientific references.
+
+To access the Tool References click on the option into the **Help** menu.
+The Tool References is accessible also from the **Workflow Step** information.
 
 # SWANe Assistant
 

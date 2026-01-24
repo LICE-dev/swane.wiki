@@ -6,8 +6,6 @@ If a conflict occurs during the SWANe execution, the User can refresh the applic
 
 Moreover, you can manually change each preference (**at your own risk**).
 
-![SWANe Config File](TODO - Rifare immagine)
-
 ***
 
 # The subject folder tree
@@ -20,8 +18,6 @@ Each subject folder contains a hidden .config text file. This file stores all th
 
 Deleting this file will reset all the subject options to default.
 
-![SWANe Subject Folder](TODO - Rifare immagine)
-
 ***
 
 # The DICOM folder
@@ -30,15 +26,11 @@ The **DICOM folder** is the storage of the DICOM files added to the subject in t
 
 This folder contains a subfolder for each type of analysis that can be done with **SWANe**.
 
-![SWANe DICOM Folder](TODO - Rifare immagine)
-
 ***
 
 # The Graph folder
 
 The **Graph folder** contains the images of the analysis algorithms launched on the subject.
-
-![SWANe Graph Folder](TODO - Rifare immagine)
 
 ***
 
@@ -49,15 +41,11 @@ The **Log folder** contains the log of the analysis done on the subject and thei
 > [!TIP]
 It is good practice to attach the log file and the crash reports to any bug reports to allow **SWANe** developers to understand the issue you are encountering.
 
-![SWANe Log Folder](TODO - Rifare immagine)
-
 ***
 
 # The Nipype folder
 
 The **Nipype folder** is the storage of the commands and the algorithm operations of each analysis.
-
-![SWANe Nipype Folder](TODO - Rifare immagine)
 
 > [!TIP]
 For those interested in more details about the operations of SWANe and the external libraries used (FSL, FreeSurfer, etc.), it is possible to read the full command launched by SWANe reading the file command.txt
@@ -73,5 +61,3 @@ The **Results folder** contains the outputs of all the completed **SWANe** analy
 This folder also stores the 3D Slicer scene file, if exported.
 
 Deleting this folder will disable the **Results subtab** for the referred subject.
-
-![SWANe Results Folder](https://github.com/LICE-dev/swane/assets/65612564/bc6f89b4-2dbf-4fdd-8ae5-06dff3dad3de)
