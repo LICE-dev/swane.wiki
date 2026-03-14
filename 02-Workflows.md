@@ -543,9 +543,9 @@ style results fill:#E6B0AA,stroke:#CD6155,stroke-width:3px,color:black
 - **Independent Components to estimate** specifies the number of ICs that MELODIC try to estimate from data.
 - **Threshold for mixture model estimation** is the threshold applied in the statistical mixture model (use 0.5 for alternative hypothesis or a greater value to exclude more false-positives).  
 - **ICA-AROMA denoising** enables denoising using ICA-AROMA algorithm[8].
-- TODO - Preference da integrare
+- TODO - Missing preferences, waiting to be included in the list
 
-![Workflow - Resting State fMRI](TODO - Immagine da fare)
+![Workflow - Resting State fMRI](https://github.com/user-attachments/assets/67a45caa-1342-444a-a0a4-6682ad54d430)
 
 ***
 
@@ -585,7 +585,7 @@ style results fill:#E6B0AA,stroke:#CD6155,stroke-width:3px,color:black
 - **Venous volume detection mode** specifies how **SWANe** tries to identify the venous volume (i.e.: magnitude images) of the phase contrast sequence.
 - **Threshold (%) for 3D Slicer Vein Segment** sets the threshold for 3D reconstruction in 3D Slicer scene, if the software is installed.
 
-![Workflow - Venous MRA](TODO - Rifare immagine)
+![Workflow - Venous MRA](https://github.com/user-attachments/assets/3d862785-32f5-4ed0-b106-3bf849f54108)
 
 ***
 
@@ -633,7 +633,7 @@ style results fill:#E6B0AA,stroke:#CD6155,stroke-width:3px,color:black
 - **Mesh oversampling factor for brain extraction** sets the surface remeshing resolution (higher = more detail, slower).
 - **Threshold (%) for 3D Slicer Vein Segment** sets the threshold for 3D reconstruction in 3D Slicer scene.
 
-![Workflow - Venous CT](TODO - Inserire immagine)
+![Workflow - Venous CT](https://github.com/user-attachments/assets/6f0355ea-c760-4b08-800b-4deadb9f9be0)
 
 ***
 
@@ -670,4 +670,4 @@ style results fill:#E6B0AA,stroke:#CD6155,stroke-width:3px,color:black
 - **Threshold for electrode identification** sets the threshold value for electode identification in Hounsfield Unit. If set to -1 **SWANe** will perform an automatic segmentation.
 - **Kernel dimension for brain mask erosion** sets the erosion dimension (in mm) of the brain mask. Increase this value if final electrode mask includes skull.
 
-![Workflow - Stereo-EEG CT](TODO - Inserire immagine)
+![Workflow - Stereo-EEG CT](https://github.com/user-attachments/assets/f97b31b2-7b6b-42b5-87d5-43e69f95a5f0)
