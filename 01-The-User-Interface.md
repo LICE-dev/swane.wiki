@@ -122,7 +122,7 @@ By selecting a single step of the workflow the User can visualize:
 - the execution time
 - the output file and/or statistics
 
-![Workflow - Step Info](TODO - INSERIRE IMMAGINE)
+![Workflow - Step Info](https://github.com/user-attachments/assets/5e7e73db-6e53-4730-8800-006229162eac)
 
 ***
 
@@ -164,7 +164,7 @@ The options that affect the performance of the analyses.
 - **Enable CUDA for GPUable commands** enables the use of the GPU computing if an NVIDIA GPU is available on the machine.
 - **GPU process limit per subject** is the maximum analysis steps each subject workflow can execute at the same time using the GPU (it should not exceed the number of physical GPU on the machine).
 
-![Application Settings - Performance settings](TODO - Cambiare immagine)
+![Application Settings - Performance settings](https://github.com/user-attachments/assets/cf5a354e-bf4b-450d-9aa2-9818ea88525b)
 
 ### Synth Tools
 To manage the usage of FreeSurfer Synth Tools.
@@ -173,7 +173,7 @@ WARNING! High performance but high RAM usage. **SWANe** will automatically disab
 - **Use SynthMorph registration** instead of FLIRT/FNIRT.
 - **Use Synth tools during recon-all**.
 
-![Application Settings - Synth Tools settings](TODO - Cambiare immagine)
+![Application Settings - Synth Tools settings](https://github.com/user-attachments/assets/ebe74fd6-d15e-4aea-bb2d-0c816484f888)
 
 ### Optional series
 Activates the workflow optional series for:
@@ -185,7 +185,7 @@ Activates the workflow optional series for:
 - Task fMRI
 - Resting State fMRI
 
-![Application Settings - Optional series](TODO - Cambiare immagine)
+![Application Settings - Optional series](https://github.com/user-attachments/assets/19642169-e15f-4522-8129-cba6159365e0)
 
 ### Mail settings
 The mail manager configuration window. It can be configured like any other mail client.
