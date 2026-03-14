@@ -543,7 +543,6 @@ style results fill:#E6B0AA,stroke:#CD6155,stroke-width:3px,color:black
 - **Independent Components to estimate** specifies the number of ICs that MELODIC try to estimate from data.
 - **Threshold for mixture model estimation** is the threshold applied in the statistical mixture model (use 0.5 for alternative hypothesis or a greater value to exclude more false-positives).  
 - **ICA-AROMA denoising** enables denoising using ICA-AROMA algorithm[8].
-- TODO - Missing preferences, waiting to be included in the list
 
 ![Workflow - Resting State fMRI](https://github.com/user-attachments/assets/67a45caa-1342-444a-a0a4-6682ad54d430)
 
