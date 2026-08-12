@@ -1,0 +1,4 @@
+interface:
+  display_name: "SWANe Wiki Maintainer"
+  short_description: "Keep the public SWANe wiki accurate"
+  default_prompt: "Use $swane-wiki-maintainer to update and validate the public SWANe documentation."
