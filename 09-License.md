@@ -16,4 +16,4 @@ OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 
 ----------
 
-This project includes subsection derived from other software, which licenses can be found in the 10-Nptice chapter
+This project includes subsection derived from other software, whose licenses can be found in the [[Notice|10-Notice]] chapter

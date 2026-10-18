@@ -6,3 +6,17 @@
 6. **Huppertz HJ, Wellmer J, Staack AM, Altenmüller DM, Urbach H, Kröll J.** Voxel-based 3D MRI analysis helps to detect subtle forms of subcortical band heterotopia. Epilepsia. 2008 May;49(5):772-85. doi: 10.1111/j.1528-1167.2007.01436.x. Epub 2007 Nov 28. PMID: 18047585.
 7. **Pascher B, Kröll J, Mothersill I, Krämer G, Huppertz HJ.** Automated morphometric magnetic resonance imaging analysis for the detection of periventricular nodular heterotopia. Epilepsia. 2013 Feb;54(2):305-13. doi: 10.1111/epi.12054. Epub 2013 Jan 18. PMID: 23330738.
 8. **Pruim RHR, Mennes M, van Rooij D, Llera A, Buitelaar JK, Beckmann CF.** ICA-AROMA: A robust ICA-based strategy for removing motion artifacts from fMRI data. Neuroimage. 2015 May 15;112:267-277. doi: 10.1016/j.neuroimage.2015.02.064. Epub 2015 Mar 11. PMID: 25770991.
+9. **Tustison NJ, Cook PA, Holbrook AJ, et al.** The ANTsX ecosystem for quantitative biological and medical imaging. Sci Rep. 2021;11:9068. [https://github.com/ANTsX](https://github.com/ANTsX)
+10. **Avants BB, Epstein CL, Grossman M, Gee JC.** Symmetric diffeomorphic image registration with cross-correlation: evaluating automated labeling of elderly and neurodegenerative brain. Med Image Anal. 2008;12(1):26-41.
+11. **Tustison NJ, Avants BB, Cook PA, et al.** N4ITK: improved N3 bias correction. IEEE Trans Med Imaging. 2010;29(6):1310-1320.
+12. **Avants BB, Tustison NJ, Wu J, Cook PA, Gee JC.** An open source multivariate framework for n-tissue segmentation with evaluation on public data. Neuroinformatics. 2011;9(4):381-400.
+13. **Tournier JD, Calamante F, Connelly A.** Robust determination of the fibre orientation distribution in diffusion MRI: non-negativity constrained super-resolved spherical deconvolution. NeuroImage. 2007;35(4):1459-1472.
+14. **Garyfallidis E, Côté MA, Rheault F, et al.** Recognition of white matter bundles using local and global streamline-based registration and clustering. NeuroImage. 2018;170:283-295. [https://dipy.org/](https://dipy.org/)
+15. **Yeh FC, Panesar S, Fernandes D, et al.** Population-averaged atlas of the macroscale human structural connectome and its network topology. NeuroImage. 2018;178:57-68.
+16. **Warrington S, Bryant K, Khrapitchev A, et al.** XTRACT: Standardised protocols for automated tractography. NeuroImage. 2020.
+17. **Abraham A, Pedregosa F, Eickenberg M, et al.** Machine learning for neuroimaging with scikit-learn. Front Neuroinform. 2014;8:14. [https://nilearn.github.io/](https://nilearn.github.io/)
+18. **Rorden C, Webster M, Drake C, et al.** niimath and fslmaths: replication as a method to enhance popular neuroimaging tools. Aperture Neuro. 2024.
+19. **Hoopes A, Mora JS, Dalca AV, et al.** SynthStrip: Skull-stripping for brain MRI. NeuroImage. 2022.
+20. **Hoffmann M, Hoopes A, Greve DN, et al.** Anatomy-aware and acquisition-agnostic joint registration with SynthMorph. Imaging Neurosci. 2024.
+21. **Billot B, Greve DN, Puonti O, et al.** SynthSeg: Segmentation of brain MRI scans of any contrast and resolution without retraining. Med Image Anal. 2023.
+22. **Beckmann CF, Smith SM.** Probabilistic independent component analysis for functional magnetic resonance imaging. IEEE Trans Med Imaging. 2004.

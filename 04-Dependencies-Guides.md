@@ -1,9 +1,15 @@
-Below some brief guides to help the User to install all the mandatory and optional dependencies of **SWANe**.
+Below some brief guides to help the User to install all the mandatory, recommended and optional dependencies of **SWANe**.
 
 > [!IMPORTANT]
 Each one of these dependencies are free and some of them are open-source.<br/>
 That means that there is rarely an assistance service to resolve the issues that can occur using the software.<br/>
 By the way it's always possible to find help and clarifications on the websites, official documentation and forums of the dependencies developing communities.
+
+> [!TIP]
+On Ubuntu and macOS the **[[SWANe installer|03-Getting-Started#quick-install-ubuntumacos]]** already installs Python, FSL (if you accept its license), Graphviz and all the Python packages. The guides below for these dependencies are needed only for a manual installation, while **FreeSurfer**, the **Matlab Runtime** and **3D Slicer** must always be installed separately.
+
+> [!NOTE]
+Several external tools used by **SWANe** are licensed for non-clinical, non-commercial use only. At the first launch **SWANe** asks to accept the license of each detected tool (see **[[Third-party licenses|01-The-User-Interface#third-party-licenses]]**).
 
 ***
 
@@ -18,23 +24,34 @@ Before trying to install Python3, check your Python Version in a terminal window
 ```
 python3 --version
 
-Python 3.10
+Python 3.12
 ```
 
-If Python3 is missing or its version is \< 3.10, install Python 3.10 following the instructions below:
+If Python3 is missing or its version is \< 3.12, install Python 3.12 following the instructions below:
 
 ### Ubuntu
 [**External Full Guide**](https://realpython.com/installing-python/#how-to-install-python-on-linux)
 
 ```
 sudo apt update
-sudo apt install python3.10 python3-pip
+sudo apt install python3.12 python3.12-venv python3-pip
 ```
+
+> [!NOTE]
+Python 3.12 is the default Python version starting from Ubuntu 24.04. On older Ubuntu versions it may be necessary to add a repository providing Python 3.12 (e.g.: the [deadsnakes PPA](https://launchpad.net/~deadsnakes/+archive/ubuntu/ppa)).
 
 ### macOS
 [**External Full Guide**](https://realpython.com/installing-python/#how-to-install-python-on-macos)
 
 Download the installer from this [link](https://www.python.org/downloads/macos/) and launch it.
+
+> [!IMPORTANT]
+On macOS with Intel CPU, use a Conda environment as described in the **[[Getting Started|03-Getting-Started#swane-on-macos-with-intel-cpu]]** section.
+
+### Windows
+[**Official Guide**](https://docs.python.org/3.12/using/windows.html)
+
+Download the Python 3.12 installer for Windows from this [link](https://www.python.org/downloads/windows/) and launch it. Then follow the **[[Windows installation|03-Getting-Started#windows-installation]]** instructions.
 
 ***
 
@@ -57,53 +74,41 @@ python3 -m ensurepip --upgrade
 
 ***
 
-# Dmc2niix
+# Python neuroimaging packages
 
-[Dcm2niix](https://github.com/rordenlab/dcm2niix) is designed to convert neuroimaging data from the DICOM format to the Nifti format.
+The following mandatory dependencies are Python packages installed automatically together with **SWANe**: no manual installation is needed.
 
-Many scientific tools expect medical images to be stored in the Nifti format, much simpler than the DICOM format. That's why dcm2niix is one of the mandatory dependencies of SWANe.
-
-### Ubuntu
-[**Official Guide**](/Users/annaelisabettavaudano/Downloads/Ubuntu)
-
-On a terminal window launch the following command:
-
-```
-sudo apt install dcm2niix
-```
-
-### macOS
-[**Official Guide**](https://github.com/rordenlab/dcm2niix#:~:text=cmake%20pkg%2Dconfig-,MacOS,-%3A%20brew%20install)
-
-On a terminal window launch the following command:
-
-```
-sudo port install dcm2niix
-```
+- [**dcm2niix**](https://github.com/rordenlab/dcm2niix) converts the DICOM images to the Nifti format.
+- [**niimath**](https://github.com/rordenlab/niimath) performs the image maths operations.
+- [**antspyx**](https://github.com/antsx/antspy) (ANTs) performs the registrations, the bias field correction and the Atropos tissue segmentation.
+- [**antspynet**](https://github.com/antsx/antspynet) performs the deep-learning brain extraction.
+- [**dipy**](https://dipy.org/) performs the dipy tractography engine analyses.
+- [**nilearn**](https://nilearn.github.io/) performs the Python task fMRI engine analyses.
 
 > [!NOTE]
-The command above is using MacPorts (port command).<br />
-You can use another macOS package manager, but for this dependency we suggest that you use MacPorts.
-
-> [!TIP]
-If you have difficulty installing dcm2niix via MacPorts, you can download and execute the latest Mac Package Installer (.pkg file) from the official [GitHub Releases](https://github.com/rordenlab/dcm2niix/releases) webpage.
+The antspynet models, the TemplateFlow templates and the dipy HCP842 bundle atlas (about 650 MB) are downloaded at the first workflow generation that needs them.
 
 ***
 
 # FSL
 
-[FSL](https://fsl.fmrib.ox.ac.uk/fsl/fslwiki/FSL) is a comprehensive library of analysis tools for FMRI, MRI and DTI brain imaging data.
+[FSL](https://fsl.fmrib.ox.ac.uk/fsl/docs/) is a comprehensive library of analysis tools for FMRI, MRI and DTI brain imaging data.
 
-It's one of the mandatory dependencies of SWANe.
+FSL is a recommended dependency of SWANe: it is required by the Resting State fMRI analysis and by the FSL processing engines (BET, FLIRT/FNIRT, XTRACT/probtrackx2, FAST, FEAT). Without FSL, SWANe uses its default processing engines. The minimum supported version is **6.0.7.8**.
+
+> [!NOTE]
+FSL is not available on Windows (see **[[SWANe on Windows|05-SWANe-on-Windows]]**).
 
 > [!WARNING]
-FSL is heavy software, the installation could take time.<br/>
-Some of the oldest 6.0.5.X versions encounter issues with the Robust parameter of BET. To avoid them, please install the recommended FSL version (6.0.6).
+FSL is heavy software, the installation could take time.
+
+> [!IMPORTANT]
+FSL is free for non-commercial use only: read its [license](https://fsl.fmrib.ox.ac.uk/fsl/docs/license.html) before installing it.
 
 ### Ubuntu
-[**Official Guide**](https://fsl.fmrib.ox.ac.uk/fsl/fslwiki/FslInstallation#Installing_FSL)
+[**Official Guide**](https://fsl.fmrib.ox.ac.uk/fsl/docs/install/linux.html)
 
-Download the installer script from this [link](http://fsl.fmrib.ox.ac.uk/fsldownloads), open a terminal window and launch the following command:
+Download the installer script from this [link](https://fsl.fmrib.ox.ac.uk/fsldownloads_registration), open a terminal window and launch the following command:
 
 ```
 cd ~/Downloads
@@ -113,9 +118,9 @@ python3 fslinstaller.py
 Logout and login to start using FSL.
 
 ### macOS
-[**Official Guide**](https://fsl.fmrib.ox.ac.uk/fsl/fslwiki/FslInstallation#Installing_FSL)
+[**Official Guide**](https://fsl.fmrib.ox.ac.uk/fsl/docs/install/macos.html)
 
-Download the installer script from this [link](http://fsl.fmrib.ox.ac.uk/fsldownloads), open a terminal-window and launch the following command:
+Download the installer script from this [link](https://fsl.fmrib.ox.ac.uk/fsldownloads_registration), open a terminal-window and launch the following command:
 
 ```
 cd ~/Downloads
@@ -123,6 +128,9 @@ python3 fslinstaller.py
 ```
 
 Logout and login to start using FSL.
+
+> [!TIP]
+If FSL is installed but the **SWANe** Home tab reports a locale error, see the **[[Missing locale|03-Getting-Started#missing-locale]]** troubleshot.
 
 ***
 
@@ -130,13 +138,16 @@ Logout and login to start using FSL.
 
 [FreeSurfer](https://surfer.nmr.mgh.harvard.edu/fswiki/FreeSurferWiki) is a software package for the analysis and visualization of structural and functional neuroimaging data from cross-sectional or longitudinal studies.
 
-If FreeSurfer is available on your system, SWANe can run recon-all cortical reconstruction process.
+FreeSurfer is a recommended dependency of SWANe: if it is available on your system, SWANe can run the recon-all cortical reconstruction process, the SynthSeg cortical parcellation and the segmentation of the hippocampal substructures. FreeSurfer is not available on Windows.
+
+> [!IMPORTANT]
+FreeSurfer requires a free license key: [register](https://surfer.nmr.mgh.harvard.edu/registration.html) and save the received **license.txt** file in the FreeSurfer installation folder. The **SWANe** Home tab warns if the license key is missing.
 
 Download the right version from this [link](https://surfer.nmr.mgh.harvard.edu/fswiki/rel7downloads) and follow the configuration instructions below.
 
 > [!NOTE]
 Starting from version 8.1 FreeSurfer includes new Synth tools, that greatly improve the speed workflow execution using Deep Learning algorithms.
-**SWANe** will automatically use them only if your PC has enough RAM (at least 15 GB).
+**SWANe** allows their use only if enough RAM is allocated to each subject (on Linux at least 14 GB for SynthSeg and SynthMorph and 20 GB for the Synth recon-all; more on macOS, where we do not recommend them).
 
 ### Ubuntu
 [**Official Guide**](https://surfer.nmr.mgh.harvard.edu/fswiki/FS7_linux)
@@ -154,11 +165,11 @@ Remember to save the path configuration of FreeSurfer in your user terminal .pro
 By default, the Ubuntu hidden profile file is **$HOME/.profile**. If you are using another shell, just apply these configurations in the relative profile configuration file.<br/>
 Check this [guide](https://surfer.nmr.mgh.harvard.edu/fswiki/LinuxInstall) for further details.
 
-Open it with a text editor (by default, macOS uses **GNOME Text Editor**) and follow the example below, replacing the path with your current FreeSurfer installation path. By default, it should be something like **/home/freesurfer**:
+Open it with a text editor (by default, Ubuntu uses **GNOME Text Editor**) and follow the example below, replacing the path with your current FreeSurfer installation path. By default, it should be something like **/home/freesurfer**:
 
 ```
-export FREESURFER\_HOME=$HOME/freesurfer
-source $FREESURFER\_HOME/SetUpFreeSurfer.sh
+export FREESURFER_HOME=$HOME/freesurfer
+source $FREESURFER_HOME/SetUpFreeSurfer.sh
 ```
 
 > [!WARNING]
@@ -263,7 +274,9 @@ We recommend you to use the automatic error fixing option.
 
 [3D Slicer](https://www.slicer.org/) is a software for visualization, processing, segmentation, registration and analysis of medical, biomedical and other 3D images and meshes and for planning and navigating image-guided processes.
 
-If Slicer is available, SWANe will export workflow outputs in a complete and ready-to-use multimodal scene and will generate 3D models for better visualization of analysis results.
+3D Slicer is a recommended dependency of SWANe: if it is available, SWANe will export workflow outputs in a complete and ready-to-use multimodal scene and will generate 3D models for better visualization of analysis results. 3D Slicer is also required by the Venous CT analysis.
+
+SWANe searches for the 3D Slicer installation automatically. If 3D Slicer is installed in a non-standard location, set its executable in the **3D Slicer path** option of the **[[Application Settings|01-The-User-Interface#global-settings]]**.
 
 Download the right version from this [link](https://download.slicer.org/), then follow the configuration instructions below.
 
@@ -284,7 +297,7 @@ sudo apt install libpulse-dev libnss3 libglu1-mesa
 sudo apt install --reinstall libxcb-xinerama0
 ```
 
-**SWANe** will try to install some additional extensions at the start.
+**SWANe** will try to install the required extensions automatically.
 If the automatic installation fails, please install the following extensions:
 - **SlicerFreeSurfer**
 - **SurfaceWrapSolidify**
@@ -296,7 +309,15 @@ If the automatic installation fails, please install the following extensions:
 
 Drag the Slicer application (Slicer.app) to a location of your choice (usually the Applications folder).
 
-Install the **SlicerFreeSurfer** Extension.
+If the automatic installation fails, please install the **SlicerFreeSurfer** and **SurfaceWrapSolidify** extensions with the 3D Slicer Extensions Manager.
+
+### Windows
+[**Official Guide**](https://slicer.readthedocs.io/en/latest/user_guide/getting_started.html#windows)
+
+[Download](https://download.slicer.org/) and launch the Windows installer.
+
+> [!NOTE]
+On Windows the 3D Slicer integration is best-effort. If **SWANe** does not find 3D Slicer, set the path of `Slicer.exe` in the **3D Slicer path** option of the **[[Application Settings|01-The-User-Interface#global-settings]]**.
 
 ***
 
@@ -306,7 +327,7 @@ Install the **SlicerFreeSurfer** Extension.
 
 **SWANe** uses Graphviz to visualize the analysis workflows as flowcharts.
 
-This dependency is optional.
+This dependency is optional: without it, the workflow charts are not displayed in the **Workflow execution** subtab.
 
 ### Ubuntu
 [**Official Guide**](https://graphviz.org/download/#linux)
@@ -334,3 +355,12 @@ sudo port install graphviz
 
 > [!TIP]
 Homebrew may encounter some compatibility issues. We recommend you to use [Port](https://www.macports.org/) for Graphviz installation.
+
+### Windows
+[**Official Guide**](https://graphviz.org/download/#windows)
+
+Download and launch the Windows installer, and choose to add Graphviz to the system `PATH` during the installation. Alternatively, from a PowerShell window:
+
+```
+winget install graphviz
+```

@@ -1,6 +1,6 @@
 > [!TIP]
 Some of **SWANe** analyses can be expensive in terms of resources, especially with high-resolution series.<br/>
-We suggest using a PC with at least a 4-Core CPU and 8 GB RAM.
+We suggest using a PC with at least a 4-Core CPU and 8 GB RAM. Some processing engines need more RAM per subject (e.g.: 5 GB for the antspynet brain extraction, 6 GB for the dipy tractography and the Python task fMRI engines, 14 GB or more for the FreeSurfer Synth tools).
 
 # Suggested OS Versions
 
@@ -12,10 +12,17 @@ Other Linux Distros with the required dependencies can run SWANe, but this guide
 
 ### macOS
 
-**SWANe** is developed and optimized for **macOS \> 12.5.XX**.
+**SWANe** is developed and optimized for **macOS \> 12.5.XX**, on both Apple Silicon and Intel CPUs.
+
+> [!IMPORTANT]
+On **macOS with Intel CPU**, TensorFlow (required by antspynet) is not available on PyPI: use the [installer](#quick-install-ubuntumacos), which installs it from conda-forge, or follow the [manual instructions](#swane-on-macos-with-intel-cpu).
+
+### Windows
+
+**SWANe** can run natively on **Windows 10/11** with **experimental** support: FSL and FreeSurfer are not available on Windows, so only the analyses and the processing engines that do not need them can be used, and the 3D Slicer integration is best-effort. To use all the **SWANe** analyses on Windows, run it in the Windows Subsystem for Linux (WSL). See the **[[SWANe on Windows|05-SWANe-on-Windows]]** section.
 
 > [!TIP]
-Installing some of these dependencies can be tricky. If you are unfamiliar with Mac or Linux operating systems we recommend you to read the Dependency Installation Guides section for a complete installation guide.
+Installing some of these dependencies can be tricky. If you are unfamiliar with them, we recommend you to read the **[[Dependencies Guides|04-Dependencies-Guides]]** section for a complete installation guide.
 
 ***
 
@@ -23,19 +30,27 @@ Installing some of these dependencies can be tricky. If you are unfamiliar with 
 
 | **Software** | **Minimum Version** | **Official Installation Guide** |
 | --- | --- | --- |
-| [python](https://www.python.org/) | [3.10](https://www.python.org/downloads/) |   |
-| [dcm2niix](https://github.com/rordenlab/dcm2niix) | [1.0.20220720](https://github.com/rordenlab/dcm2niix/tree/v1.0.20220720) | [Link](https://github.com/rordenlab/dcm2niix#install) |
-| [fsl](https://fsl.fmrib.ox.ac.uk/fsl/fslwiki/) | [6.0.6](https://fsl.fmrib.ox.ac.uk/fsl/fslwiki/FslInstallation) | [Link](https://fsl.fmrib.ox.ac.uk/fsl/fslwiki/FslInstallation#Installing_FSL) |
+| [python](https://www.python.org/) | [3.12](https://www.python.org/downloads/) |   |
+
+The other mandatory dependencies shown in the **SWANe** Home tab (**dcm2niix**, **antspyx**, **antspynet**, **dipy** and **nilearn**) are Python packages installed automatically together with **SWANe**. With them, **SWANe** can run all the analyses with the default processing engines, except the Resting State fMRI and the FreeSurfer analysis.
 
 ***
+
+# Recommended Dependencies
+
+| **Software** | **Minimum Version** | **Official Installation Guide** | **Note** |
+| --- | --- | --- | --- |
+| [fsl](https://fsl.fmrib.ox.ac.uk/fsl/docs/) | [6.0.7.8](https://fsl.fmrib.ox.ac.uk/fsl/docs/install/index.html) | [Link](https://fsl.fmrib.ox.ac.uk/fsl/docs/install/index.html) | Required by the Resting State fMRI analysis and the FSL processing engines. Not available on Windows |
+| [FreeSurfer](https://surfer.nmr.mgh.harvard.edu/) | [7.3.2](https://github.com/freesurfer/freesurfer/tree/v7.3.2) | [Linux](https://surfer.nmr.mgh.harvard.edu/fswiki/FS7_linux) - [macOS](https://surfer.nmr.mgh.harvard.edu/fswiki/FS7_mac) | Use 8.1.0 for Synth tools. Not available on Windows |
+| [3D Slicer](https://www.slicer.org/) | [5.2.1](https://www.slicer.org/wiki/Documentation/Nightly/FAQ/General#Where_can_I_download_Slicer.3F) | [Linux](https://slicer.readthedocs.io/en/latest/user_guide/getting_started.html#linux) - [macOS](https://slicer.readthedocs.io/en/latest/user_guide/getting_started.html#mac) - [Windows](https://slicer.readthedocs.io/en/latest/user_guide/getting_started.html#windows) | Best-effort on Windows |
+
+The [installer](#quick-install-ubuntumacos) installs Python 3.12 and, if you accept its license, a minimal FSL.
 
 # Optional Dependencies
 
 | **Software** | **Minimum Version** | **Official Installation Guide** | **Note** |
 | --- | --- | --- | --- |
-| [FreeSurfer](https://surfer.nmr.mgh.harvard.edu/) | [7.3.2](https://github.com/freesurfer/freesurfer/tree/v7.3.2) | [Linux](https://surfer.nmr.mgh.harvard.edu/fswiki/FS7_linux) - [macOS](https://surfer.nmr.mgh.harvard.edu/fswiki/FS7_mac) | Use 8.1.0 for Synth tools |
-| [3D Slicer](https://www.slicer.org/) | [5.2.1](https://www.slicer.org/wiki/Documentation/Nightly/FAQ/General#Where_can_I_download_Slicer.3F) | [Linux](https://slicer.readthedocs.io/en/latest/user_guide/getting_started.html#linux) - [macOS](https://slicer.readthedocs.io/en/latest/user_guide/getting_started.html#mac) |   |
-| [graphviz](https://graphviz.org/) | [0.2.2](https://github.com/graphp/graphviz/tree/v0.2.2) | [Linux](https://graphviz.org/download/#linux) - [macOS](https://graphviz.org/download/#mac) |   |
+| [graphviz](https://graphviz.org/) | [0.2.2](https://github.com/graphp/graphviz/tree/v0.2.2) | [Linux](https://graphviz.org/download/#linux) - [macOS](https://graphviz.org/download/#mac) - [Windows](https://graphviz.org/download/#windows) | Used only to draw the workflow charts |
 
 ***
 
@@ -43,118 +58,145 @@ Installing some of these dependencies can be tricky. If you are unfamiliar with 
 
 **SWANe** uses the following Python Packages:
 - networkx == 3.4.2
-- nipype == 1.10.0
+- nipype == 1.12.0
 - PySide6
-- pydicom == 3.0.1
-- configparser \<= 7.1.0
+- pydicom == 3.0.2
 - psutil == 7.0.0
-- swane_supplement \>= 0.1.2
-- matplotlib == 3.10.1
+- matplotlib \>= 3.10.1,\<3.11
 - nibabel \>= 5.3.0,\<6
+- nitransforms \>= 25.1.0
+- dcm2niix \>= 1.0.20241211,\<= 1.0.20260724
+- niimath == 1.0.20260924
 - packaging
 - PySide6_VerticalQTabWidget == 0.0.3
-- numpy == 2.2.4
+- dipy == 1.12.1
+- dicom-sequence-classifier == 1.0.5
+- ica_aroma_py == 0.1.4
+- nilearn == 0.10.4
+- scikit-learn \>= 1.5.0
+- antspyx \>= 0.6.2 (0.6.1 on macOS with Intel CPU)
+- antspynet \>= 0.3.2
+- tensorflow \>= 2.20.0 (to be installed with Conda on macOS with Intel CPU)
+- certifi
+- numpy \>= 2.2.0
 - cryptography
-- dicom-sequence-classifier == 1.0.4
-- ica-aroma-py == 0.1.2
+- threadpoolctl == 3.6.0
+- filelock \>= 3.20.3,\<4
+- templateflow \>= 24.0.0
+- vtk
 
 > [!NOTE]
 In case your environment lacks some of the above packages in the required version, **SWANe** installation process will retrieve them.
 
 > [!NOTE]
-**swane_supplement** is a **SWANe** companion package for the assets management (ie: templates, images, protocols files).
+The templates, the antspynet models and the dipy bundle atlas are not included in the installation: **SWANe** downloads them at the first workflow generation, so an internet connection is required at that time.
 
-## Package/Software Installation Order
+***
 
-Below the recommend software/package installation order to make sure SWANe works properly:
+# SWANe Installation
+
+On Ubuntu and macOS the recommended installation method is the **SWANe installer**, which builds a complete and isolated **SWANe** environment with a single command. The [manual installation](#manual-installation) with pip remains available as an alternative.
+
+> [!NOTE]
+The installer does not install **FreeSurfer**, the **Matlab Runtime for FreeSurfer** and **3D Slicer**: install them separately following the **[[Dependencies Guides|04-Dependencies-Guides]]**, before or after **SWANe**.
+
+## Quick install (Ubuntu/macOS)
+
+On a terminal launch the following command:
+
+```
+curl -fsSL https://raw.githubusercontent.com/LICE-dev/swane/main/installer/install_swane.sh | bash
+```
+
+At the end, open a new terminal and launch **SWANe** with the `swane` command (see **[[SWANe Executing|03-Getting-Started#swane-executing]]**).
+
+> [!IMPORTANT]
+FSL is free for non-commercial use only, under its own [license](https://fsl.fmrib.ox.ac.uk/fsl/docs/license.html): installing it means accepting that license. Before installing FSL, the installer links its license and installs FSL only if you type `yes`.
+
+> [!NOTE]
+Run the installer from a terminal where no conda environment whose name starts with `swane` (e.g.: `swane-env`) is active: otherwise it stops before changing anything and asks you to run `conda deactivate` (or to open a new terminal). On a Mac, do not run it from a terminal running under Rosetta.
+
+### What the installer does
+
+- **conda**: reuses your existing conda or, if none is found, installs [Miniforge](https://conda-forge.org/download/) in `~/miniforge3` (a fixed, checksum-verified release). It never runs `conda init`, does not change `~/.condarc` and never uses the conda `defaults` channel.
+- **swane-env**: creates a Python 3.12 conda environment named `swane-env` with **SWANe** and all its Python dependencies (dcm2niix included), Graphviz if it is not already available and, on Intel Macs, TensorFlow from conda-forge.
+- **swane-fsl** (optional): installs a minimal FSL (the oldest release supported by **SWANe**, currently 6.0.7.8) in its own conda environment, and makes it available to **SWANe** only while `swane-env` is active. An FSL already installed on your computer is reused if it is recent enough. Without FSL (`--no-fsl`, or if you do not accept its license) **SWANe** works with its default processing engines, but the Resting State fMRI analysis and the FSL engines are not available.
+- **Ubuntu system packages**: on Linux with `apt`, it asks once for `sudo` to install the system packages needed by 3D Slicer, `tcsh` and `unzip` (needed by FreeSurfer) and the `en_US.UTF-8` locale. If you answer no, nothing runs with `sudo` and the final summary lists the commands to run yourself.
+- **Launcher**: creates the `swane` launcher in `~/.local/bin` and, if that folder is not in your `PATH`, adds it in one startup file of your shell (`~/.zshrc`, `~/.bashrc` on Linux, `~/.bash_profile` on macOS), inside a block delimited by `# >>> SWANe installer >>>`. A previous `~/.local/bin/swane` not created by the installer (e.g.: from an old `pip install --user swane`) is renamed to `~/.local/bin/swane.bk`.
+
+> [!TIP]
+You don't need to activate `swane-env`: the `swane` launcher does it by itself. If you activate it by hand (`conda activate swane-env`), run `conda deactivate` before activating another environment in the same terminal.
+
+### Installer options
+
+Options can be passed after `bash -s --`, for example:
+
+```
+curl -fsSL https://raw.githubusercontent.com/LICE-dev/swane/main/installer/install_swane.sh | bash -s -- --yes --no-fsl
+```
+
+| **Option** | **Effect** |
+| --- | --- |
+| `--yes` | Answer yes to every prompt except the FSL license (including the Linux `sudo` question). |
+| `--accept-fsl-license` | Accept the FSL license without prompting. |
+| `--no-fsl` | Do not install or configure FSL (an FSL already configured in `swane-env` is kept). |
+| `--swane-spec SPEC` | What to install as **SWANe**, passed to `pip install -U` (default: the latest release on PyPI). Accepted forms: a PyPI version (`swane==0.2.5`), a local folder, a git URL, a wheel file. **SWANe** 0.2.5 or newer is required. |
+| `--miniforge-prefix DIR` | Where to install Miniforge when no conda is found (default: `~/miniforge3`). |
+| `-h`, `--help` | Show the help and exit. |
+
+### Uninstall
+
+To remove everything the installer created, use the conda shown on the `SWANe installer: conda` line of the installer summary (below, the default Miniforge one):
+
+```
+~/miniforge3/bin/conda env remove -n swane-env
+~/miniforge3/bin/conda env remove -n swane-fsl
+rm ~/.local/bin/swane
+rm -f ~/.local/share/applications/swane.desktop ~/.local/share/swane/swane-launcher.sh
+```
+
+Then delete the block from `# >>> SWANe installer >>>` to `# <<< SWANe installer <<<` in your shell startup file and, if you no longer need it, the Miniforge folder (`~/miniforge3`).
+
+## Manual installation
+
+If you prefer not to use the installer, install the [mandatory dependencies](#mandatory-dependencies) and **SWANe** by hand. Below the recommended installation order:
 
 - Python
 - Pip
-- Dcm2niix
-- FSL
+- FSL (recommended)
 - FreeSurfer
 - Matlab Runtime for FreeSurfer
 - 3D Slicer
 - Graphviz
 - SWANe
 
-***
-
-# SWANe Installation
-
-### Ubuntu/macOS
-
-On a terminal launch the following command:
+We recommend installing **SWANe** inside a [Python virtual environment](#swane-virtual-environment), to avoid conflicts with other Python packages of your system. Then, on a terminal, launch the following command:
 
 ```
-pip3 install swane --break-system-packages
+pip3 install swane
 ```
 
 > [!IMPORTANT]
 Starting from Ubuntu 23.04 **apt** is the default package manager for python libraries.<br/>
-**SWANe** is published only on **PyPi**, therefore it's necessary to allow the **pip** installation command with the argument **––break-system-packages**, as shown above.<br/>
-This is not necessary for previous Ubuntu versions.
+**SWANe** is published only on **PyPi**: if you install it outside a virtual environment, it's necessary to allow the **pip** installation command with the argument **––break-system-packages**:<br/>
+`pip3 install swane --break-system-packages`
 
-## Scipy error with Apple Silicon mac
+### SWANe on macOS with Intel CPU
 
-During **SWANe** installation with pip, the following error may occur on hardware with Apple Silicon CPU:
-
-```
-pip3 install swane
-[…]
-error: metadata-generation-failed
-```
-
-To fix it, you can install Scipy manually with Homebrew before SWANe, using the following command:
+On macOS with Intel CPU, PyPI does not provide TensorFlow for this architecture and pip would try to compile it from source (which takes hours). For a manual installation, create a [Conda](https://conda-forge.org/download/) environment and install TensorFlow from conda-forge before **SWANe** (the installer does it automatically):
 
 ```
-brew install scipy
+conda create -n swane_env python=3.12
+conda activate swane_env
+conda install -c conda-forge "tensorflow>=2.18"
+pip install swane
 ```
 
-***
-
-# SWANe Executing
-
-### Ubuntu/macOS
-
-On a terminal window launch the following command:
-
-```
-python3 -m swane
-```
-
-## Ubuntu Freesurfer and tcsh
-
-After the installation of FreeSurfer, the following error may occur at SWANe launching:
-
-$ /usr/local/freesurfer/bin/recon-all: /bin/tcsh: badinterpreter: No such file or directory
-
-To solve it, launch the following installation command.
-
-```
-sudo apt install tcsh
-```
-
-***
-
-# SWANe Updating
-
-### Ubuntu/macOS
-
-On a terminal window launch the following command:
-
-```
-pip3 install --upgrade swane --break-system-packages
-```
-
-***
-
-# SWANe Virtual Environment
-During the installation of **SWANe** you may encour in dependency conflicts, expecially if on your OS there are different python environments (for example if you've installed Anaconda).
+### SWANe Virtual Environment
+During the manual installation of **SWANe** you may encounter dependency conflicts, especially if on your OS there are different python environments (for example if you've installed Anaconda).
 To avoid module conflict problems, we suggest you to consider the creation of a Python virtual environment for the execution of **SWANe** .
 
 A [Python virtual environment](https://docs.python.org/3/library/venv.html) is a self-contained directory that allows you to maintain separate and isolated settings and dependencies for different Python projects. This ensures that each project can have its own versions of libraries and modules, without interfering with those required by other projects.
-By using a virtual environment, you can manage project-specific package installations independently of the global Python environment installed on your system.
 
 The creation and the configuration of a virtual environment is quite simple. Just follow these steps:
 - Open your terminal and deactivate all the previous already active virtual environments with the following command (or equivalent, based on your OS and python3 version):
@@ -163,10 +205,10 @@ The creation and the configuration of a virtual environment is quite simple. Jus
 deactivate
 ```
 
-- Launch the virtual environment creation command. You can customize the virtual environment name as you wish:
+- Launch the virtual environment creation command with Python 3.12 or newer. You can customize the virtual environment name as you wish:
 
 ```
-python3 -m venv swane_env
+python3.12 -m venv $HOME/swane_env
 ```
 
 - Activate the **SWANe** virtual environment. You will see a prefix at the beginning of your terminal command line containing the name of the activated virtual environment (in our example: swane_env):
@@ -196,9 +238,114 @@ echo "python3 -m swane" >> run_swane.sh
 chmod +x run_swane.sh
 ```
 
+## Windows installation
+
+> [!WARNING]
+Windows support is **experimental**: FSL and FreeSurfer are not available, so the Resting State fMRI, the FreeSurfer analysis and the FSL processing engines cannot be used, and the 3D Slicer integration is best-effort. For a complete installation use the Windows Subsystem for Linux (see **[[SWANe on Windows|05-SWANe-on-Windows]]**).
+
+The installer is not available on Windows. Install **SWANe** manually in a Python virtual environment:
+
+- Install [Python 3.12](https://www.python.org/downloads/windows/) for Windows (the installer from python.org also installs the `py` launcher).
+- Open a **PowerShell** window and create the virtual environment:
+
+```
+py -3.12 -m venv $HOME\swane_env
+```
+
+- Activate it and install **SWANe**:
+
+```
+& $HOME\swane_env\Scripts\Activate.ps1
+python -m pip install swane
+```
+
+> [!NOTE]
+If PowerShell refuses to run the activation script, allow local scripts for your user with `Set-ExecutionPolicy -Scope CurrentUser RemoteSigned`, or use the Command Prompt and run `%USERPROFILE%\swane_env\Scripts\activate.bat` instead.
+
+- OPTIONAL: install [Graphviz](https://graphviz.org/download/#windows) and [3D Slicer](https://download.slicer.org/) for Windows.
+
+> [!IMPORTANT]
+The main working directory path and the subject names cannot contain blank spaces: choose, for example, `C:\SWANe` and not a folder under `C:\Users\Your Name\...` if your user name contains a blank space.
+
+***
+
+# SWANe Executing
+
+### Ubuntu/macOS
+
+If you installed **SWANe** with the installer, open a terminal window and launch the following command:
+
+```
+swane
+```
+
+If you installed **SWANe** manually, launch it (with its virtual environment activated, if any) with:
+
+```
+python3 -m swane
+```
+
+### Windows
+
+Open a PowerShell window, activate the **SWANe** virtual environment and launch it:
+
+```
+& $HOME\swane_env\Scripts\Activate.ps1
+swane
+```
+
+> [!NOTE]
+At the first launch **SWANe** asks to accept the licenses of the detected external tools (see **[[Third-party licenses|01-The-User-Interface#third-party-licenses]]**).
+
+***
+
+# SWANe Updating
+
+When a new version is available, **SWANe** shows a message in the main window.
+
+### Installer
+
+Launch again the same installer command used for the installation: it updates the existing installation.
+
+```
+curl -fsSL https://raw.githubusercontent.com/LICE-dev/swane/main/installer/install_swane.sh | bash
+```
+
+### Manual installation
+
+On a terminal window (with the **SWANe** virtual environment activated, if any) launch the following command:
+
+```
+pip3 install --upgrade swane
+```
+
+On Windows, with the **SWANe** virtual environment activated:
+
+```
+python -m pip install --upgrade swane
+```
+
+> [!NOTE]
+After an update, **SWANe** may reset the application preferences to the new defaults.
+
 ***
 
 # Troubleshots
+
+> [!NOTE]
+On Ubuntu the installer already installs the system packages and the locale described in the following troubleshots (if you allow the `sudo` step). They are mostly useful for manual installations.
+
+## Ubuntu Freesurfer and tcsh
+
+After the installation of FreeSurfer, the following error may occur at SWANe launching:
+
+$ /usr/local/freesurfer/bin/recon-all: /bin/tcsh: badinterpreter: No such file or directory
+
+To solve it, launch the following installation command.
+
+```
+sudo apt install tcsh
+```
 
 ## Install thir party libraries in Mac OS
 
@@ -218,19 +365,11 @@ In order to allow them to be installed you should follow this steps:
 
 For more information about privacy and security for macos please look at https://support.apple.com/en-us/102445
 
-## SWANe and Conda
+## SWANe and the FSL Python
 
-**Conda** is a a package and environment management system, widely used for Python and R.
+FSL and FreeSurfer install their own Python interpreters. **SWANe** must be executed with its own Python 3.12 environment (the `swane-env` created by the installer, or your virtual environment), never with the FSL (**fslpython**) or FreeSurfer (**fspython**) ones. The installer takes care of this: the `swane` launcher always uses `swane-env`, and only the FSL command wrappers are added to its `PATH`.
 
-Conda uses its own environment and its own python interpreter for the execution of packages and software, and it is often set as the default environment in the terminal window of the OS after its installation.
-
-Currently, there is no **SWANe** version compatible with the Conda environment due to a known issue with FSL and some of its functions (e.g.: the BET function).
-
-We're working on it, but in the meantime, to make sure **SWANe** can work properly, you can launch the SWANe installation command outside the Conda environment to execute it without using the Conda python interpreter.
-
-To point the right Python interpreter, you can specify its full path in the installation and launch command of **SWANe**.
-
-After the installation, you can also create a customized alias to make it easier to start **SWANe**.
+If **SWANe** detects that it was started with the FSL Python, because of a conflict between the FSL and FreeSurfer configurations in your shell profile, it shows an alert window and can fix the configuration file automatically (see **[[FreeSurfer/FSL conflict with Python|04-Dependencies-Guides#freesurferfsl-conflict-with-python]]**).
 
 ## Missing liblxml2
 
@@ -245,16 +384,6 @@ On a terminal window launch the following command:
 ```
 sudo apt install python3-lxml
 ```
-
-### macOS
-
-On a terminal window launch the following command:
-
-```
-sudo port install py27-lxml
-```
-
-If you haven't already done it, your OS will ask you to install **Xcode**.
 
 ## Missing OpenGL packages
 
@@ -271,7 +400,7 @@ qt.qpa.plugin could not load the Qt platform plugin "xcb" in "" even though it w
 On a terminal window launch the following command:
 
 ```
-sudo apt-get install '^libxcb.*-dev' libx11-xcb-dev libglu1-mesa-dev libxrender-dev libxi-dev libxkbcommon-dev libxkbcommon-x11-dev
+sudo apt-get install '^libxcb.*-dev' libx11-xcb-dev libglu1-mesa-dev libxrender-dev libxi-dev libxkbcommon-dev libxkbcommon-x11-dev libegl1
 ```
 
 if the problem persists after the OpenGL packages installation, and the launch of SWANe returns an error like this:
@@ -280,7 +409,7 @@ if the problem persists after the OpenGL packages installation, and the launch o
 qt.qpa.plugin: Could not load the Qt platform plugin "wayland" in "" even though it was found.
 ```
 
-it's necessary tu update the **.profile** configuration, adding the following string:
+it's necessary to update the **.profile** configuration, adding the following string (not needed if you launch **SWANe** with the `swane` launcher created by the installer, which already sets it):
 
 ```
 export QT_QPA_PLATFORM=xcb
@@ -308,6 +437,8 @@ Some of the new Ubuntu installation may miss the locale setup, that brings to an
 LC_ALL: cannot change locale (en_US.UTF-8)
 ```
 
+**SWANe** Home tab reports this issue with the message *FSL detected, but locale en_US.utf8 not available*.
+
 To fix the issue generate and set the locale for your OS.
 
 ### Ubuntu
@@ -316,6 +447,18 @@ On a terminal window launch the following command:
 
 ```
 sudo locale-gen en_US.UTF-8
+```
+
+## Missing dc and bc
+
+Some FSL scripts need the **dc** and **bc** calculators, which may be missing in minimal Ubuntu installations.
+
+### Ubuntu
+
+On a terminal window launch the following command:
+
+```
+sudo apt install dc bc
 ```
 
 ## unzip: command not found 

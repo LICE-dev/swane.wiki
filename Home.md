@@ -13,3 +13,6 @@ It consists of a library of predefined workflows that can be managed through a u
 SWANe straightforward pipeline can be used to manage imaging for epileptic subjects of all ages. Its structure in independent modules permits to be diffusely adopted overcoming the difficulties to collect advanced imaging (especially metabolic and functional) in small epilepsy centers.
 
 Each module is completely independent of the others and is dedicated to one imaging modality/analysis, starting from a 3D-T1 weighted image, which represents the "base image" for all the analysis.
+
+> [!IMPORTANT]
+**SWANe** is a research tool, not a medical device: it is not meant for clinical use.
