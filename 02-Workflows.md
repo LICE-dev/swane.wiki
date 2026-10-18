@@ -86,7 +86,7 @@ The tissue segmentation is computed only once and only if an analysis needs it (
 - **FreeSurfer hippocampal and amygdala subfields** enables the corresponding segmentation into the FreeSurfer analysis (requires FreeSurfer surfaces and the Matlab Runtime).
 - **Use SynthSeg fast mode** makes SynthSeg faster and less RAM-demanding, but less accurate.
 
-![3D T1w](https://raw.githubusercontent.com/LICE-dev/swane/main/assets/wiki/workflow-preferences-3d-t1w.png)
+![3D T1w](https://github.com/LICE-dev/swane/raw/main/assets/wiki/workflow-preferences-3d-t1w.png)
 
 ***
 
@@ -126,7 +126,7 @@ style results fill:#E6B0AA,stroke:#CD6155,stroke-width:3px,color:black
 - **Threshold value for skull removal** sets the threshold value of [-f argument](https://fsl.fmrib.ox.ac.uk/fsl/fslwiki/BET/FAQ#What_do_the_-f_and_-g_options_in_BET_do.3F) for BET (FSL BET engine only).
 - **antspynet brain-extraction threshold** sets the probability threshold for the antspynet brain mask (antspynet engine only).
 
-![Workflow - 3D Flair](https://raw.githubusercontent.com/LICE-dev/swane/main/assets/wiki/workflow-preferences-3d-flair.png)
+![Workflow - 3D Flair](https://github.com/LICE-dev/swane/raw/main/assets/wiki/workflow-preferences-3d-flair.png)
 
 ***
 
@@ -387,7 +387,7 @@ style results fill:#E6B0AA,stroke:#CD6155,stroke-width:3px,color:black
 - **Asymmetry Index map for ASL/PET** enables the asymmetry index calculation for the analyses (requires time-consuming non-linear registration with a symmetric atlas).
 - **Threshold for Asymmetry Index map outliers removal** sets the threshold value to detect and discard the outliers (100 for no thresholding, suggested 80-90).
 
-![Workflow - ASL](https://raw.githubusercontent.com/LICE-dev/swane/main/assets/wiki/workflow-preferences-asl.png)
+![Workflow - ASL](https://github.com/LICE-dev/swane/raw/main/assets/wiki/workflow-preferences-asl.png)
 
 ***
 
@@ -483,7 +483,7 @@ At the first workflow generation with the dipy tractography engine, **SWANe** do
 - **Tracking step size** sets the step size in mm of the probabilistic tracker (dipy engine only).
 - **Tract list**: the tracts to reconstruct. Arcuate Fasciculus, Corticospinal Tract and Optic Radiation are enabled by default. The **Cingulum** is available only with the dipy engine, while the Acoustic Radiation, the cingulum subsections and the thalamic radiations are available only with the FSL engine.
 
-![Workflow - DTI](https://raw.githubusercontent.com/LICE-dev/swane/main/assets/wiki/workflow-preferences-dti.png)
+![Workflow - DTI](https://github.com/LICE-dev/swane/raw/main/assets/wiki/workflow-preferences-dti.png)
 
 ***
 
@@ -625,7 +625,7 @@ All events and rests must have a constant duration.
 - **Delete start volumes** specifies the number of volumes to be deleted at the beginning of the BOLD sequence.
 - **Delete end volumes** specifies the number of volumes to be deleted at the end of the BOLD sequence.
 
-![Workflow - Task fMRI](https://raw.githubusercontent.com/LICE-dev/swane/main/assets/wiki/workflow-preferences-task-fmri.png)
+![Workflow - Task fMRI](https://github.com/LICE-dev/swane/raw/main/assets/wiki/workflow-preferences-task-fmri.png)
 
 ***
 
@@ -687,7 +687,7 @@ In the 3D Slicer scene, selecting a component map shows the plot of its time cou
 - **Threshold for mixture model estimation** is the threshold applied in the statistical mixture model (use 0.5 for alternative hypothesis or a greater value to exclude more false-positives).
 - **ICA-AROMA denoising** enables denoising using ICA-AROMA algorithm[8].
 
-![Workflow - Resting State fMRI](https://raw.githubusercontent.com/LICE-dev/swane/main/assets/wiki/workflow-preferences-resting-state-fmri.png)
+![Workflow - Resting State fMRI](https://github.com/LICE-dev/swane/raw/main/assets/wiki/workflow-preferences-resting-state-fmri.png)
 
 ***
 
@@ -728,7 +728,7 @@ style results fill:#E6B0AA,stroke:#CD6155,stroke-width:3px,color:black
 - **Venous volume detection mode** specifies how **SWANe** tries to identify the venous volume (i.e.: magnitude images) of the phase contrast sequence: automatic by kurtosis (default), by standard deviation or by mean value, or always the first/second volume.
 - **Threshold (%) for 3D Slicer Vein Segment** sets the threshold for 3D reconstruction in 3D Slicer scene, if the software is installed.
 
-![Workflow - Venous MRA](https://raw.githubusercontent.com/LICE-dev/swane/main/assets/wiki/workflow-preferences-venous-mra.png)
+![Workflow - Venous MRA](https://github.com/LICE-dev/swane/raw/main/assets/wiki/workflow-preferences-venous-mra.png)
 
 ***
 
@@ -777,7 +777,7 @@ style results fill:#E6B0AA,stroke:#CD6155,stroke-width:3px,color:black
 - **Mesh oversampling factor for brain extraction** sets the surface remeshing resolution (higher = more detail, slower).
 - **Threshold (%) for 3D Slicer Vein Segment** sets the threshold for 3D reconstruction in 3D Slicer scene.
 
-![Workflow - Venous CT](https://raw.githubusercontent.com/LICE-dev/swane/main/assets/wiki/workflow-preferences-venous-ct.png)
+![Workflow - Venous CT](https://github.com/LICE-dev/swane/raw/main/assets/wiki/workflow-preferences-venous-ct.png)
 
 ***
 
@@ -815,4 +815,4 @@ style results fill:#E6B0AA,stroke:#CD6155,stroke-width:3px,color:black
 - **Threshold for electrode identification** sets the threshold value for electrode identification in Hounsfield Unit.
 - **Kernel dimension for brain mask erosion** sets the erosion dimension (in mm) of the brain mask. Increase this value if final electrode mask includes skull.
 
-![Workflow - Stereo-EEG CT](https://raw.githubusercontent.com/LICE-dev/swane/main/assets/wiki/workflow-preferences-stereo-eeg-ct.png)
+![Workflow - Stereo-EEG CT](https://github.com/LICE-dev/swane/raw/main/assets/wiki/workflow-preferences-stereo-eeg-ct.png)

@@ -6,7 +6,7 @@
 
 The **HOME** tab of **SWANe** user interface shows the results of dependency presence and version check processes.
 
-![Home - Dependency Check](https://raw.githubusercontent.com/LICE-dev/swane/main/assets/wiki/home-dependencies.png)
+![Home - Dependency Check](https://github.com/LICE-dev/swane/raw/main/assets/wiki/home-dependencies.png)
 
 The dependencies are grouped in three sections:
 - **External mandatory dependencies**: dcm2niix, antspyx, antspynet, dipy and nilearn. They are Python packages installed together with **SWANe**: without them the workflows cannot be generated.
@@ -29,7 +29,7 @@ For a complete installation guide, see the **[[Getting Started|03-Getting-Starte
 When **SWANe** starts for the first time, the user needs to choose a main working directory to store the subject subfolders.<br>
 The user can change the main working directory in the application preferences.
 
-![Choose Subject Folder Message](https://raw.githubusercontent.com/LICE-dev/swane/main/assets/wiki/main-working-directory-message.png)<br />
+![Choose Subject Folder Message](https://github.com/LICE-dev/swane/raw/main/assets/wiki/main-working-directory-message.png)<br />
 
 > [!NOTE]
 After the selection of the working directory, **SWANe** will start the **[[Configuration Wizard|01-The-User-Interface#configuration-wizard]]**, to guide the user choosing the initial configuration.<br>
@@ -50,7 +50,7 @@ The user must scroll each license to the end and click **I ACCEPT** to continue.
 > [!NOTE]
 The FSL license is shown even if FSL is not detected, because it also covers the MNI152NLin6Asym template downloaded and used by **SWANe**.
 
-![Third-party licenses - License consent dialog](https://raw.githubusercontent.com/LICE-dev/swane/main/assets/wiki/license-consent-dialog.png)
+![Third-party licenses - License consent dialog](https://github.com/LICE-dev/swane/raw/main/assets/wiki/license-consent-dialog.png)
 
 ***
 
@@ -65,11 +65,11 @@ The wizard consists of the following pages:
 - **FreeSurfer Outputs Selection** (only if FreeSurfer is detected): the user chooses the FreeSurfer outputs to generate (cortical parcellation, surfaces, hippocampal/amygdala subfields, full recon-all) and whether to use the FreeSurfer Synth tools.
 - **Review**: a summary of the chosen configuration before applying it.
 
-![Configuration Wizard - Computer share](https://raw.githubusercontent.com/LICE-dev/swane/main/assets/wiki/configuration-wizard-computer-share.png)
+![Configuration Wizard - Computer share](https://github.com/LICE-dev/swane/raw/main/assets/wiki/configuration-wizard-computer-share.png)
 
-![Configuration Wizard - Processing engines](https://raw.githubusercontent.com/LICE-dev/swane/main/assets/wiki/configuration-wizard-processing-engines.png)
+![Configuration Wizard - Processing engines](https://github.com/LICE-dev/swane/raw/main/assets/wiki/configuration-wizard-processing-engines.png)
 
-![Configuration Wizard - Review](https://raw.githubusercontent.com/LICE-dev/swane/main/assets/wiki/configuration-wizard-review.png)
+![Configuration Wizard - Review](https://github.com/LICE-dev/swane/raw/main/assets/wiki/configuration-wizard-review.png)
 
 ***
 
@@ -86,7 +86,7 @@ Blank spaces are not allowed in the subject names and in the main working direct
 
 A subject tab consists of three subtabs: **Data load** , **Workflow execution** , and **Results export**.
 
-![Subject Tab](https://raw.githubusercontent.com/LICE-dev/swane/main/assets/wiki/subject-tab-new-subject.png)
+![Subject Tab](https://github.com/LICE-dev/swane/raw/main/assets/wiki/subject-tab-new-subject.png)
 
 ***
 
@@ -122,7 +122,7 @@ The **3D T1w** series is mandatory for the start of the workflow.
 > [!TIP]
 Turning on the **Automatic series classification** option into the **Global Settings**, **SWANe** will try to automatically classify the series found during the scan and will ask the user to confirm the import into the suggested series slot.
 
-![Data Load - Series Import](https://raw.githubusercontent.com/LICE-dev/swane/main/assets/wiki/data-load-series-loaded.png)
+![Data Load - Series Import](https://github.com/LICE-dev/swane/raw/main/assets/wiki/data-load-series-loaded.png)
 
 ***
 
@@ -143,7 +143,7 @@ The user can set up the subject-specific workflow preferences by clicking the **
 The **Subject Workflow Preference Window** will show only the tabs relative to a loaded series.<br>
 The tabs relative to missing series will be automatically hidden.
 
-![Workflow - Subject Workflow Preferences](https://raw.githubusercontent.com/LICE-dev/swane/main/assets/wiki/workflow-preferences-3d-t1w.png)
+![Workflow - Subject Workflow Preferences](https://github.com/LICE-dev/swane/raw/main/assets/wiki/workflow-preferences-3d-t1w.png)
 
 > [!IMPORTANT]
 If an external dependency (e.g.: FreeSurfer for recon-all) or series (e.g.: DTI for tractography) is missing, relative analysis preferences will be hidden or disabled.<br>
@@ -157,7 +157,7 @@ During the first workflow generation **SWANe** downloads the templates and the m
 
 The user can select one of the analyses on the left section to expand it, show its step list and display the workflow chart in the right section of the tab.
 
-![Workflow - Workflow Chart](https://raw.githubusercontent.com/LICE-dev/swane/main/assets/wiki/workflow-execution-generated-chart.png)
+![Workflow - Workflow Chart](https://github.com/LICE-dev/swane/raw/main/assets/wiki/workflow-execution-generated-chart.png)
 
 The user can start the workflow by clicking on the **Execute SWANe Workflow** button.
 
@@ -179,7 +179,7 @@ By selecting a single step of the workflow the User can visualize:
 - the crash file, in case of error
 - the output files and/or statistics, which can be opened in the file manager or in 3D Slicer
 
-![Workflow - Step Info](https://raw.githubusercontent.com/LICE-dev/swane/main/assets/wiki/workflow-execution-step-info.png)
+![Workflow - Step Info](https://github.com/LICE-dev/swane/raw/main/assets/wiki/workflow-execution-step-info.png)
 
 ***
 
@@ -189,7 +189,7 @@ The **Results export** subtab will be accessible after the first successful work
 
 In the **Results export** subtab, the user can view the results of the tests performed on the subject during the current or previous sessions.
 
-![Results - Results Subtab](https://raw.githubusercontent.com/LICE-dev/swane/main/assets/wiki/results-export-tab.png)
+![Results - Results Subtab](https://github.com/LICE-dev/swane/raw/main/assets/wiki/results-export-tab.png)
 
 > [!WARNING]
 If the **results** folder is missing inside the subject folder, this subtab will be disabled until a new workflow execution is completed successfully for the subject.
@@ -224,7 +224,7 @@ The base settings of the application:
 - **Default workflow** is the workflow preset (**Structural** or **Morpho-Functional**) applied to new subjects.
 - **Automatic series classification** enables the automatic classification of the series found during the DICOM folder scan.
 
-![Application Settings - Global settings](https://raw.githubusercontent.com/LICE-dev/swane/main/assets/wiki/application-settings-global.png)
+![Application Settings - Global settings](https://github.com/LICE-dev/swane/raw/main/assets/wiki/application-settings-global.png)
 
 ### Performance
 The options that affect the performance of the analyses.
@@ -238,7 +238,7 @@ The options that affect the performance of the analyses.
 > [!TIP]
 The easiest way to set the performance options is the **[[Configuration Wizard|01-The-User-Interface#configuration-wizard]]**, which computes them from the chosen computer share.
 
-![Application Settings - Performance settings](https://raw.githubusercontent.com/LICE-dev/swane/main/assets/wiki/application-settings-performance.png)
+![Application Settings - Performance settings](https://github.com/LICE-dev/swane/raw/main/assets/wiki/application-settings-performance.png)
 
 ### Processing engines
 The tools used for each processing step. An engine cannot be selected if its tools are not installed or if it needs more RAM than the **Estimated RAM allocation per subject**: move the mouse cursor on it to see why.
@@ -260,7 +260,7 @@ The FreeSurfer Synth tools (SynthStrip, SynthMorph, SynthSeg, Synth recon-all) r
 - **Use Synth tools during recon-all** enables the Synth tools in the FreeSurfer recon-all analysis.
 - **Limit Synth tools to 3 CPU cores** caps the CPU usage of the Synth tools instead of following the general CPU core limit (requires more than 3 CPU cores allocated per subject).
 
-![Application Settings - Processing engines](https://raw.githubusercontent.com/LICE-dev/swane/main/assets/wiki/application-settings-processing-engines.png)
+![Application Settings - Processing engines](https://github.com/LICE-dev/swane/raw/main/assets/wiki/application-settings-processing-engines.png)
 
 ### Optional series
 Activates the workflow optional series for:
@@ -272,7 +272,7 @@ Activates the workflow optional series for:
 - Task fMRI (up to 3 sequences)
 - Resting State fMRI (requires FSL)
 
-![Application Settings - Optional series](https://raw.githubusercontent.com/LICE-dev/swane/main/assets/wiki/application-settings-optional-series.png)
+![Application Settings - Optional series](https://github.com/LICE-dev/swane/raw/main/assets/wiki/application-settings-optional-series.png)
 
 ### Mail settings
 The mail manager configuration window. It can be configured like any other mail client.
@@ -286,7 +286,7 @@ The mail manager configuration window. It can be configured like any other mail 
 
 The **Test email settings** button sends a test mail using the current settings.
 
-![Application Settings - Mail settings](https://raw.githubusercontent.com/LICE-dev/swane/main/assets/wiki/application-settings-mail.png)
+![Application Settings - Mail settings](https://github.com/LICE-dev/swane/raw/main/assets/wiki/application-settings-mail.png)
 
 ***
 
