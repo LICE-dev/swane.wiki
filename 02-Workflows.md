@@ -29,9 +29,9 @@ Some processing steps can be performed with different tools, chosen in the **Pro
 | --- | --- | --- |
 | Brain extraction (skull removal) | FSL BET | ANTs (antspynet), FreeSurfer SynthStrip |
 | Linear and nonlinear registration | ANTs (antspyx) | FSL (FLIRT/FNIRT), FreeSurfer SynthMorph |
-| Tractography | FSL (XTRACT/probtrackx2) | dipy (CSD + RecoBundles) |
+| Tractography | FSL (XTRACT/probtrackx2) | dipy (CSD + RecoBundles) (experimental, untested) |
 | Tissue segmentation | FSL (FAST) | ANTs (antspyx Atropos) |
-| Task fMRI | FSL (FEAT) | Python (nilearn/scikit-learn) |
+| Task fMRI | FSL (FEAT) | Python (nilearn/scikit-learn) (experimental, untested) |
 
 > [!NOTE]
 The steps described below are common to all the engines, unless otherwise specified. Some workflow preferences are used only by a specific engine: when another engine is selected, they are hidden in the **Workflow preferences window**. In the next releases it will be possible to choose directly whether to use **SWANe** with or without FSL.
@@ -432,7 +432,7 @@ style steps fill:#ABEBC6,stroke:#2ECC71,stroke-width:3px,color:black
 style results fill:#E6B0AA,stroke:#CD6155,stroke-width:3px,color:black
 ```
 
-### dipy (CSD + RecoBundles) engine
+### dipy (CSD + RecoBundles) engine (experimental, untested)
 
 ```mermaid
 flowchart TD
@@ -529,7 +529,7 @@ style steps fill:#ABEBC6,stroke:#2ECC71,stroke-width:3px,color:black
 style results fill:#E6B0AA,stroke:#CD6155,stroke-width:3px,color:black
 ```
 
-### dipy (CSD + RecoBundles) engine
+### dipy (CSD + RecoBundles) engine (experimental, untested)
 
 Bundle recognition from the whole-brain tractogram using RecoBundles and the HCP842 bundle atlas.
 
@@ -569,7 +569,7 @@ fMRI first level analysis for a single or double task with constant task-rest pa
 
 Up to three different fMRI runs can be loaded and analyzed with different parameters.
 
-The analysis is performed with the selected **Task fMRI engine**: FSL FEAT (default) or Python (nilearn/scikit-learn).
+The analysis is performed with the selected **Task fMRI engine**: FSL FEAT (default) or Python (nilearn/scikit-learn) (experimental, untested).
 
 **Estimated analysis time: approx. 30 minutes.**
 

@@ -1,8 +1,5 @@
 **SWANe** is not natively supported on Windows, because its mandatory dependency FSL and its recommended dependency FreeSurfer do not have a version compatible with the Microsoft OS.
 
-> [!NOTE]
-In the next releases it will be possible to choose directly whether to use **SWANe** with or without FSL: this will also allow a native installation on Windows, with the processing engines that do not need FSL.
-
 However, starting from Windows 10 (Build 19041), it is possible to use the Windows Subsystem for Linux (WSL) feature to run a Linux environment without the need for a separate virtual machine or dual booting.
 
 This guide will attempt to describe the basic steps to set up the WSL environment and run **SWANe** properly.

@@ -244,9 +244,9 @@ The tools used for each processing step. An engine cannot be selected if its too
 | --- | --- | --- |
 | **Brain extraction engine** | FSL BET, ANTs (antspynet), FreeSurfer SynthStrip | FSL BET |
 | **Registration engine** | ANTs (antspyx), FSL (FLIRT/FNIRT), FreeSurfer SynthMorph | ANTs (antspyx) |
-| **Tractography engine** | FSL (XTRACT/probtrackx2), dipy (CSD + RecoBundles) | FSL (XTRACT/probtrackx2) |
+| **Tractography engine** | FSL (XTRACT/probtrackx2), dipy (CSD + RecoBundles) (experimental, untested) | FSL (XTRACT/probtrackx2) |
 | **Segmentation engine** | FSL (FAST), ANTs (antspyx Atropos) | FSL (FAST) |
-| **Task fMRI engine** | FSL (FEAT), Python (nilearn/scikit-learn) | FSL (FEAT) |
+| **Task fMRI engine** | FSL (FEAT), Python (nilearn/scikit-learn) (experimental, untested) | FSL (FEAT) |
 
 > [!NOTE]
 In this version FSL is a mandatory dependency and the FSL tools are the default engines for brain extraction, tractography, segmentation and task fMRI, while registration runs with ANTs. The alternative engines (antspynet, dipy, Atropos, nilearn) can already be selected here. In the next releases it will be possible to choose directly whether to use **SWANe** with or without FSL.
