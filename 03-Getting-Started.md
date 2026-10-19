@@ -19,10 +19,10 @@ On **macOS with Intel CPU**, TensorFlow (required by antspynet) is not available
 
 ### Windows
 
-**SWANe** can run natively on **Windows 10/11** with **experimental** support: FSL and FreeSurfer are not available on Windows, so only the analyses and the processing engines that do not need them can be used, and the 3D Slicer integration is best-effort. To use all the **SWANe** analyses on Windows, run it in the Windows Subsystem for Linux (WSL). See the **[[SWANe on Windows|05-SWANe-on-Windows]]** section.
+**SWANe** is not natively supported on Windows, because its mandatory dependency FSL is not available for Windows. It can be executed on Windows 10/11 through the Windows Subsystem for Linux (WSL), as described in the **[[SWANe on Windows|05-SWANe-on-Windows]]** section.
 
 > [!TIP]
-Installing some of these dependencies can be tricky. If you are unfamiliar with them, we recommend you to read the **[[Dependencies Guides|04-Dependencies-Guides]]** section for a complete installation guide.
+Installing some of these dependencies can be tricky. If you are unfamiliar with Mac or Linux operating systems we recommend you to read the **[[Dependencies Guides|04-Dependencies-Guides]]** section for a complete installation guide.
 
 ***
 
@@ -31,8 +31,12 @@ Installing some of these dependencies can be tricky. If you are unfamiliar with 
 | **Software** | **Minimum Version** | **Official Installation Guide** |
 | --- | --- | --- |
 | [python](https://www.python.org/) | [3.12](https://www.python.org/downloads/) |   |
+| [fsl](https://fsl.fmrib.ox.ac.uk/fsl/docs/) | [6.0.7.8](https://fsl.fmrib.ox.ac.uk/fsl/docs/install/index.html) | [Link](https://fsl.fmrib.ox.ac.uk/fsl/docs/install/index.html) |
 
-The other mandatory dependencies shown in the **SWANe** Home tab (**dcm2niix**, **antspyx**, **antspynet**, **dipy** and **nilearn**) are Python packages installed automatically together with **SWANe**. With them, **SWANe** can run all the analyses with the default processing engines, except the Resting State fMRI and the FreeSurfer analysis.
+The [installer](#quick-install-ubuntumacos) installs Python 3.12 and, if you accept its license, a minimal FSL. The other mandatory dependencies shown in the **SWANe** Home tab (**dcm2niix**, **antspyx**, **antspynet**, **dipy** and **nilearn**) are Python packages installed automatically together with **SWANe**.
+
+> [!NOTE]
+In this version FSL is a mandatory dependency. In the next releases it will be possible to choose directly whether to use **SWANe** with or without FSL.
 
 ***
 
@@ -40,17 +44,14 @@ The other mandatory dependencies shown in the **SWANe** Home tab (**dcm2niix**, 
 
 | **Software** | **Minimum Version** | **Official Installation Guide** | **Note** |
 | --- | --- | --- | --- |
-| [fsl](https://fsl.fmrib.ox.ac.uk/fsl/docs/) | [6.0.7.8](https://fsl.fmrib.ox.ac.uk/fsl/docs/install/index.html) | [Link](https://fsl.fmrib.ox.ac.uk/fsl/docs/install/index.html) | Required by the Resting State fMRI analysis and the FSL processing engines. Not available on Windows |
-| [FreeSurfer](https://surfer.nmr.mgh.harvard.edu/) | [7.3.2](https://github.com/freesurfer/freesurfer/tree/v7.3.2) | [Linux](https://surfer.nmr.mgh.harvard.edu/fswiki/FS7_linux) - [macOS](https://surfer.nmr.mgh.harvard.edu/fswiki/FS7_mac) | Use 8.1.0 for Synth tools. Not available on Windows |
-| [3D Slicer](https://www.slicer.org/) | [5.2.1](https://www.slicer.org/wiki/Documentation/Nightly/FAQ/General#Where_can_I_download_Slicer.3F) | [Linux](https://slicer.readthedocs.io/en/latest/user_guide/getting_started.html#linux) - [macOS](https://slicer.readthedocs.io/en/latest/user_guide/getting_started.html#mac) - [Windows](https://slicer.readthedocs.io/en/latest/user_guide/getting_started.html#windows) | Best-effort on Windows |
-
-The [installer](#quick-install-ubuntumacos) installs Python 3.12 and, if you accept its license, a minimal FSL.
+| [FreeSurfer](https://surfer.nmr.mgh.harvard.edu/) | [7.3.2](https://github.com/freesurfer/freesurfer/tree/v7.3.2) | [Linux](https://surfer.nmr.mgh.harvard.edu/fswiki/FS7_linux) - [macOS](https://surfer.nmr.mgh.harvard.edu/fswiki/FS7_mac) | Use 8.1.0 for Synth tools |
+| [3D Slicer](https://www.slicer.org/) | [5.2.1](https://www.slicer.org/wiki/Documentation/Nightly/FAQ/General#Where_can_I_download_Slicer.3F) | [Linux](https://slicer.readthedocs.io/en/latest/user_guide/getting_started.html#linux) - [macOS](https://slicer.readthedocs.io/en/latest/user_guide/getting_started.html#mac) |   |
 
 # Optional Dependencies
 
 | **Software** | **Minimum Version** | **Official Installation Guide** | **Note** |
 | --- | --- | --- | --- |
-| [graphviz](https://graphviz.org/) | [0.2.2](https://github.com/graphp/graphviz/tree/v0.2.2) | [Linux](https://graphviz.org/download/#linux) - [macOS](https://graphviz.org/download/#mac) - [Windows](https://graphviz.org/download/#windows) | Used only to draw the workflow charts |
+| [graphviz](https://graphviz.org/) | [0.2.2](https://github.com/graphp/graphviz/tree/v0.2.2) | [Linux](https://graphviz.org/download/#linux) - [macOS](https://graphviz.org/download/#mac) | Used only to draw the workflow charts |
 
 ***
 
@@ -120,7 +121,7 @@ Run the installer from a terminal where no conda environment whose name starts w
 
 - **conda**: reuses your existing conda or, if none is found, installs [Miniforge](https://conda-forge.org/download/) in `~/miniforge3` (a fixed, checksum-verified release). It never runs `conda init`, does not change `~/.condarc` and never uses the conda `defaults` channel.
 - **swane-env**: creates a Python 3.12 conda environment named `swane-env` with **SWANe** and all its Python dependencies (dcm2niix included), Graphviz if it is not already available and, on Intel Macs, TensorFlow from conda-forge.
-- **swane-fsl** (optional): installs a minimal FSL (the oldest release supported by **SWANe**, currently 6.0.7.8) in its own conda environment, and makes it available to **SWANe** only while `swane-env` is active. An FSL already installed on your computer is reused if it is recent enough. Without FSL (`--no-fsl`, or if you do not accept its license) **SWANe** works with its default processing engines, but the Resting State fMRI analysis and the FSL engines are not available.
+- **swane-fsl** (optional): installs a minimal FSL (the oldest release supported by **SWANe**, currently 6.0.7.8) in its own conda environment, and makes it available to **SWANe** only while `swane-env` is active. An FSL already installed on your computer is reused if it is recent enough. FSL is a mandatory dependency of **SWANe**: if you skip it (`--no-fsl`, or if you do not accept its license), install FSL yourself before using **SWANe**.
 - **Ubuntu system packages**: on Linux with `apt`, it asks once for `sudo` to install the system packages needed by 3D Slicer, `tcsh` and `unzip` (needed by FreeSurfer) and the `en_US.UTF-8` locale. If you answer no, nothing runs with `sudo` and the final summary lists the commands to run yourself.
 - **Launcher**: creates the `swane` launcher in `~/.local/bin` and, if that folder is not in your `PATH`, adds it in one startup file of your shell (`~/.zshrc`, `~/.bashrc` on Linux, `~/.bash_profile` on macOS), inside a block delimited by `# >>> SWANe installer >>>`. A previous `~/.local/bin/swane` not created by the installer (e.g.: from an old `pip install --user swane`) is renamed to `~/.local/bin/swane.bk`.
 
@@ -140,7 +141,7 @@ curl -fsSL https://raw.githubusercontent.com/LICE-dev/swane/main/installer/insta
 | `--yes` | Answer yes to every prompt except the FSL license (including the Linux `sudo` question). |
 | `--accept-fsl-license` | Accept the FSL license without prompting. |
 | `--no-fsl` | Do not install or configure FSL (an FSL already configured in `swane-env` is kept). |
-| `--swane-spec SPEC` | What to install as **SWANe**, passed to `pip install -U` (default: the latest release on PyPI). Accepted forms: a PyPI version (`swane==0.2.5`), a local folder, a git URL, a wheel file. **SWANe** 0.2.5 or newer is required. |
+| `--swane-spec SPEC` | What to install as **SWANe**, passed to `pip install -U` (default: the latest release on PyPI). Accepted forms: a PyPI version (`swane==0.3`), a local folder, a git URL, a wheel file. **SWANe** 0.3 or newer is required. |
 | `--miniforge-prefix DIR` | Where to install Miniforge when no conda is found (default: `~/miniforge3`). |
 | `-h`, `--help` | Show the help and exit. |
 
@@ -163,7 +164,7 @@ If you prefer not to use the installer, install the [mandatory dependencies](#ma
 
 - Python
 - Pip
-- FSL (recommended)
+- FSL
 - FreeSurfer
 - Matlab Runtime for FreeSurfer
 - 3D Slicer
@@ -238,35 +239,6 @@ echo "python3 -m swane" >> run_swane.sh
 chmod +x run_swane.sh
 ```
 
-## Windows installation
-
-> [!WARNING]
-Windows support is **experimental**: FSL and FreeSurfer are not available, so the Resting State fMRI, the FreeSurfer analysis and the FSL processing engines cannot be used, and the 3D Slicer integration is best-effort. For a complete installation use the Windows Subsystem for Linux (see **[[SWANe on Windows|05-SWANe-on-Windows]]**).
-
-The installer is not available on Windows. Install **SWANe** manually in a Python virtual environment:
-
-- Install [Python 3.12](https://www.python.org/downloads/windows/) for Windows (the installer from python.org also installs the `py` launcher).
-- Open a **PowerShell** window and create the virtual environment:
-
-```
-py -3.12 -m venv $HOME\swane_env
-```
-
-- Activate it and install **SWANe**:
-
-```
-& $HOME\swane_env\Scripts\Activate.ps1
-python -m pip install swane
-```
-
-> [!NOTE]
-If PowerShell refuses to run the activation script, allow local scripts for your user with `Set-ExecutionPolicy -Scope CurrentUser RemoteSigned`, or use the Command Prompt and run `%USERPROFILE%\swane_env\Scripts\activate.bat` instead.
-
-- OPTIONAL: install [Graphviz](https://graphviz.org/download/#windows) and [3D Slicer](https://download.slicer.org/) for Windows.
-
-> [!IMPORTANT]
-The main working directory path and the subject names cannot contain blank spaces: choose, for example, `C:\SWANe` and not a folder under `C:\Users\Your Name\...` if your user name contains a blank space.
-
 ***
 
 # SWANe Executing
@@ -283,15 +255,6 @@ If you installed **SWANe** manually, launch it (with its virtual environment act
 
 ```
 python3 -m swane
-```
-
-### Windows
-
-Open a PowerShell window, activate the **SWANe** virtual environment and launch it:
-
-```
-& $HOME\swane_env\Scripts\Activate.ps1
-swane
 ```
 
 > [!NOTE]
@@ -317,12 +280,6 @@ On a terminal window (with the **SWANe** virtual environment activated, if any) 
 
 ```
 pip3 install --upgrade swane
-```
-
-On Windows, with the **SWANe** virtual environment activated:
-
-```
-python -m pip install --upgrade swane
 ```
 
 > [!NOTE]

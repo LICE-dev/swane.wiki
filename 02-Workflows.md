@@ -27,14 +27,14 @@ Some processing steps can be performed with different tools, chosen in the **Pro
 
 | **Step** | **Default engine** | **Alternative engines** |
 | --- | --- | --- |
-| Brain extraction (skull removal) | ANTs (antspynet) | FSL BET, FreeSurfer SynthStrip |
+| Brain extraction (skull removal) | FSL BET | ANTs (antspynet), FreeSurfer SynthStrip |
 | Linear and nonlinear registration | ANTs (antspyx) | FSL (FLIRT/FNIRT), FreeSurfer SynthMorph |
-| Tractography | dipy (CSD + RecoBundles) | FSL (XTRACT/probtrackx2) |
-| Tissue segmentation | ANTs (antspyx Atropos) | FSL (FAST) |
-| Task fMRI | Python (nilearn/scikit-learn) | FSL (FEAT) |
+| Tractography | FSL (XTRACT/probtrackx2) | dipy (CSD + RecoBundles) |
+| Tissue segmentation | FSL (FAST) | ANTs (antspyx Atropos) |
+| Task fMRI | FSL (FEAT) | Python (nilearn/scikit-learn) |
 
 > [!NOTE]
-The default engines do not need FSL; the FSL engines can be selected only if FSL is installed. The steps described below are common to all the engines, unless otherwise specified. Some workflow preferences are used only by a specific engine: when another engine is selected, they are hidden in the **Workflow preferences window**.
+The steps described below are common to all the engines, unless otherwise specified. Some workflow preferences are used only by a specific engine: when another engine is selected, they are hidden in the **Workflow preferences window**. In the next releases it will be possible to choose directly whether to use **SWANe** with or without FSL.
 
 The templates and atlases used by the workflows (MNI152 templates from TemplateFlow, FLAT1 reference maps, HCP842 bundle atlas) are listed in the **Atlases** column of the **[[Home tab|01-The-User-Interface#home]]**.
 
@@ -399,7 +399,7 @@ The workflow depends on the selected **Tractography engine**.
 
 **Estimated analysis time: approx. 5 hours.**
 
-### FSL (XTRACT/probtrackx2) engine (requires FSL)
+### FSL (XTRACT/probtrackx2) engine (default)
 
 ```mermaid
 flowchart TD
@@ -432,7 +432,7 @@ style steps fill:#ABEBC6,stroke:#2ECC71,stroke-width:3px,color:black
 style results fill:#E6B0AA,stroke:#CD6155,stroke-width:3px,color:black
 ```
 
-### dipy (CSD + RecoBundles) engine (default)
+### dipy (CSD + RecoBundles) engine
 
 ```mermaid
 flowchart TD
@@ -493,7 +493,7 @@ Tractography execution for each chosen tract.
 
 **Estimated analysis time: approx. 1 hour for each tract.**
 
-### FSL (XTRACT/probtrackx2) engine (requires FSL)
+### FSL (XTRACT/probtrackx2) engine (default)
 
 Probabilistic tractography using the FSL XTRACT protocols.
 
@@ -529,7 +529,7 @@ style steps fill:#ABEBC6,stroke:#2ECC71,stroke-width:3px,color:black
 style results fill:#E6B0AA,stroke:#CD6155,stroke-width:3px,color:black
 ```
 
-### dipy (CSD + RecoBundles) engine (default)
+### dipy (CSD + RecoBundles) engine
 
 Bundle recognition from the whole-brain tractogram using RecoBundles and the HCP842 bundle atlas.
 
@@ -569,7 +569,7 @@ fMRI first level analysis for a single or double task with constant task-rest pa
 
 Up to three different fMRI runs can be loaded and analyzed with different parameters.
 
-The analysis is performed with the selected **Task fMRI engine**: Python (nilearn/scikit-learn, default) or FSL FEAT (requires FSL).
+The analysis is performed with the selected **Task fMRI engine**: FSL FEAT (default) or Python (nilearn/scikit-learn).
 
 **Estimated analysis time: approx. 30 minutes.**
 
@@ -634,7 +634,7 @@ All events and rests must have a constant duration.
 Indipendent Component Analysis (ICA) for Resting State fMRI with **MELODIC** (included in FSL), with optional ICA-AROMA[8] denoising.
 
 >[!IMPORTANT]
-The Resting State fMRI analysis always runs on FSL MELODIC, whatever the selected Task fMRI engine: it requires FSL. Without FSL the **Resting State fMRI** optional series cannot be enabled.
+The Resting State fMRI analysis always runs on FSL MELODIC, whatever the selected Task fMRI engine.
 
 **Estimated analysis time: approx. 15 minutes.**
 

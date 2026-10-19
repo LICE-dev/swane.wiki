@@ -9,8 +9,8 @@ The **HOME** tab of **SWANe** user interface shows the results of dependency pre
 ![Home - Dependency Check](https://github.com/LICE-dev/swane/raw/main/assets/wiki/home-dependencies.png)
 
 The dependencies are grouped in three sections:
-- **External mandatory dependencies**: dcm2niix, antspyx, antspynet, dipy and nilearn. They are Python packages installed together with **SWANe**: without them the workflows cannot be generated.
-- **External recommended dependencies**: FSL, FreeSurfer and 3D Slicer. Without them some processing engines, some analyses (e.g.: Resting State fMRI requires FSL, recon-all requires FreeSurfer) or the 3D Slicer scene export are not available.
+- **External mandatory dependencies**: dcm2niix, FSL, antspyx, antspynet, dipy and nilearn. Without them the workflows cannot be generated. Apart from FSL, they are Python packages installed together with **SWANe**.
+- **External recommended dependencies**: FreeSurfer and 3D Slicer. Without them some analyses (e.g.: recon-all requires FreeSurfer) or the 3D Slicer scene export are not available.
 - **External optional dependencies**: Graphviz, used only to draw the workflow charts.
 
 Next to the mandatory dependencies, the **Atlases** column lists the atlases and templates used by **SWANe**, each one with a link to its license.
@@ -18,9 +18,6 @@ Next to the mandatory dependencies, the **Atlases** column lists the atlases and
 For each detected dependency the version is shown together with a link to its license.
 
 If a dependency is missing, obsolete or not correctly configured (e.g.: FSL without the en_US.UTF-8 locale, FreeSurfer without its license key), an error or warning message and a link to the referred instructions are displayed.
-
-> [!NOTE]
-On Windows the Home tab also shows a note: Windows support is **experimental**, FSL and FreeSurfer are not available natively and the 3D Slicer integration is best-effort (see **[[SWANe on Windows|05-SWANe-on-Windows]]**).
 
 
 For a complete installation guide, see the **[[Getting Started|03-Getting-Started]]** section of this wiki.
@@ -61,7 +58,7 @@ The **Configuration Wizard** guides the user in choosing the computational setti
 The wizard consists of the following pages:
 - **Computer share**: the user chooses how much of the computer **SWANe** can use (**Light**, **Balanced** or **High** profile) and how many subjects can be analysed at the same time. The RAM and CPU cores available for each subject are shown, with a warning if they are too low.
 - **Hardware Acceleration** (only if a CUDA-capable NVIDIA GPU is detected): enables the GPU acceleration.
-- **Processing engines**: the user chooses the tool used for each processing step (see **[[Processing engines|01-The-User-Interface#processing-engines]]**). Engines whose tools are not installed, or that need more RAM than each subject can use, cannot be selected: hover them to see why. The **Use recommended engines** button selects, for each step, the default engine if it fits the RAM available for each subject, otherwise the next installed engine that fits (e.g.: with less than 6 GB per subject, the FSL tractography engine instead of dipy, if FSL is installed).
+- **Processing engines**: the user chooses the tool used for each processing step (see **[[Processing engines|01-The-User-Interface#processing-engines]]**). Engines whose tools are not installed, or that need more RAM than each subject can use, cannot be selected: hover them to see why. The **Use recommended engines** button selects, for each step, the default engine if it fits the RAM available for each subject, otherwise the next installed engine that fits.
 - **FreeSurfer Outputs Selection** (only if FreeSurfer is detected): the user chooses the FreeSurfer outputs to generate (cortical parcellation, surfaces, hippocampal/amygdala subfields, full recon-all) and whether to use the FreeSurfer Synth tools.
 - **Review**: a summary of the chosen configuration before applying it.
 
@@ -147,7 +144,7 @@ The tabs relative to missing series will be automatically hidden.
 
 > [!IMPORTANT]
 If an external dependency (e.g.: FreeSurfer for recon-all) or series (e.g.: DTI for tractography) is missing, relative analysis preferences will be hidden or disabled.<br>
-Preferences that are used only by a specific processing engine (e.g.: the antspynet threshold, used only by the antspynet brain extraction engine, or the BET options, used only by the FSL BET engine) are hidden when another engine is selected.
+Preferences that are used only by a specific processing engine (e.g.: the BET options, used only by the FSL BET brain extraction engine, or the antspynet threshold, used only by the antspynet engine) are hidden when another engine is selected.
 
 After setting preferences and clicking the **Generate SWANe Workflow** button, **SWANe** will show the list of the chosen analyses on the left section of the tab.
 
@@ -245,16 +242,17 @@ The tools used for each processing step. An engine cannot be selected if its too
 
 | **Setting** | **Available engines** | **Default** |
 | --- | --- | --- |
-| **Brain extraction engine** | ANTs (antspynet), FSL BET, FreeSurfer SynthStrip | ANTs (antspynet) |
+| **Brain extraction engine** | FSL BET, ANTs (antspynet), FreeSurfer SynthStrip | FSL BET |
 | **Registration engine** | ANTs (antspyx), FSL (FLIRT/FNIRT), FreeSurfer SynthMorph | ANTs (antspyx) |
-| **Tractography engine** | dipy (CSD + RecoBundles), FSL (XTRACT/probtrackx2) | dipy (CSD + RecoBundles) |
-| **Segmentation engine** | ANTs (antspyx Atropos), FSL (FAST) | ANTs (antspyx Atropos) |
-| **Task fMRI engine** | Python (nilearn/scikit-learn), FSL (FEAT) | Python (nilearn/scikit-learn) |
-
-The default engines do not need FSL. The FSL engines can be selected only if FSL is installed (it is not available on Windows): if FSL is not detected, a stored FSL engine choice falls back to the default engine.
+| **Tractography engine** | FSL (XTRACT/probtrackx2), dipy (CSD + RecoBundles) | FSL (XTRACT/probtrackx2) |
+| **Segmentation engine** | FSL (FAST), ANTs (antspyx Atropos) | FSL (FAST) |
+| **Task fMRI engine** | FSL (FEAT), Python (nilearn/scikit-learn) | FSL (FEAT) |
 
 > [!NOTE]
-The Resting State fMRI analysis always runs on FSL MELODIC, whatever the Task fMRI engine: it requires FSL.
+In this version FSL is a mandatory dependency and the FSL tools are the default engines for brain extraction, tractography, segmentation and task fMRI, while registration runs with ANTs. The alternative engines (antspynet, dipy, Atropos, nilearn) can already be selected here. In the next releases it will be possible to choose directly whether to use **SWANe** with or without FSL.
+
+> [!NOTE]
+The Resting State fMRI analysis always runs on FSL MELODIC, whatever the Task fMRI engine.
 
 The FreeSurfer Synth tools (SynthStrip, SynthMorph, SynthSeg, Synth recon-all) require FreeSurfer 8.1.0 and a lot of RAM. **SWANe** will automatically disable them if the RAM allocated to each subject is not enough.
 - **Use Synth tools during recon-all** enables the Synth tools in the FreeSurfer recon-all analysis.
@@ -270,7 +268,7 @@ Activates the workflow optional series for:
 - 2D Flair (coronal, sagittal, transverse)
 - 2D T2 coronal
 - Task fMRI (up to 3 sequences)
-- Resting State fMRI (requires FSL)
+- Resting State fMRI
 
 ![Application Settings - Optional series](https://github.com/LICE-dev/swane/raw/main/assets/wiki/application-settings-optional-series.png)
 
