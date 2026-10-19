@@ -19,14 +19,14 @@
 - **Processing engines**: the former *Synth Tools* section of the Application Settings is now called **Processing engines** and lets the user choose the tool used for each processing step:
   - **Brain extraction engine**: FSL BET (default), ANTs (antspynet) or FreeSurfer SynthStrip;
   - **Registration engine**: ANTs (antspyx, default), FSL (FLIRT/FNIRT) or FreeSurfer SynthMorph;
-  - **Tractography engine**: FSL (XTRACT/probtrackx2, default) or dipy (CSD + RecoBundles);
+  - **Tractography engine**: FSL (XTRACT/probtrackx2, default) or dipy (CSD + RecoBundles, experimental);
   - **Segmentation engine**: FSL (FAST, default) or ANTs (antspyx Atropos);
-  - **Task fMRI engine**: FSL (FEAT, default) or Python (nilearn/scikit-learn).
+  - **Task fMRI engine**: FSL (FEAT, default) or Python (nilearn/scikit-learn, experimental).
 - **ANTs registration**: linear and nonlinear registrations run by default with ANTs (antspyx), for every workflow.
 - **antspynet brain extraction** as an alternative to FSL BET, with a new *antspynet brain-extraction threshold* workflow preference.
-- **dipy tractography engine**: constrained spherical deconvolution, probabilistic tracking and bundle recognition with RecoBundles and the HCP842 bundle atlas. New DTI preferences: *Cingulum*, *Seed density for tractography*, *Maximum tracking angle*, *Tracking step size*. Results are exported as streamline bundles; bundles poorly matched to the atlas are flagged as **(LOW CONFIDENCE)** in 3D Slicer.
+- **dipy tractography engine** (experimental, untested): constrained spherical deconvolution, probabilistic tracking and bundle recognition with RecoBundles and the HCP842 bundle atlas. New DTI preferences: *Cingulum*, *Seed density for tractography*, *Maximum tracking angle*, *Tracking step size*. Results are exported as streamline bundles; bundles poorly matched to the atlas are flagged as **(LOW CONFIDENCE)** in 3D Slicer.
 - **ANTs Atropos tissue segmentation** as an alternative to FSL FAST. The tissue segmentation is computed once on the 3D T1w and shared by the analyses that need it.
-- **Python task fMRI engine** (nilearn/scikit-learn) as an alternative to FSL FEAT.
+- **Python task fMRI engine** (nilearn/scikit-learn, experimental, untested) as an alternative to FSL FEAT.
 - **FreeSurfer analysis step** workflow preference: *Disabled*, *SynthSeg Cortical Parcellation only*, *Surfaces + Cortical Parcellation*, *Complete Recon-all*.
 - **SynthSeg fast mode** workflow preference.
 - **Limit Synth tools CPU cores** application setting.

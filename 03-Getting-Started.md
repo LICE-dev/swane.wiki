@@ -170,7 +170,7 @@ If you prefer not to use the installer, install the [mandatory dependencies](#ma
 - Graphviz
 - SWANe
 
-We recommend installing **SWANe** inside a [Python virtual environment](#swane-virtual-environment), to avoid conflicts with other Python packages of your system. Then, on a terminal, launch the following command:
+Then, on a terminal, launch the following command:
 
 ```
 pip3 install swane
@@ -178,7 +178,7 @@ pip3 install swane
 
 > [!IMPORTANT]
 Starting from Ubuntu 23.04 **apt** is the default package manager for python libraries.<br/>
-**SWANe** is published only on **PyPi**: if you install it outside a virtual environment, it's necessary to allow the **pip** installation command with the argument **––break-system-packages**:<br/>
+**SWANe** is published only on **PyPi**, therefore it's necessary to allow the **pip** installation command with the argument **––break-system-packages**:<br/>
 `pip3 install swane --break-system-packages`
 
 ### SWANe on macOS with Intel CPU
@@ -190,52 +190,6 @@ conda create -n swane_env python=3.12
 conda activate swane_env
 conda install -c conda-forge "tensorflow>=2.18"
 pip install swane
-```
-
-### SWANe Virtual Environment
-During the manual installation of **SWANe** you may encounter dependency conflicts, especially if on your OS there are different python environments (for example if you've installed Anaconda).
-To avoid module conflict problems, we suggest you to consider the creation of a Python virtual environment for the execution of **SWANe** .
-
-A [Python virtual environment](https://docs.python.org/3/library/venv.html) is a self-contained directory that allows you to maintain separate and isolated settings and dependencies for different Python projects. This ensures that each project can have its own versions of libraries and modules, without interfering with those required by other projects.
-
-The creation and the configuration of a virtual environment is quite simple. Just follow these steps:
-- Open your terminal and deactivate all the previous already active virtual environments with the following command (or equivalent, based on your OS and python3 version):
-
-```
-deactivate
-```
-
-- Launch the virtual environment creation command with Python 3.12 or newer. You can customize the virtual environment name as you wish:
-
-```
-python3.12 -m venv $HOME/swane_env
-```
-
-- Activate the **SWANe** virtual environment. You will see a prefix at the beginning of your terminal command line containing the name of the activated virtual environment (in our example: swane_env):
-
-```
-source $HOME/swane_env/bin/activate
-```
-
-- Install **SWANe** inside the activated environment:
-
-```
-python3 -m pip install swane
-```
-
-- At the end of the use of **SWANe** you can deactivate its virtual environment:
-
-```
-deactivate
-```
-
-- OPTIONAL: you can create a quick bash script to activate the SWANe virtual environment and launch **SWANe** to speed up the process:
-
-```
-echo "#!/bin/bash" > run_swane.sh
-echo "source $HOME/swane_env/bin/activate" >> run_swane.sh
-echo "python3 -m swane" >> run_swane.sh
-chmod +x run_swane.sh
 ```
 
 ## Windows installation
@@ -273,17 +227,16 @@ The main working directory path and the subject names cannot contain blank space
 
 ### Ubuntu/macOS
 
-If you installed **SWANe** with the installer, open a terminal window and launch the following command:
+Open a new terminal window and launch the following command:
 
 ```
 swane
 ```
 
-If you installed **SWANe** manually, launch it (with its virtual environment activated, if any) with:
+The `swane` launcher created by the installer activates the `swane-env` environment by itself.
 
-```
-python3 -m swane
-```
+> [!NOTE]
+If you installed **SWANe** manually, launch it with `python3 -m swane` instead (activating its environment first, if any).
 
 ### Windows
 
@@ -303,7 +256,7 @@ At the first launch **SWANe** asks to accept the licenses of the detected extern
 
 When a new version is available, **SWANe** shows a message in the main window.
 
-### Installer
+### Ubuntu/macOS
 
 Launch again the same installer command used for the installation: it updates the existing installation.
 
@@ -311,15 +264,20 @@ Launch again the same installer command used for the installation: it updates th
 curl -fsSL https://raw.githubusercontent.com/LICE-dev/swane/main/installer/install_swane.sh | bash
 ```
 
-### Manual installation
-
-On a terminal window (with the **SWANe** virtual environment activated, if any) launch the following command:
+Alternatively, you can update only **SWANe** in the `swane-env` environment, using the conda shown in the installer summary (below, the default Miniforge one):
 
 ```
-pip3 install --upgrade swane
+source ~/miniforge3/bin/activate swane-env
+pip install --upgrade swane
+conda deactivate
 ```
 
-On Windows, with the **SWANe** virtual environment activated:
+> [!NOTE]
+If you installed **SWANe** manually, update it with `pip3 install --upgrade swane` (activating its environment first, if any).
+
+### Windows
+
+With the **SWANe** virtual environment activated:
 
 ```
 python -m pip install --upgrade swane
@@ -367,7 +325,7 @@ For more information about privacy and security for macos please look at https:/
 
 ## SWANe and the FSL Python
 
-FSL and FreeSurfer install their own Python interpreters. **SWANe** must be executed with its own Python 3.12 environment (the `swane-env` created by the installer, or your virtual environment), never with the FSL (**fslpython**) or FreeSurfer (**fspython**) ones. The installer takes care of this: the `swane` launcher always uses `swane-env`, and only the FSL command wrappers are added to its `PATH`.
+FSL and FreeSurfer install their own Python interpreters. **SWANe** must be executed with its own Python 3.12 environment (the `swane-env` created by the installer), never with the FSL (**fslpython**) or FreeSurfer (**fspython**) ones. The installer takes care of this: the `swane` launcher always uses `swane-env`, and only the FSL command wrappers are added to its `PATH`.
 
 If **SWANe** detects that it was started with the FSL Python, because of a conflict between the FSL and FreeSurfer configurations in your shell profile, it shows an alert window and can fix the configuration file automatically (see **[[FreeSurfer/FSL conflict with Python|04-Dependencies-Guides#freesurferfsl-conflict-with-python]]**).
 
