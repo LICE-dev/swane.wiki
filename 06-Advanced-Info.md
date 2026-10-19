@@ -13,6 +13,8 @@ After an update, **SWANe** may reset the preferences to the defaults of the new 
 
 # Downloaded templates and models
 
+On Windows, `$HOME` is your user folder (`%USERPROFILE%`).
+
 The templates and models used by **SWANe** are downloaded at the first workflow generation that needs them and are reused by the following workflows:
 - the MNI152 templates are downloaded from [TemplateFlow](https://www.templateflow.org/) into the TemplateFlow cache folder (by default **$HOME/.cache/templateflow**, or the folder set by the **TEMPLATEFLOW_HOME** environment variable);
 - the antspynet brain extraction models are downloaded into **$HOME/.keras/ANTsXNet**;

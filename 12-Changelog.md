@@ -1,3 +1,16 @@
+# [0.3.1] - Unreleased
+
+## Added
+
+- **Experimental native Windows support**: SWANe can be installed on Windows 10/11 with pip and run with the processing engines that do not need FSL and FreeSurfer (see [[SWANe on Windows|05-SWANe-on-Windows]]).
+
+## Changed
+
+- **FSL** is now a **recommended** dependency: SWANe runs all the analyses except the Resting State fMRI with the new default processing engines, which do not need FSL. The FSL engines can still be selected when FSL is installed; a stored FSL engine choice falls back to the default if FSL is not detected.
+- **New default processing engines**: ANTs (antspynet) for brain extraction, dipy (CSD + RecoBundles) for tractography, ANTs (antspyx Atropos) for tissue segmentation and Python (nilearn/scikit-learn) for task fMRI. Registration still runs with ANTs (antspyx).
+- **Resting State fMRI** requires FSL: without FSL the Resting State fMRI optional series cannot be enabled.
+
+
 # [0.3] - Unreleased
 
 ## Added
