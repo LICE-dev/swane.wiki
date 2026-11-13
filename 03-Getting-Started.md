@@ -140,7 +140,7 @@ curl -fsSL https://raw.githubusercontent.com/LICE-dev/swane/main/installer/insta
 | `--yes` | Answer yes to every prompt except the FSL license (including the Linux `sudo` question). |
 | `--accept-fsl-license` | Accept the FSL license without prompting. |
 | `--no-fsl` | Do not install or configure FSL (an FSL already configured in `swane-env` is kept). |
-| `--swane-spec SPEC` | What to install as **SWANe**, passed to `pip install -U` (default: the latest release on PyPI). Accepted forms: a PyPI version (`swane==0.3.1`), a local folder, a git URL, a wheel file. **SWANe** 0.3 or newer is required. |
+| `--swane-spec SPEC` | What to install as **SWANe**, passed to `pip install -U` (default: the latest release on PyPI). Accepted forms: a PyPI version (`swane==0.3`), a local folder, a git URL, a wheel file. **SWANe** 0.3 or newer is required. |
 | `--miniforge-prefix DIR` | Where to install Miniforge when no conda is found (default: `~/miniforge3`). |
 | `--install-dir DIR` | Folder for the conda environments created by the installer: `DIR/swane-env` and, when FSL is installed, `DIR/swane-fsl` (default: the environments folder of conda). With this option only `DIR` is searched: environments already in the default location of conda are left alone. A rerun without the option keeps the folder of the previous run (the one the `swane` launcher points to); a different `DIR` creates new environments there and leaves the old ones untouched. |
 | `-h`, `--help` | Show the help and exit. |
