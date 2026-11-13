@@ -327,7 +327,7 @@ In order to allow them to be installed you should follow this steps:
 
 * Click Privacy & Security, scroll down, and click the Open Anyway button to confirm your intent to open or install the app.
 
-![macos-sequoia-system-settings-privacy-and-security-open-app-anyway](https://github.com/user-attachments/assets/aa1b3982-e83e-4b7d-92d8-c4112d98734c)
+![macos-sequoia-system-settings-privacy-and-security-open-app-anyway](https://github.com/LICE-dev/swane/raw/main/assets/wiki/macos-sequoia-open-anyway.png)
 
 
 * The warning prompt apper and, if you're absolutely sure that you want to open the app anyway, you can click Open.

@@ -68,7 +68,7 @@ The **Nipype folder** (named after the subject, with the **_nipype** suffix) is 
 > [!TIP]
 For those interested in more details about the operations of SWANe and the external libraries used (FSL, FreeSurfer, ANTs, etc.), it is possible to read the full command launched by SWANe reading the file command.txt
 
-![SWANe Command File](https://github.com/LICE-dev/swane/assets/65612564/e86ebdeb-55b6-4bfb-bd30-0d32a8155aeb)
+![SWANe Command File](https://github.com/LICE-dev/swane/raw/main/assets/wiki/swane-command-file.png)
 
 ***
 

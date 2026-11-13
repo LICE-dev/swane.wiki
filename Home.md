@@ -1,6 +1,6 @@
 <h1 align="center"> SWANe</h1><br>
 <p align="center">
-<img title="SWANe Logo" alt="Alt text" src="https://github.com/LICE-dev/swane/assets/65612564/29d59dfc-9307-43f8-a96b-70e04566db99" width="500">
+<img title="SWANe Logo" alt="Alt text" src="https://github.com/LICE-dev/swane/raw/main/assets/wiki/swane-logo.png" width="500">
 </p>
 <h3 align="center"> Standardized Workflow for Advanced Neuroimaging in Epilepsy</h3>
 

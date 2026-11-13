@@ -66,11 +66,11 @@ For this reason we recommend you to install one of the suggested Ubuntu Distros 
 
 After the installation, the Linux Environment can be reached via the Windows File Manager.
 
-<img title="Windows File Manager - Ubuntu" alt="Alt text" src="https://github.com/LICE-dev/swane/assets/65612564/77a30200-0c2f-4421-b242-f0b5ed44b9d2" height=500>
+<img title="Windows File Manager - Ubuntu" alt="Alt text" src="https://github.com/LICE-dev/swane/raw/main/assets/wiki/windows-file-manager-ubuntu.png" height=500>
 
 The environment terminal can be found in the Windows Start menu.
 
-<img title="Windows Start Menu - Ubuntu" alt="Alt text" src="https://github.com/LICE-dev/swane/assets/65612564/4df9c668-da45-44db-a6d3-efc38cc96841" height=500>
+<img title="Windows Start Menu - Ubuntu" alt="Alt text" src="https://github.com/LICE-dev/swane/raw/main/assets/wiki/windows-start-menu-ubuntu.png" height=500>
 
 To ease the Linux Environment setup, we suggest that you update both WSL and system package tool, respectively, from the Windows PowerShell and the Linux terminal.
 

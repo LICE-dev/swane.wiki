@@ -94,7 +94,7 @@ A subject tab consists of three subtabs: **Data load** , **Workflow execution** 
 
 In the **Data load** subtab, the user can select a local folder or an archive (hard-disk, CD, DVD, pen drive, etc.) to scan for looking for DICOM files.
 
-![Data Load - Scanning DICOM folder](https://github.com/LICE-dev/swane/assets/65612564/5e2732ba-5b3f-45f3-a41d-7fbdf9bc8111)
+![Data Load - Scanning DICOM folder](https://github.com/LICE-dev/swane/raw/main/assets/wiki/data-load-scanning-dicom-folder.png)
 
 The found series are listed in the right section of the subtab.
 
@@ -108,9 +108,9 @@ If DICOM files with different Subject IDs refer to the same subject, the workflo
 
 > [!TIP]
 Some data slots have tooltips to help the User to correctly use them.<br>
-Move your mouse cursor on <img src="https://github.com/LICE-dev/swane/assets/65612564/e9ec3e62-8fc2-4828-8120-55c25e9320dd" alt="drawing" width="15"/> symbol, if any, to show the tooltip.
+Move your mouse cursor on <img src="https://github.com/LICE-dev/swane/raw/main/assets/wiki/tooltip-icon.svg" alt="drawing" width="15"/> symbol, if any, to show the tooltip.
 
-![Data Load - Scan DICOM results](https://github.com/LICE-dev/swane/assets/65612564/e4b5c9d6-724f-4691-9dbe-b13ddc948e65)
+![Data Load - Scan DICOM results](https://github.com/LICE-dev/swane/raw/main/assets/wiki/data-load-scan-dicom-results.png)
 
 The user can select and copy a series to the subject's chart using one of the **Import** buttons in the left section.
 
@@ -204,7 +204,7 @@ The subtab provides three buttons:
 > [!TIP]
 For the Resting State fMRI results, selecting an independent component map in 3D Slicer automatically shows the plot of its time course.
 
-![Results - 3D Slicer Export](https://github.com/LICE-dev/swane/assets/65612564/12d86cc9-867a-44d5-af1b-b0081cef6be2)
+![Results - 3D Slicer Export](https://github.com/LICE-dev/swane/raw/main/assets/wiki/results-3d-slicer-export.png)
 
 ***
 

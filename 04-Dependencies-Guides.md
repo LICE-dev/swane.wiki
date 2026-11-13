@@ -262,7 +262,7 @@ Be sure to follow the instructions that will appear on your terminal window.
 
 A [known issue](https://github.com/freesurfer/freesurfer/pull/1072) with FSL \>= 6.0.6 can cause the error shown in the following screenshot.
 
-![FSL/FreeSurfer Conflict](https://github.com/LICE-dev/swane/assets/65612564/cb6abcc9-d4c6-479b-bfa6-6d7c6db1ce66)
+![FSL/FreeSurfer Conflict](https://github.com/LICE-dev/swane/raw/main/assets/wiki/fsl-freesurfer-conflict.png)
 
 To fix it, you can follow the instruction displayed in the alert window.
 
