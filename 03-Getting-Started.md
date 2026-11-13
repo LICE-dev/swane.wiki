@@ -116,9 +116,18 @@ FSL is free for non-commercial use only, under its own [license](https://fsl.fmr
 > [!NOTE]
 Run the installer from a terminal where no conda environment whose name starts with `swane` (e.g.: `swane-env`) is active: otherwise it stops before changing anything and asks you to run `conda deactivate` (or to open a new terminal). On a Mac, do not run it from a terminal running under Rosetta.
 
+### What the installer asks
+
+Every prompt is read from the terminal, so the installer also works through `curl | bash`. Before changing anything it asks two questions:
+
+1. **Which conda to use**: it lists every conda it finds (FSL excluded) plus *Download and install a new Miniforge*. Type `yes` for the first one or the number of another; for a new Miniforge it then asks where to install it.
+2. **Where to put the SWANe environments**: it proposes the environments folder of the chosen conda; type `yes` or another folder. Only that folder is searched for `swane-env` and `swane-fsl`: environments with the same names elsewhere (e.g.: in another conda) are never used or changed.
+
+A rerun proposes the choices of the previous run (the ones the `swane` launcher points to); choosing another folder creates new environments there and leaves the old ones untouched. The options `--yes`, `--conda-root`, `--miniforge-prefix` and `--install-dir` answer the questions without asking.
+
 ### What the installer does
 
-- **conda**: reuses your existing conda or, if none is found, installs [Miniforge](https://conda-forge.org/download/) in `~/miniforge3` (a fixed, checksum-verified release). It never runs `conda init`, does not change `~/.condarc` and never uses the conda `defaults` channel.
+- **conda**: the conda you choose among the ones the installer finds or a new [Miniforge](https://conda-forge.org/download/) (proposed in `~/miniforge3`, a fixed, checksum-verified release). It never runs `conda init`, does not change `~/.condarc` and never uses the conda `defaults` channel.
 - **swane-env**: creates a Python 3.12 conda environment named `swane-env` (in the environments folder of conda, or in the folder given with `--install-dir`) with **SWANe** and all its Python dependencies (dcm2niix included), Graphviz if it is not already available and, on Intel Macs, TensorFlow from conda-forge.
 - **swane-fsl** (optional): installs a minimal FSL (the oldest release supported by **SWANe**, currently 6.0.7.8) in its own conda environment, and makes it available to **SWANe** only while `swane-env` is active. An FSL already installed on your computer is reused if it is recent enough. Without FSL (`--no-fsl`, or if you do not accept its license) **SWANe** works with its default processing engines, but the Resting State fMRI analysis and the FSL engines are not available.
 - **Ubuntu system packages**: on Linux with `apt`, it asks once for `sudo` to install the system packages needed by 3D Slicer, `tcsh` and `unzip` (needed by FreeSurfer) and the `en_US.UTF-8` locale. If you answer no, nothing runs with `sudo` and the final summary lists the commands to run yourself.
@@ -137,11 +146,12 @@ curl -fsSL https://raw.githubusercontent.com/LICE-dev/swane/main/installer/insta
 
 | **Option** | **Effect** |
 | --- | --- |
-| `--yes` | Answer yes to every prompt except the FSL license (including the Linux `sudo` question). |
+| `--yes` | Answer yes to every prompt except the FSL license (including the Linux `sudo` question): the proposed conda and environments folder are used. |
+| `--conda-root DIR` | Use the conda installed in `DIR`, without asking. |
 | `--accept-fsl-license` | Accept the FSL license without prompting. |
 | `--no-fsl` | Do not install or configure FSL (an FSL already configured in `swane-env` is kept). |
-| `--swane-spec SPEC` | What to install as **SWANe**, passed to `pip install -U` (default: the latest release on PyPI). Accepted forms: a PyPI version (`swane==0.3`), a local folder, a git URL, a wheel file. **SWANe** 0.3 or newer is required. |
-| `--miniforge-prefix DIR` | Where to install Miniforge when no conda is found (default: `~/miniforge3`). |
+| `--swane-spec SPEC` | What to install as **SWANe**, passed to `pip install -U` (default: the latest release on PyPI). Accepted forms: a PyPI version (`swane==0.3`), a local folder, a git URL, a wheel file. **SWANe** 0.2.5 or newer is required. |
+| `--miniforge-prefix DIR` | Install Miniforge in `DIR` (reused if already there) and use it, without asking; not together with `--conda-root`. Without it, choosing a new Miniforge at the prompt proposes `~/miniforge3`. |
 | `--install-dir DIR` | Folder for the conda environments created by the installer: `DIR/swane-env` and, when FSL is installed, `DIR/swane-fsl` (default: the environments folder of conda). With this option only `DIR` is searched: environments already in the default location of conda are left alone. A rerun without the option keeps the folder of the previous run (the one the `swane` launcher points to); a different `DIR` creates new environments there and leaves the old ones untouched. |
 | `-h`, `--help` | Show the help and exit. |
 
