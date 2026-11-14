@@ -118,7 +118,7 @@ Run the installer from a terminal where no conda environment whose name starts w
 
 ### What the installer asks
 
-Every prompt is read from the terminal, so the installer also works through `curl | bash`. Before changing anything it asks two questions:
+Before changing anything the installer asks two questions:
 
 1. **Which conda to use**: it lists every conda it finds (FSL excluded) plus *Download and install a new Miniforge*. Type `yes` for the first one or the number of another; for a new Miniforge it then asks where to install it.
 2. **Where to put the SWANe environments**: it proposes the environments folder of the chosen conda; type `yes` or another folder. Only that folder is searched for `swane-env` and `swane-fsl`: environments with the same names elsewhere (e.g.: in another conda) are never used or changed.
