@@ -48,11 +48,6 @@ Download the installer from this [link](https://www.python.org/downloads/macos/)
 > [!IMPORTANT]
 On macOS with Intel CPU, use a Conda environment as described in the **[[Getting Started|03-Getting-Started#swane-on-macos-with-intel-cpu]]** section.
 
-### Windows
-[**Official Guide**](https://docs.python.org/3.12/using/windows.html)
-
-Download the Python 3.12 installer for Windows from this [link](https://www.python.org/downloads/windows/) and launch it. Then follow the **[[Windows installation|03-Getting-Started#windows-installation]]** instructions.
-
 ***
 
 ## PIP
@@ -94,10 +89,10 @@ The antspynet models, the TemplateFlow templates and the dipy HCP842 bundle atla
 
 [FSL](https://fsl.fmrib.ox.ac.uk/fsl/docs/) is a comprehensive library of analysis tools for FMRI, MRI and DTI brain imaging data.
 
-FSL is a recommended dependency of SWANe: it is required by the Resting State fMRI analysis and by the FSL processing engines (BET, FLIRT/FNIRT, XTRACT/probtrackx2, FAST, FEAT). Without FSL, SWANe uses its default processing engines. The minimum supported version is **6.0.7.8**.
+It's one of the mandatory dependencies of SWANe: it provides the default processing engines for brain extraction (BET), tractography (XTRACT/probtrackx2), tissue segmentation (FAST) and task fMRI (FEAT), and the Resting State fMRI analysis (MELODIC). The minimum supported version is **6.0.7.8**.
 
 > [!NOTE]
-FSL is not available on Windows (see **[[SWANe on Windows|05-SWANe-on-Windows]]**).
+In the next releases it will be possible to choose directly whether to use **SWANe** with or without FSL.
 
 > [!WARNING]
 FSL is heavy software, the installation could take time.
@@ -138,7 +133,7 @@ If FSL is installed but the **SWANe** Home tab reports a locale error, see the *
 
 [FreeSurfer](https://surfer.nmr.mgh.harvard.edu/fswiki/FreeSurferWiki) is a software package for the analysis and visualization of structural and functional neuroimaging data from cross-sectional or longitudinal studies.
 
-FreeSurfer is a recommended dependency of SWANe: if it is available on your system, SWANe can run the recon-all cortical reconstruction process, the SynthSeg cortical parcellation and the segmentation of the hippocampal substructures. FreeSurfer is not available on Windows.
+FreeSurfer is a recommended dependency of SWANe: if it is available on your system, SWANe can run the recon-all cortical reconstruction process, the SynthSeg cortical parcellation and the segmentation of the hippocampal substructures.
 
 > [!IMPORTANT]
 FreeSurfer requires a free license key: [register](https://surfer.nmr.mgh.harvard.edu/registration.html) and save the received **license.txt** file in the FreeSurfer installation folder. The **SWANe** Home tab warns if the license key is missing.
@@ -311,14 +306,6 @@ Drag the Slicer application (Slicer.app) to a location of your choice (usually t
 
 If the automatic installation fails, please install the **SlicerFreeSurfer** and **SurfaceWrapSolidify** extensions with the 3D Slicer Extensions Manager.
 
-### Windows
-[**Official Guide**](https://slicer.readthedocs.io/en/latest/user_guide/getting_started.html#windows)
-
-[Download](https://download.slicer.org/) and launch the Windows installer.
-
-> [!NOTE]
-On Windows the 3D Slicer integration is best-effort. If **SWANe** does not find 3D Slicer, set the path of `Slicer.exe` in the **3D Slicer path** option of the **[[Application Settings|01-The-User-Interface#global-settings]]**.
-
 ***
 
 # Graphviz
@@ -355,12 +342,3 @@ sudo port install graphviz
 
 > [!TIP]
 Homebrew may encounter some compatibility issues. We recommend you to use [Port](https://www.macports.org/) for Graphviz installation.
-
-### Windows
-[**Official Guide**](https://graphviz.org/download/#windows)
-
-Download and launch the Windows installer, and choose to add Graphviz to the system `PATH` during the installation. Alternatively, from a PowerShell window:
-
-```
-winget install graphviz
-```
